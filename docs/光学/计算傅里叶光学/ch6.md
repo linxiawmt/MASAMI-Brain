@@ -1015,7 +1015,7 @@ t_A(x,y) = \left[\Lambda\left(\frac{x}{P/2}\right) * \frac{1}{P}\,\mathrm{comb}\
 | beam aiming point | 光束瞄准点 | 观察面上光束被 tilt 指到的地方(图 6.2) |
 | focus / defocus | 聚焦 / 发散 | 负/正 chirp(式 6.9);\(z_f<0\) 为虚焦点 |
 | pupil function \(P(x,y)\) | 瞳函数 | 透镜开口;最常见圆瞳 circ(r/w_L)(式 6.13) |
-| focal length / f-number | 焦距 / f 数 | \(f/\# = |f|/D_L\);Airy 零点 \(1.22\lambda(f/\#)\) |
+| focal length / f-number | 焦距 / f 数 | \(f/\# = \lvert f\rvert/D_L\);Airy 零点 \(1.22\lambda(f/\#)\) |
 | Airy pattern | Airy 图样 | 圆瞳夫琅禾费图样;\([2J_1(v)/v]^2\) |
 | front focal plane | 前焦面 | 物在前焦面 → 焦面为纯缩放 FT(式 6.19) |
 | vignetting | 渐晕 | 离轴点被有限瞳截光;瞳宗量 \((x_1+x_2, y_1+y_2)\) |

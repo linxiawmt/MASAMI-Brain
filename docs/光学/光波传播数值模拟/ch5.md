@@ -1311,7 +1311,7 @@ H(f) =
 |  | 相干照明 | 非相干照明 |
 | --- | --- | --- |
 | 线性量 | 光场 \(U\) | 辐照度 \(I\) |
-| 脉冲响应 | ASF：\(h\)（式 5.29） | PSF：\(|h|^2\)（式 5.35） |
+| 脉冲响应 | ASF：\(h\)（式 5.29） | PSF：\(\lvert h\rvert^2\)（式 5.35） |
 | 传递函数 | ATF：\(\lambda z_i\,\mathcal{P}(-\lambda z_i f)\)（式 5.34，复值、不归一） | OTF：光瞳自相关归一（式 5.41，无像差圆孔 \(H\ge0\)） |
 | 截频 | \(f_0 = D/(2\lambda z_i)\) | \(2 f_0\) |
 | 带内传递 | 等幅（圆孔） | 递减（式 5.42） |
@@ -2699,7 +2699,7 @@ W(x, y) = 0.07\, Z_4 + 0.05\, Z_5 - 0.05\, Z_6 + 0.03\, Z_7 - 0.03\, Z_8,
 | RMS wavefront error | RMS 波前差 | \(\sigma = \sqrt{\sum_{i\ge2}a_i^2}\)，像差大小的单一度量 |
 | amplitude spread function (ASF) | 振幅扩散函数 | 相干成像的脉冲响应 \(h = \mathcal{F}\{\mathcal{P}\}/(\lambda z_i)\) |
 | amplitude transfer function (ATF) | 振幅传递函数 | \(H = \lambda z_i\,\mathcal{P}(-\lambda z_i f)\)，缩放翻转的光瞳 |
-| point spread function (PSF) | 点扩散函数 | 非相干成像的脉冲响应 \(|h|^2\) |
+| point spread function (PSF) | 点扩散函数 | 非相干成像的脉冲响应 \(\lvert h\rvert^2\) |
 | optical transfer function (OTF) | 光学传递函数 | PSF 谱的归一化 = 光瞳自相关（式 5.41） |
 | modulation transfer function (MTF) | 调制传递函数 | OTF 的模，\(H\ge0\) 时与 OTF 相同 |
 | Strehl ratio | Strehl 比 | 像差系统与无像差系统轴上 PSF 峰值之比 |

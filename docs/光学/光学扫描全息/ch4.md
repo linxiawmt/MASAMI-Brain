@@ -1798,6 +1798,6 @@ flowchart LR
 | optical scanning cryptography (OSC) | 光学扫描加密 | 密钥插光瞳的 OSH 加密，密文骑射频载波可无线（图 4.15） |
 | encryption / decryption key | 加密 / 解密密钥 | 加密级 \(p_1\)、解密级 \(p_2\)（随机相位掩模，相位型最好用） |
 | coding / decoding distance | 编码 / 解码距离 | \(z^c\) / \(z^d\)；\(z^d=z^c\) 才在焦（条件 1） |
-| digital decryption unit (DDU) | 数字解密单元 | \(\mathcal{F}\{i_{enc}\}\times\mathcal{F}\{i_{dec}\}\to\mathcal{F}^{-1}\to|\cdot|\)（图 4.16） |
+| digital decryption unit (DDU) | 数字解密单元 | \(\mathcal{F}\{i_{enc}\}\times\mathcal{F}\{i_{dec}\}\to\mathcal{F}^{-1}\to\lvert \cdot\rvert\)（图 4.16） |
 | double-random phase encoding | 双随机相位编码 | 输入面+傅里叶面各一块随机相位板（Refregier-Javidi 1995；OSC 版 4.3-11） |
 | RFID | 射频识别 | OSC 密文骑载频可直接无线辐射的目标应用 |

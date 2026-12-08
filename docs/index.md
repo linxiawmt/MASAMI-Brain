@@ -4,9 +4,10 @@ hide:
   - navigation
 ---
 
-<div class="home-bg-fixed" style="background-image:url('images/bg/ellen.jPython极客项目编程')">
-  <video class="home-bg-video" autoplay muted loop playsinline preload="metadata" poster="images/bg/miku-poster.jPython极客项目编程">
-    <source src="images/bg/miku-loop.mp4" type="video/mp4">
+<div class="home-bg-fixed" style="background-image:url('images/bg/ellen.jpg')">
+  <video class="home-bg-video" autoplay muted loop playsinline preload="metadata" poster="images/bg/ellen-poster.jpg">
+    <source src="images/bg/ellen-loop.webm" type="video/webm">
+    <source src="images/bg/ellen-loop.mp4" type="video/mp4">
   </video>
 </div>
 <div class="home-bg-glow"></div>
@@ -51,7 +52,7 @@ hide:
 
   <!-- 数字瓷片：四个等宽，数字滚动 -->
   <div class="bento stat reveal" style="--i:1">
-    <div class="stat-num" data-count="12">0</div>
+    <div class="stat-num" data-count="13">0</div>
     <div class="stat-label">书架板块</div>
     <div class="stat-sub">SECTIONS</div>
   </div>

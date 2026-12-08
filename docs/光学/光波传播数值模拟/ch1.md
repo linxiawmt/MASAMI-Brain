@@ -1848,10 +1848,10 @@ U(\mathbf r_1) = \frac{A\,e^{ikR_1}}{R_1}\,e^{i\frac{k}{2R_1}\left[(x-x_c)^2+(y-
 | Fresnel diffraction integral | 菲涅耳衍射积分 | (1.57)，傍轴传播的卷积公式，全书主角 |
 | Fresnel integrals | 菲涅耳积分 \(C,S\) | \(\int\cos(\pi t^2/2)dt\)、\(\int\sin(\pi t^2/2)dt\)，矩形孔解析解的原料 |
 | Fraunhofer approximation | 夫琅禾费近似 | \(\Delta z>2D^2/\lambda\)，远场图样 = 孔径 FT |
-| irradiance | 辐照度 \(I=|U|^2\) | 单位面积光功率（W/m²），探测器的语言 |
+| irradiance | 辐照度 \(I=\lvert U\rvert^2\) | 单位面积光功率（W/m²），探测器的语言 |
 | Fresnel number | 菲涅耳数 \(N_F=D^2/(\lambda\Delta z)\) | 孔径内半波带计数，近场/远场分界 |
 | missing order | 缺级 | 干涉极大撞上衍射零点而消失的级次 |
 | fringe visibility | 条纹可见度 \(V\) | \((I_{\max}-I_{\min})/(I_{\max}+I_{\min})\)，相干性的量尺 |
 | Poisson spot | 泊松斑 | 圆盘阴影中心的亮斑，波动说的判决实验 |
-| Airy pattern | 艾里图样 | 圆孔夫琅禾费图样 \(|J_1|/(\cdot)\) 形，工程 3 的主角 |
+| Airy pattern | 艾里图样 | 圆孔夫琅禾费图样 \(\lvert J_1\rvert/(\cdot)\) 形，工程 3 的主角 |
 | aliasing | 混叠 | 采样造成的频谱周期复制与叠折，工程 3/4 演示 |

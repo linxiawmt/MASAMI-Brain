@@ -923,7 +923,7 @@ f/\#_{OBJ} = \frac{z_{EP}}{D_{EP}}\,.
 | coherent transfer function \(H\) | 相干传递函数 | \(P(-\lambda z_{XP}f_U,\cdot)\)(式 7.7);又名振幅传递函数 |
 | coherent cutoff \(f_0\) | 相干截止频率 | \(w_{XP}/(\lambda z_{XP})\)(式 7.10) |
 | diffraction limited | 衍射限 | 瞳函数完美,只有边界参与衍射 |
-| point spread function (PSF) | 点扩散函数 | \(|h(u,v)|^2\);圆瞳 = Airy(式 7.23) |
+| point spread function (PSF) | 点扩散函数 | \(\lvert h(u,v)\rvert^2\);圆瞳 = Airy(式 7.23) |
 | optical transfer function (OTF) | 光学传递函数 | \(H\) 的零频归一自相关(式 7.25/7.26);DC=1 |
 | incoherent cutoff \(2f_0\) | 非相干截止频率 | \(1/(\lambda(f/\#))\)(式 7.30/7.32),相干的两倍 |
 | speckle | 相干斑 | 随机粗糙面的相干干涉;充分发展 C=1(图 7.10) |

@@ -2310,5 +2310,5 @@ flowchart TD
 | sampling constraint | 采样约束 | 四条不等式（表 7-1），网格参数的下界 |
 | Fresnel-integral propagation | 菲涅耳积分传播 | 单步 FT 形态（式 7.33–7.36），长距离有效 |
 | angular-spectrum propagation | 角谱传播 | 卷积形态的 FT 实现（式 7.44–7.45），短距离有效 |
-| evanescent wave | 倏逝波 | \(|f| > 1/\lambda\) 的"平面波"，沿 z 指数衰减（7.1 拓展） |
+| evanescent wave | 倏逝波 | \(\lvert f\rvert > 1/\lambda\) 的"平面波"，沿 z 指数衰减（7.1 拓展） |
 | guideline | 指导线 | 本章判据的定位：不是铁律，验收不可省 |

@@ -1321,7 +1321,7 @@ I_2(x,y) = \left(\frac{w^2}{\lambda z}\right)^2 \mathrm{jinc}^2\!\left(\frac{w\r
 | scalar diffraction | 标量衍射 | 忽略偏振耦合、只跟踪一个复标量场的衍射理论 |
 | monochromatic / coherent | 单色 / 相干 | 单一频率 / 相位在时空两点间相关（可干涉） |
 | complex phasor | 复相量 | \(U = Ae^{j\phi}\)，场去掉时间项后的空间表示 |
-| irradiance | 辐照度 | \(I=|U|^2\)，W/m² 的功率密度（别处叫 intensity） |
+| irradiance | 辐照度 | \(I=\lvert U\rvert^2\)，W/m² 的功率密度（别处叫 intensity） |
 | optical path length (OPL) | 光程 | \(nd\)：几何距离按折射率折算的"等效真空距离" |
 | OPD | 光程差 | 两路光程之差；乘 k 得相位差（习题 4.1） |
 | chirp | 啁啾项 | 相位随横向坐标平方变化的因子（式 4.11） |
@@ -1329,7 +1329,7 @@ I_2(x,y) = \left(\frac{w^2}{\lambda z}\right)^2 \mathrm{jinc}^2\!\left(\frac{w\r
 | Rayleigh–Sommerfeld solution I | 第一瑞利–索末菲解 | 最精确的标量衍射解（式 4.12），只要求 r ≫ λ |
 | impulse response / transfer function | 脉冲响应 / 传递函数 | h（空域）/ H（频域）线性系统对；式 4.15/4.19、4.23/4.24 |
 | angular spectrum | 角谱 | 场按平面波方向（频率）的分解；导出式 4.19 的路子 |
-| evanescent wave | 倏逝波 | \(|f| > 1/\lambda\) 的指数衰减分量（近场才显著） |
+| evanescent wave | 倏逝波 | \(\lvert f\rvert > 1/\lambda\) 的指数衰减分量（近场才显著） |
 | Fresnel number | 菲涅耳数 | \(N_F = w^2/\lambda z\)；≲1 为 Fresnel 区，≪1 为 Fraunhofer 区 |
 | Fraunhofer (far field) | 夫琅禾费（远场） | 源场的缩放傅里叶变换（式 4.30）；无传递函数 |
 | paraxial | 傍轴 | 只考虑与光轴小角（≲0.1 rad）光线的近似 |
