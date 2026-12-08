@@ -7281,8 +7281,8 @@ scikit-learn 内置数据集通常保存为 <strong>Bunch 对象</strong>，里�
 <p>回归问题的 <code>score</code> 返回 <strong>R² 分数</strong>（决定系数，coefficient of determination）——回归模型预测优度的度量。R² 等于 1 对应完美预测，等于 0 对应常数模型（总是预测训练集响应 <span class="arithmatex">\(y_{train}\)</span> 的平均值）。这里的 0.83 表示拟合相对较好。</p>
 <div class="admonition note">
 <p class="admonition-title">拓展：R² 的严格定义，以及它能小于 0</p>
-<p>原书说 R²"位于 0 到 1 之间"，这是简化说法。严格定义为
-[ R^2 = 1 - \frac{\sum_i (y_i - \hat{y}_i)^2}{\sum_i (y_i - \bar{y})^2} ]
+<p>原书说 R²"位于 0 到 1 之间"，这是简化说法。严格定义为</p>
+<p>[ R^2 = 1 - \frac{\sum_i (y_i - \hat{y}_i)^2}{\sum_i (y_i - \bar{y})^2} ]
 分母是"什么都不知道、闭眼猜均值"的误差。如果模型比闭眼猜均值还差（分子更大），R² 就会是<strong>负数</strong>——scikit-learn 的 <code>score</code> 在那种情况下会返回负值，通常意味着模型或数据出了大问题。</p>
 </div>
 <h4 id="4-分析-KNeighborsRegressor">4. 分析 KNeighborsRegressor<a class="headerlink" href="#4-分析-KNeighborsRegressor" title="Permanent link">#</a></h4>
@@ -7389,8 +7389,8 @@ scikit-learn 内置数据集通常保存为 <strong>Bunch 对象</strong>，里�
 <p>岭回归（ridge regression）也是用于回归的线性模型，预测公式与普通最小二乘法相同。但对系数（<span class="arithmatex">\(w\)</span>）的选择不仅要在训练数据上预测得好，还要满足<strong>附加约束：系数尽量小</strong>——<span class="arithmatex">\(w\)</span> 的所有元素都应接近于 0。直观上，这意味着每个特征对输出的影响应尽可能小（斜率很小），同时仍给出很好的预测结果。这种约束是<strong>正则化（regularization）</strong> 的一个例子：对模型做显式约束以避免过拟合。岭回归用到的是 <strong>L2 正则化</strong>（数学上，惩罚的是系数向量的 L2 范数，即 <span class="arithmatex">\(w\)</span> 的欧氏长度）。</p>
 <div class="admonition note">
 <p class="admonition-title">拓展：岭回归的目标函数</p>
-<p>"既拟合得好，又要求系数小"写成一行就是
-[ \min_{w,\,b} \; \sum_{i=1}^{n} \left( y_i - \hat{y}<em j="1">i \right)^2 + \alpha \sum</em> w_j^2 ]
+<p>"既拟合得好，又要求系数小"写成一行就是</p>
+<p>[ \min_{w,\,b} \; \sum_{i=1}^{n} \left( y_i - \hat{y}<em j="1">i \right)^2 + \alpha \sum</em> w_j^2 ]
 前一项管"拟合训练数据"，后一项管"系数别太大"，}^{p<span class="arithmatex">\(\alpha\)</span> 就是两者之间的拨码。scikit-learn 里 <code>Ridge</code> 求解的就是这个带 L2 惩罚的最小二乘问题。</p>
 </div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># ===== 书 2.3.3 节：Ridge 与 alpha 参数 =====</span>
@@ -7609,8 +7609,8 @@ scikit-learn 内置数据集通常保存为 <strong>Bunch 对象</strong>，里�
 </div>
 <div class="admonition note">
 <p class="admonition-title">拓展：LogisticRegression 的"logistic"在哪</p>
-<p>线性部分 <span class="arithmatex">\(z = w \cdot x + b\)</span> 算完后，LogisticRegression 用 <strong>sigmoid/logistic 函数</strong>把 <span class="arithmatex">\(z\)</span> 压成概率：
-[ p = \sigma(z) = \frac{1}{1 + e^{-z}} ]
+<p>线性部分 <span class="arithmatex">\(z = w \cdot x + b\)</span> 算完后，LogisticRegression 用 <strong>sigmoid/logistic 函数</strong>把 <span class="arithmatex">\(z\)</span> 压成概率：</p>
+<p>[ p = \sigma(z) = \frac{1}{1 + e^{-z}} ]
 <span class="arithmatex">\(p &gt; 0.5 \Leftrightarrow z &gt; 0\)</span>，所以预测规则与线性 SVM 完全一样——区别在于训练时的损失函数：Logistic 回归最大化训练数据的<strong>对数似然</strong>，因此天然输出概率；线性 SVM 只关心边界附近的点（第 5 章再细看）。sigmoid 也可以解释 2.4 节里 <code>decision_function</code> 与 <code>predict_proba</code> 的关系。</p>
 </div>
 <h4 id="6-用于多分类的线性模型">6. 用于多分类的线性模型<a class="headerlink" href="#6-用于多分类的线性模型" title="Permanent link">#</a></h4>
@@ -7734,8 +7734,8 @@ scikit-learn 所有模型的 <code>fit</code> 方法都返回 <code>self</code>�
 <p>朴素贝叶斯与线性模型的许多优缺点相同：训练和预测都快、训练过程容易理解、对高维稀疏数据效果好、对参数相对鲁棒。它是很好的基准模型，常用于<strong>非常大的数据集</strong>——大到连线性模型训练都要花大量时间的那种。</p>
 <div class="admonition note">
 <p class="admonition-title">拓展：为什么"朴素"？</p>
-<p>朴素贝叶斯的名字来自<strong>贝叶斯定理</strong>加一个"天真"的假设。预测类别时真正想要的是后验概率 <span class="arithmatex">\(P(y \mid x_1,\dots,x_p)\)</span>，按贝叶斯定理
-[ P(y \mid x_1, \dots, x_p) \propto P(y) \prod_{j=1}^{p} P(x_j \mid y) ]
+<p>朴素贝叶斯的名字来自<strong>贝叶斯定理</strong>加一个"天真"的假设。预测类别时真正想要的是后验概率 <span class="arithmatex">\(P(y \mid x_1,\dots,x_p)\)</span>，按贝叶斯定理</p>
+<p>[ P(y \mid x_1, \dots, x_p) \propto P(y) \prod_{j=1}^{p} P(x_j \mid y) ]
 把联合分布拆成每个特征的连乘，需要假设"给定类别，特征之间相互独立"——现实中几乎从不成立（比如文本里"San"后面大概率是"Francisco"），所以说它"朴素"。就算假设不成立，分类结果往往照样够用；前面说的 alpha 平滑则解决"某特征在某类别下从没出现过、概率估成 0"的问题。</p>
 </div>
 <h3 id="235-决策树">2.3.5 决策树<a class="headerlink" href="#235-决策树" title="Permanent link">#</a></h3>
