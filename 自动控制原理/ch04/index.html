@@ -4514,6 +4514,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#3-零度根轨迹" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 零度根轨迹
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6193,6 +6204,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#3-零度根轨迹" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 零度根轨迹
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6371,6 +6393,7 @@
           <span class="brleaf">根轨迹方程（式4-8）</span>
           <span class="brleaf">相角条件（充要）</span>
           <span class="brleaf">模值条件（定 K<sup>*</sup>）</span>
+          <span class="brleaf">课件例：临界增益与响应族</span>
         </div>
       </div>
       <div class="brrow">
@@ -6384,6 +6407,8 @@
           <span class="brleaf">起始角 θ<sub>p</sub>／终止角 φ<sub>z</sub></span>
           <span class="brleaf">与虚轴交点（劳斯）</span>
           <span class="brleaf">根之和 ∑s<sub>i</sub>=∑p<sub>i</sub>（表4-1）</span>
+          <span class="brleaf">法则编号对照（教材↔课件）</span>
+          <span class="brleaf">作图规范（课件要求）</span>
         </div>
       </div>
       <div class="brrow">
@@ -6405,6 +6430,8 @@
           <span class="brleaf">等效开环传函 G=AP/Q</span>
           <span class="brleaf">例4-6 三系统对比（表4-2）</span>
           <span class="brleaf">附加开环零点（图4-20/21）</span>
+          <span class="brleaf">课件例：测速反馈 Kt／τ（m&gt;n）</span>
+          <span class="brleaf">零度根轨迹（课件补充）</span>
         </div>
       </div>
       <div class="brrow">
@@ -6416,6 +6443,8 @@
           <span class="brleaf">主导极点法（6倍/2~3倍）</span>
           <span class="brleaf">增益核算 Φ(0)=1</span>
           <span class="brleaf">零极点影响七条（图4-22）</span>
+          <span class="brleaf">定性三条与 45° 线（课件）</span>
+          <span class="brleaf">主导极点估算例（课件）</span>
         </div>
       </div>
       <div class="brrow">
@@ -6427,6 +6456,7 @@
           <span class="brleaf">sgrid 等 ζ/ω<sub>n</sub> 网格</span>
           <span class="brleaf">rlocfind 思路</span>
           <span class="brleaf">例4-7 参数根轨迹（双tab）</span>
+          <span class="brleaf">课件例4-14～4-16（双tab）</span>
         </div>
       </div>
     </div>
@@ -6464,6 +6494,152 @@ s_1=-1+\sqrt{1-2K}, \qquad s_2=-1-\sqrt{1-2K}
 <p><strong>(1) 稳定性</strong>：开环增益从零变到无穷时，图 4-2 上的根轨迹不会越过虚轴进入右半 <span class="arithmatex">\(s\)</span> 平面，因此图 4-1 系统对所有 <span class="arithmatex">\(K\)</span> 值都稳定——与 3-5 节的结论一致。分析高阶系统的根轨迹图时，轨迹可能越过虚轴进入 <span class="arithmatex">\(s\)</span> 右半平面，此时<strong>根轨迹与虚轴交点处的 <span class="arithmatex">\(K\)</span> 值就是临界开环增益</strong>。</p>
 <p><strong>(2) 稳态性能</strong>：图 4-2 系统开环在坐标原点有一个极点，属 I 型系统，根轨迹上的 <span class="arithmatex">\(K\)</span> 值就是静态速度误差系数。给定稳态误差要求后，由根轨迹图可以确定闭环极点位置的容许范围。一般情况下根轨迹图上标注的参数不是开环增益而是<strong>根轨迹增益</strong>——开环增益和根轨迹增益之间仅相差一个比例常数，很容易换算；其他参数变化的根轨迹图情况类似。</p>
 <p><strong>(3) 动态性能</strong>：由图 4-2，<span class="arithmatex">\(0&lt;K&lt;0.5\)</span> 时所有闭环极点位于实轴上，系统为过阻尼系统，单位阶跃响应为非周期过程；<span class="arithmatex">\(K=0.5\)</span> 时闭环两个实数极点重合，为临界阻尼系统，响应仍非周期但比 <span class="arithmatex">\(0&lt;K&lt;0.5\)</span> 快；<span class="arithmatex">\(K&gt;0.5\)</span> 时闭环极点为复数极点，系统欠阻尼，单位阶跃响应为阻尼振荡过程，超调量随 <span class="arithmatex">\(K\)</span> 增大而加大，但调节时间变化不显著。</p>
+<div class="admonition note">
+<p class="admonition-title">课件补充：直接解特征根画轨迹——开环含不稳定极点的例子</p>
+<p>课件在讲绘制法则之前，先用"直接解闭环特征根"的办法画了两个二阶系统的轨迹，本例是其中带右半平面极点的一个：单位反馈系统开环传递函数</p>
+<div class="arithmatex">\[
+G(s)=\frac{K}{(s-1)(s+3)}
+\]</div>
+<p>本例开环增益 <span class="arithmatex">\(K\)</span> 就是根轨迹增益 <span class="arithmatex">\(K^*\)</span>（分子已是零极点形式）。闭环特征方程与特征根为</p>
+<div class="arithmatex">\[
+s^2+2s+K-3=0,\qquad s_{1,2}=-1\pm\sqrt{4-K}
+\]</div>
+<p>两条分支从开环极点 <span class="arithmatex">\(+1\)</span> 与 <span class="arithmatex">\(-3\)</span> 出发在实轴上相向移动；<span class="arithmatex">\(K=3\)</span> 时较右的根到达原点，所以轨迹与虚轴交于原点，<strong>临界开环增益 <span class="arithmatex">\(K=3\)</span></strong>。其余区间：</p>
+<ul>
+<li><span class="arithmatex">\(0&lt;K&lt;3\)</span>：特征根一正一负，系统不稳定；</li>
+<li><span class="arithmatex">\(K=3\)</span>：临界稳定，根为 <span class="arithmatex">\(0\)</span> 和 <span class="arithmatex">\(-2\)</span>；</li>
+<li><span class="arithmatex">\(3&lt;K&lt;4\)</span>：两个不等负实根，过阻尼，阶跃响应单调；</li>
+<li><span class="arithmatex">\(K=4\)</span>：<span class="arithmatex">\(-1\)</span> 为二重根，临界阻尼；</li>
+<li><span class="arithmatex">\(K&gt;4\)</span>：共轭复根 <span class="arithmatex">\(-1\pm\mathrm{j}\sqrt{K-4}\)</span>，欠阻尼。由 <span class="arithmatex">\(s^2+2s+(K-3)\)</span> 得 <span class="arithmatex">\(\omega_n=\sqrt{K-3}\)</span>、<span class="arithmatex">\(\zeta=1/\sqrt{K-3}\)</span>：<span class="arithmatex">\(K=6\)</span> 时 <span class="arithmatex">\(\zeta=0.577\)</span>、超调 10.8%；<span class="arithmatex">\(K=8\)</span> 时 <span class="arithmatex">\(\zeta=0.447\)</span>、超调 20.8%。</li>
+</ul>
+<p>与图 4-2 系统对比：开环极点全在左半平面时，轨迹可以全程不越虚轴、所有增益都稳定；开环含右半平面极点时，增益必须调过临界值系统才稳定——正文"根轨迹与虚轴交点处的 <span class="arithmatex">\(K\)</span> 值就是临界开环增益"在这类系统上最直观。另外注意阶跃响应终值为 <span class="arithmatex">\(K/(K-3)\)</span>，<span class="arithmatex">\(K\)</span> 越接近 3 终值越大（<span class="arithmatex">\(K=3.5\)</span> 时终值 7）。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">MATLAB</label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c">% ===== 课件第 9 页：不同 K 下的阶跃响应（K/((s-1)(s+3))）=====</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">clear</span><span class="p">;</span><span class="w"> </span><span class="n">clc</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="s">s</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tf</span><span class="p">(</span><span class="s">'s'</span><span class="p">);</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">Ktemp</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mf">3.5</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">];</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">figure</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="s">for</span><span class="w"> </span><span class="s">kk</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">K</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Ktemp</span><span class="p">(</span><span class="n">kk</span><span class="p">);</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">K</span><span class="o">/</span><span class="p">(</span><span class="n">s</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">s</span><span class="o">+</span><span class="mi">3</span><span class="p">);</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="n">TR</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">G</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">G</span><span class="p">);</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="n">t</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span><span class="mf">0.01</span><span class="p">:</span><span class="mi">20</span><span class="p">;</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="nb">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="n">kk</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="nb">step</span><span class="p">(</span><span class="n">TR</span><span class="p">,</span><span class="n">t</span><span class="p">);</span><span class="w"> </span><span class="n">grid</span><span class="w"> </span><span class="s">on</span><span class="p">;</span><span class="w"> </span><span class="n">hold</span><span class="w"> </span><span class="s">on</span><span class="p">;</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="nb">xlabel</span><span class="p">(</span><span class="s">'t'</span><span class="p">);</span><span class="w"> </span><span class="nb">ylabel</span><span class="p">(</span><span class="s">'c(t)'</span><span class="p">)</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="nb">title</span><span class="p">([</span><span class="s">'Step response; k='</span><span class="p">,</span><span class="nb">num2str</span><span class="p">(</span><span class="n">K</span><span class="p">)])</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="nb">ylim</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">10</span><span class="p">])</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">end</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="c">% 终值 K/(K-3)：7 / 4 / 2 / 1.6；超调 0% / 0% / 10.8% / 20.8%</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># ===== 课件第 9 页：不同 K 下的阶跃响应（K/((s-1)(s+3))）=====</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">control</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ct</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">Ktemp</span> <span class="o">=</span> <span class="p">[</span><span class="mf">3.5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="n">Ktemp</span><span class="p">:</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">([</span><span class="n">K</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">convolve</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]))</span>   <span class="c1"># K/((s-1)(s+3))</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">TR</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">feedback</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">t</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">step_response</span><span class="p">(</span><span class="n">TR</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">))</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"K=</span><span class="si">{</span><span class="n">K</span><span class="si">}</span><span class="s2">: 极点 </span><span class="si">{</span><span class="n">ct</span><span class="o">.</span><span class="n">poles</span><span class="p">(</span><span class="n">TR</span><span class="p">)</span><span class="si">}</span><span class="s2">, 终值 </span><span class="si">{</span><span class="n">ct</span><span class="o">.</span><span class="n">dcgain</span><span class="p">(</span><span class="n">TR</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, "</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>          <span class="sa">f</span><span class="s2">"超调 </span><span class="si">{</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">-</span><span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">/</span><span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="mi">100</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="c1"># 预期输出：</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="c1"># K=3.5: 极点 [-1.707 -0.293]（过阻尼），终值 7.000，超调 0.0%</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="c1"># K=4:   极点 [-1. -1.]（临界阻尼），终值 4.000，超调 0.0%</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="c1"># K=6:   极点 [-1.±1.414j]（ζ=0.577），终值 2.000，超调 10.8%</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="c1"># K=8:   极点 [-1.±2j]（ζ=0.447），终值 1.600，超调 20.8%</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">课件补充：第二个例子——与图 4-1 同型系统的性能分析（含课件笔误）</p>
+<p>课件又用 <span class="arithmatex">\(G(s)=\dfrac{K}{s(0.25s+1)}=\dfrac{4K}{s(s+4)}\)</span> 把图 4-1/图 4-2 的流程完整重走了一遍（时间常数减半，开环增益 <span class="arithmatex">\(K\)</span> 与根轨迹增益差 4 倍）。特征方程与特征根为</p>
+<div class="arithmatex">\[
+s^2+4s+4K=0,\qquad s_{1,2}=-2\pm2\sqrt{1-K}
+\]</div>
+<ul>
+<li><span class="arithmatex">\(K=0\)</span>：根 <span class="arithmatex">\(0\)</span>、<span class="arithmatex">\(-4\)</span>，恰是两个开环极点；</li>
+<li><span class="arithmatex">\(0&lt;K&lt;1\)</span>：两个不等负实根，过阻尼；</li>
+<li><span class="arithmatex">\(K=1\)</span>：<span class="arithmatex">\(-2\)</span> 为二重根，临界阻尼——轨迹在 <span class="arithmatex">\(-2\)</span> 处分离；</li>
+<li><span class="arithmatex">\(K&gt;1\)</span>：共轭复根，实部恒为 <span class="arithmatex">\(-2\)</span>，虚部 <span class="arithmatex">\(\pm2\sqrt{K-1}\)</span> 随 <span class="arithmatex">\(K\)</span> 增大（<span class="arithmatex">\(K=2\)</span> 时根为 <span class="arithmatex">\(-2\pm\mathrm{j}2\)</span>）。</li>
+</ul>
+<p>三方面性能（课件结论）：<strong>稳定性</strong>——轨迹全在左半平面，所有 <span class="arithmatex">\(K&gt;0\)</span> 都稳定；<strong>稳态性能</strong>——开环含一个积分环节，属 I 型系统，阶跃稳态误差为 0，斜坡输入 <span class="arithmatex">\(r(t)=V_0 t\)</span> 下稳态误差为 <span class="arithmatex">\(V_0/K\)</span>（此时 <span class="arithmatex">\(K\)</span> 就是 <span class="arithmatex">\(K_v\)</span>），加速度输入下稳态误差为无穷；<strong>动态性能</strong>——随 <span class="arithmatex">\(K\)</span> 增大依次经历"过阻尼→临界阻尼→欠阻尼"，<span class="arithmatex">\(\zeta=1/\sqrt{K}\)</span>，超调量随 <span class="arithmatex">\(K\)</span> 增大而加大。由此可归纳出根轨迹法的两条用处：直观分析参数变化对性能的影响；反过来按性能指标确定闭环极点的容许位置、进而定出参数取值。</p>
+<p>课件的手绘轨迹如下（图上标注的 <span class="arithmatex">\(k\)</span> 是开环增益：两端 <span class="arithmatex">\(k=0\)</span>，分离点 <span class="arithmatex">\(k=1\)</span>，对应根轨迹增益 <span class="arithmatex">\(K^*=4\)</span>；实轴轨迹用粗线、渐近线画虚线、轨迹带箭头——即 4.2 节末的作图规范）：</p>
+<p><img alt="" class="lq-img" src="../images/ch04/ppt-013.png" /></p>
+<p><em>课件 P13：<span class="arithmatex">\(4K/[s(s+4)]\)</span> 的手绘根轨迹（图上 <span class="arithmatex">\(k\)</span> 为开环增益，分离点在 <span class="arithmatex">\(k=1\)</span>；截自课件）</em></p>
+<div class="admonition warning">
+<p class="admonition-title">课件笔误</p>
+<p>本页文字有两处笔误，均已按 <span class="arithmatex">\(s_2=-2-2\sqrt{1-K}\)</span> 核算改正：其一，"当 <span class="arithmatex">\(K=0\)</span> 时 <span class="arithmatex">\(s_1=0\)</span>、<span class="arithmatex">\(s_2=-1\)</span>"应为 <span class="arithmatex">\(s_2=-4\)</span>（极点在 <span class="arithmatex">\(-4\)</span>，不在 <span class="arithmatex">\(-1\)</span>）；其二，"<span class="arithmatex">\(s_2\)</span> 从 <span class="arithmatex">\(-1\)</span> 点向右移"应为"<span class="arithmatex">\(s_2\)</span> 从 <span class="arithmatex">\(-4\)</span> 点向右移"（<span class="arithmatex">\(K\)</span> 从 0 增到 1 时 <span class="arithmatex">\(s_2\)</span> 从 <span class="arithmatex">\(-4\)</span> 右移至分离点 <span class="arithmatex">\(-2\)</span>）。</p>
+</div>
+<p>不同 <span class="arithmatex">\(K\)</span> 下的三种输入响应族（阶跃/斜坡/加速度，对应课件第二段 MATLAB 代码）：</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">MATLAB</label><label for="__tabbed_2_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c">% ===== 课件第 16 页：不同 K 下的阶跃/斜坡/加速度响应 =====</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">clear</span><span class="p">;</span><span class="w"> </span><span class="n">clc</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="s">s</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tf</span><span class="p">(</span><span class="s">'s'</span><span class="p">);</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">Ktemp</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">];</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">t</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="mf">0.01</span><span class="p">:</span><span class="mi">20</span><span class="p">)</span><span class="o">'</span><span class="p">;</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">figure</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="s">for</span><span class="w"> </span><span class="s">kk</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="nb">numel</span><span class="p">(</span><span class="n">Ktemp</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="n">K</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Ktemp</span><span class="p">(</span><span class="n">kk</span><span class="p">);</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">K</span><span class="o">/</span><span class="n">s</span><span class="o">/</span><span class="p">(</span><span class="mf">0.25</span><span class="o">*</span><span class="n">s</span><span class="o">+</span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="n">TR</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">G</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">G</span><span class="p">);</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="n">c_d</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">step</span><span class="p">(</span><span class="n">TR</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">);</span><span class="w">                    </span><span class="c">% 第一排：单位位移输入 r(t)=1</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="nb">subplot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="n">kk</span><span class="p">)</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">    </span><span class="nb">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="nb">ones</span><span class="p">(</span><span class="nb">size</span><span class="p">(</span><span class="n">t</span><span class="p">)),</span><span class="w"> </span><span class="s">'k--'</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">c_d</span><span class="p">,</span><span class="w"> </span><span class="s">'b-'</span><span class="p">,</span><span class="w"> </span><span class="s">'LineWidth'</span><span class="p">,</span><span class="w"> </span><span class="mf">1.2</span><span class="p">)</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="nb">grid</span><span class="w"> </span><span class="n">on</span><span class="p">;</span><span class="w"> </span><span class="nb">xlabel</span><span class="p">(</span><span class="s">'t (s)'</span><span class="p">);</span><span class="w"> </span><span class="nb">ylabel</span><span class="p">(</span><span class="s">'r(t), c(t)'</span><span class="p">)</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="nb">title</span><span class="p">([</span><span class="s">'Step response; K='</span><span class="p">,</span><span class="nb">num2str</span><span class="p">(</span><span class="n">K</span><span class="p">)])</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="nb">legend</span><span class="p">(</span><span class="s">'r(t)=1'</span><span class="p">,</span><span class="s">'c(t)'</span><span class="p">,</span><span class="s">'Location'</span><span class="p">,</span><span class="s">'best'</span><span class="p">)</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">    </span><span class="n">c_v</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">step</span><span class="p">(</span><span class="n">TR</span><span class="o">/</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">);</span><span class="w">                  </span><span class="c">% 第二排：单位速度输入 r(t)=t</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">    </span><span class="nb">subplot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="n">kk</span><span class="o">+</span><span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="nb">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s">'k--'</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">c_v</span><span class="p">,</span><span class="w"> </span><span class="s">'b-'</span><span class="p">,</span><span class="w"> </span><span class="s">'LineWidth'</span><span class="p">,</span><span class="w"> </span><span class="mf">1.2</span><span class="p">)</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">    </span><span class="nb">grid</span><span class="w"> </span><span class="n">on</span><span class="p">;</span><span class="w"> </span><span class="nb">xlabel</span><span class="p">(</span><span class="s">'t (s)'</span><span class="p">);</span><span class="w"> </span><span class="nb">ylabel</span><span class="p">(</span><span class="s">'r(t), c(t)'</span><span class="p">)</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">    </span><span class="nb">title</span><span class="p">([</span><span class="s">'Ramp response; K='</span><span class="p">,</span><span class="nb">num2str</span><span class="p">(</span><span class="n">K</span><span class="p">)])</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">    </span><span class="nb">legend</span><span class="p">(</span><span class="s">'r(t)=t'</span><span class="p">,</span><span class="s">'c(t)'</span><span class="p">,</span><span class="s">'Location'</span><span class="p">,</span><span class="s">'best'</span><span class="p">)</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">    </span><span class="n">c_a</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">step</span><span class="p">(</span><span class="n">TR</span><span class="o">/</span><span class="n">s</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">);</span><span class="w">                </span><span class="c">% 第三排：单位加速度输入 r(t)=t^2/2</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">    </span><span class="nb">subplot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="n">kk</span><span class="o">+</span><span class="mi">8</span><span class="p">)</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="w">    </span><span class="nb">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="o">*</span><span class="n">t</span><span class="o">.^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">'k--'</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">c_a</span><span class="p">,</span><span class="w"> </span><span class="s">'b-'</span><span class="p">,</span><span class="w"> </span><span class="s">'LineWidth'</span><span class="p">,</span><span class="w"> </span><span class="mf">1.2</span><span class="p">)</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="w">    </span><span class="nb">grid</span><span class="w"> </span><span class="n">on</span><span class="p">;</span><span class="w"> </span><span class="nb">xlabel</span><span class="p">(</span><span class="s">'t (s)'</span><span class="p">);</span><span class="w"> </span><span class="nb">ylabel</span><span class="p">(</span><span class="s">'r(t), c(t)'</span><span class="p">)</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="w">    </span><span class="nb">title</span><span class="p">([</span><span class="s">'Parabolic response; K='</span><span class="p">,</span><span class="nb">num2str</span><span class="p">(</span><span class="n">K</span><span class="p">)])</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="w">    </span><span class="nb">legend</span><span class="p">(</span><span class="s">'r(t)=t^2/2'</span><span class="p">,</span><span class="s">'c(t)'</span><span class="p">,</span><span class="s">'Location'</span><span class="p">,</span><span class="s">'best'</span><span class="p">)</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="k">end</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># ===== 课件第 16 页：不同 K 下的阶跃/斜坡/加速度响应 =====</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">control</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ct</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">Ktemp</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="n">Ktemp</span><span class="p">:</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">([</span><span class="n">K</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>                <span class="c1"># K/(s(0.25s+1))</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="n">TR</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">feedback</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">t</span><span class="p">,</span> <span class="n">c_d</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">step_response</span><span class="p">(</span><span class="n">TR</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>                    <span class="c1"># r(t)=1</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    <span class="n">t</span><span class="p">,</span> <span class="n">c_v</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">step_response</span><span class="p">(</span><span class="n">TR</span> <span class="o">*</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">([</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span> <span class="n">t</span><span class="p">)</span>     <span class="c1"># r(t)=t</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="n">t</span><span class="p">,</span> <span class="n">c_a</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">step_response</span><span class="p">(</span><span class="n">TR</span> <span class="o">*</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">([</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span> <span class="n">t</span><span class="p">)</span>  <span class="c1"># r(t)=t^2/2</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="n">ess_v</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">c_v</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>                     <span class="c1"># 斜坡稳态误差（输出端）</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"K=</span><span class="si">{</span><span class="n">K</span><span class="si">}</span><span class="s2">: 极点 </span><span class="si">{</span><span class="n">ct</span><span class="o">.</span><span class="n">poles</span><span class="p">(</span><span class="n">TR</span><span class="p">)</span><span class="si">}</span><span class="s2">, 阶跃终值 </span><span class="si">{</span><span class="n">c_d</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, 斜坡稳态误差 </span><span class="si">{</span><span class="n">ess_v</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="c1"># 预期输出：</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="c1"># K=0.5: 极点 [-3.414 -0.586]（过阻尼），阶跃终值 1.000，斜坡稳态误差 2.000</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="c1"># K=1:   极点 [-2. -2.]（临界阻尼），斜坡稳态误差 1.000</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="c1"># K=2:   极点 [-2.±2j]（ζ=0.707，超调 4.3%），斜坡稳态误差 0.500</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="c1"># K=8:   极点 [-2.±5.292j]（ζ=0.354，超调 30.5%），斜坡稳态误差 0.125</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="c1"># 加速度输入下稳态误差均为无穷（I 型系统对加速度输入无跟踪能力）</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
 <p>上述分析表明根轨迹与系统性能联系密切。但高阶系统用解析法绘制根轨迹显然不适用——希望有简便的图解方法，根据已知开环传递函数迅速绘出闭环根轨迹。为此先研究<strong>闭环零、极点与开环零、极点之间的关系</strong>。</p>
 <h3 id="闭环零极点与开环零极点之间的关系">闭环零、极点与开环零、极点之间的关系<a class="headerlink" href="#闭环零极点与开环零极点之间的关系" title="Permanent link">#</a></h3>
 <p>开环零、极点是已知的，建立它们与闭环零、极点的关系，有助于绘制闭环根轨迹，并由此导出根轨迹方程。</p>
@@ -6536,6 +6712,62 @@ K^*=\frac{\prod\limits_{i=1}^{n}\left\vert s-p_i\right\vert}{\prod\limits_{j=1}^
 <h2 id="42-常规根轨迹的绘制法则">4.2 常规根轨迹的绘制法则<a class="headerlink" href="#42-常规根轨迹的绘制法则" title="Permanent link">#</a></h2>
 <p>本节讨论绘制常规根轨迹的法则和闭环极点的确定方法，重点放在法则的叙述和证明上。法则非常简单，熟练掌握后分析和设计控制系统非常有益。</p>
 <p>以下讨论假定变化参数是根轨迹增益 <span class="arithmatex">\(K^*\)</span>；可变参数为系统其他参数时这些法则仍然适用。用这些法则绘出的根轨迹，其相角遵循 <span class="arithmatex">\(180^\circ+2k\pi\)</span> 条件，因此也称 <strong>180°根轨迹</strong>，相应绘制法则也称 180°根轨迹的绘制法则。</p>
+<div class="admonition note">
+<p class="admonition-title">课件补充：绘制法则的两套编号（教材 ↔ 课件）</p>
+<p>教材把八条法则按"起点终点—分支数对称—渐近线—实轴—分离点—起止角—虚轴交点—根之和"编号；课件把同样的内容拆成<strong>九条</strong>、编号顺序也不同。对照如下，对着课件复习时先换算编号：</p>
+<table>
+<thead>
+<tr>
+<th>本笔记（教材）</th>
+<th>课件</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>法则 1</td>
+<td>法则 3</td>
+<td>起点和终点</td>
+</tr>
+<tr>
+<td>法则 2</td>
+<td>法则 1、2</td>
+<td>课件把"分支数"和"连续性对称性"拆成两条</td>
+</tr>
+<tr>
+<td>法则 3</td>
+<td>法则 5</td>
+<td>渐近线</td>
+</tr>
+<tr>
+<td>法则 4</td>
+<td>法则 4</td>
+<td>实轴上的分布</td>
+</tr>
+<tr>
+<td>法则 5</td>
+<td>法则 7</td>
+<td>分离点与分离角</td>
+</tr>
+<tr>
+<td>法则 6</td>
+<td>法则 6</td>
+<td>起始角与终止角</td>
+</tr>
+<tr>
+<td>法则 7</td>
+<td>法则 8</td>
+<td>与虚轴的交点</td>
+</tr>
+<tr>
+<td>法则 8</td>
+<td>法则 9</td>
+<td>根之和</td>
+</tr>
+</tbody>
+</table>
+<p>课件页面顺序里"法则 9（根之和）"排在"法则 8（虚轴交点）"之前，属排页顺序问题，内容无冲突。本章正文一律用教材编号，涉及课件编号处另行注明。</p>
+</div>
 <h3 id="法则-1根轨迹的起点和终点">法则 1：根轨迹的起点和终点<a class="headerlink" href="#法则-1根轨迹的起点和终点" title="Permanent link">#</a></h3>
 <p><strong>根轨迹起于开环极点，终于开环零点。</strong></p>
 <p><strong>证明思路</strong>：起点指 <span class="arithmatex">\(K^*=0\)</span> 的根轨迹点，终点指 <span class="arithmatex">\(K^*\to\infty\)</span> 的根轨迹点。由式 (4.6) 得闭环特征方程</p>
@@ -6565,7 +6797,7 @@ s=z_j;\qquad j=1,2,\cdots,m
 <p><strong>根轨迹的分支数与开环有限零点数 <span class="arithmatex">\(m\)</span> 和有限极点数 <span class="arithmatex">\(n\)</span> 中的大者相等；根轨迹是连续的，且对称于实轴。</strong></p>
 <p><strong>证明思路</strong>：根轨迹是特征方程式的根随参数变化的轨迹，分支数必与闭环特征方程根的数目一致；由式 (4.11)，根的数目等于 <span class="arithmatex">\(m\)</span> 和 <span class="arithmatex">\(n\)</span> 中的大者。闭环特征方程的某些系数是 <span class="arithmatex">\(K^*\)</span> 的函数，<span class="arithmatex">\(K^*\)</span> 连续变化时系数随之连续变化，因而根的变化也连续——根轨迹具有连续性。闭环特征方程的根只有实根和复根两种：实根在实轴上，复根必共轭，根的集合自然对称于实轴。据此只需做出上半 <span class="arithmatex">\(s\)</span> 平面的根轨迹，再镜像画出下半平面。</p>
 <h3 id="法则-3根轨迹的渐近线">法则 3：根轨迹的渐近线<a class="headerlink" href="#法则-3根轨迹的渐近线" title="Permanent link">#</a></h3>
-<p><strong>当开环有限极点数 <span class="arithmatex">\(n\)</span> 大于有限零点数 <span class="arithmatex">\(m\)</span> 时，有 <span class="arithmatex">\(n-m\)</span> 条根轨迹分支沿渐近线趋向无穷远处</strong>，渐近线与实轴交角为 <span class="arithmatex">\(\varphi_a\)</span>、交点为 <span class="arithmatex">\(\sigma_a\)</span>：</p>
+<p><strong>当开环有限极点数 <span class="arithmatex">\(n\)</span> 大于有限零点数 <span class="arithmatex">\(m\)</span> 时，有 <span class="arithmatex">\(n-m\)</span> 条根轨迹分支沿渐近线趋向无穷远处</strong>，渐近线与实轴交角为 <span class="arithmatex">\(\varphi_a\)</span>、交点为 <span class="arithmatex">\(\sigma_a\)</span>（课件编为法则 5，其 <span class="arithmatex">\(k\)</span> 取值写作 <span class="arithmatex">\(k=0,\pm1,\cdots,n-m-1\)</span>，与教材取非负值等价）：</p>
 <div class="arithmatex">\[
 \varphi_a=\frac{(2k+1)\pi}{n-m};\qquad k=0,1,2,\cdots,n-m-1
 \tag{4.18}
@@ -6643,6 +6875,9 @@ s\left[1+\frac{a_1-b_1}{(n-m)s}\right]=(-K^*)^{\frac{1}{n-m}}
 <p><span class="arithmatex">\(s\)</span> 平面上式 (4.17) 是直线方程，与实轴交角 <span class="arithmatex">\(\varphi_a\)</span>、交点 <span class="arithmatex">\(\sigma_a\)</span>。<span class="arithmatex">\(k\)</span> 取不同值可得 <span class="arithmatex">\(n-m\)</span> 个 <span class="arithmatex">\(\varphi_a\)</span> 角而 <span class="arithmatex">\(\sigma_a\)</span> 不变，因此根轨迹渐近线是 <span class="arithmatex">\(n-m\)</span> 条与实轴交点为 <span class="arithmatex">\(\sigma_a\)</span>、交角为 <span class="arithmatex">\(\varphi_a\)</span> 的一组射线，如图 4-4（图中只画了一条渐近线）。</p>
 <p><img alt="" class="lq-img" src="../images/ch04/fig-4-4.png" /></p>
 <p><em>图 4-4 根轨迹渐近线（截自原书）</em></p>
+<p>课件把四种 <span class="arithmatex">\(n-m\)</span> 情形的渐近线布置画成一页对照图，比书图直观，画图前可先按它心算射线位置：</p>
+<p><img alt="" class="lq-img" src="../images/ch04/ppt-028.png" /></p>
+<p><em>课件 P28：<span class="arithmatex">\(n-m=1,2,3,4\)</span> 四种渐近线布置（截自课件）</em></p>
 <p><strong>例</strong>：设控制系统如图 4-5(a)，开环传递函数</p>
 <div class="arithmatex">\[
 G(s)=\frac{K^*(s+1)}{s(s+4)(s^2+2s+2)}
@@ -6675,7 +6910,7 @@ G(s)=\frac{K^*(s+1)}{s(s+4)(s^2+2s+2)}
 <p><em>图 4-6 实轴上的根轨迹（截自原书）</em></p>
 <p>对图 4-6 系统：<span class="arithmatex">\(z_1\)</span> 和 <span class="arithmatex">\(p_1\)</span> 之间、<span class="arithmatex">\(z_2\)</span> 和 <span class="arithmatex">\(p_4\)</span> 之间，以及 <span class="arithmatex">\(z_3\)</span> 和 <span class="arithmatex">\(-\infty\)</span> 之间的实轴部分都是根轨迹。</p>
 <h3 id="法则-5根轨迹的分离点与分离角">法则 5：根轨迹的分离点与分离角<a class="headerlink" href="#法则-5根轨迹的分离点与分离角" title="Permanent link">#</a></h3>
-<p>两条或两条以上根轨迹分支在 <span class="arithmatex">\(s\)</span> 平面上相遇又立即分开的点，称为<strong>根轨迹的分离点</strong>（breakaway point）。分离点坐标 <span class="arithmatex">\(d\)</span> 是下列方程的解：</p>
+<p>两条或两条以上根轨迹分支在 <span class="arithmatex">\(s\)</span> 平面上相遇又立即分开的点，称为<strong>根轨迹的分离点</strong>（breakaway point）（课件编为法则 7）。分离点坐标 <span class="arithmatex">\(d\)</span> 是下列方程的解：</p>
 <div class="arithmatex">\[
 \sum_{j=1}^{m}\frac{1}{d-z_j}=\sum_{i=1}^{n}\frac{1}{d-p_i}
 \tag{4.20}
@@ -6794,7 +7029,7 @@ G(s)=\frac{K^*(s+1.5)(s+2+\mathrm{j})(s+2-\mathrm{j})}{s(s+2.5)(s+0.5+\mathrm{j}
 <p>移项立即得到式 (4.23) 和式 (4.24)。相角条件中 <span class="arithmatex">\((2k+1)\pi\)</span> 与 <span class="arithmatex">\(-(2k+1)\pi\)</span> 等价，为便于计算，上面两式右端有的用 <span class="arithmatex">\(-(2k+1)\pi\)</span> 表示。</p>
 <p>（例 4-3 的起始角 <span class="arithmatex">\(79^\circ\)</span>、终止角 <span class="arithmatex">\(149.5^\circ\)</span> 就是按这两式算出的。）</p>
 <h3 id="法则-7根轨迹与虚轴的交点">法则 7：根轨迹与虚轴的交点<a class="headerlink" href="#法则-7根轨迹与虚轴的交点" title="Permanent link">#</a></h3>
-<p>若根轨迹与虚轴相交，交点上的 <span class="arithmatex">\(K^*\)</span> 值和 <span class="arithmatex">\(\omega\)</span> 值可用<strong>劳斯判据</strong>确定，也可令闭环特征方程中的 <span class="arithmatex">\(s=\mathrm{j}\omega\)</span>，分别令实部和虚部为零求得。</p>
+<p>若根轨迹与虚轴相交，交点上的 <span class="arithmatex">\(K^*\)</span> 值和 <span class="arithmatex">\(\omega\)</span> 值可用<strong>劳斯判据</strong>确定，也可令闭环特征方程中的 <span class="arithmatex">\(s=\mathrm{j}\omega\)</span>，分别令实部和虚部为零求得（课件编为法则 8）。</p>
 <p><strong>证明</strong>：根轨迹与虚轴相交，表示闭环存在纯虚根，意味着该 <span class="arithmatex">\(K^*\)</span> 值使闭环处于<strong>临界稳定状态</strong>。令劳斯表第一列中包含 <span class="arithmatex">\(K^*\)</span> 的项为零，即可确定交点处的 <span class="arithmatex">\(K^*\)</span> 值；一对纯虚根数值相同符号相异，利用劳斯表 <span class="arithmatex">\(s^2\)</span> 行的系数构造辅助方程必可解出纯虚根，即交点上的 <span class="arithmatex">\(\omega\)</span> 值。若根轨迹与正（负）虚轴有一个以上交点，则应采用劳斯表中幂大于 2 的 <span class="arithmatex">\(s\)</span> 偶次方行的系数构造辅助方程。</p>
 <p>另一种方法：将 <span class="arithmatex">\(s=\mathrm{j}\omega\)</span> 代入闭环特征方程</p>
 <div class="arithmatex">\[
@@ -6818,7 +7053,7 @@ G(s)H(s)=\frac{K^*}{s(s+3)(s^2+2s+2)}
 <div class="arithmatex">\[
 \frac{1}{d}+\frac{1}{d+3}+\frac{1}{d+1-\mathrm{j}}+\frac{1}{d+1+\mathrm{j}}=0
 \]</div>
-<p>试探法算出 <span class="arithmatex">\(d\approx-2.3\)</span>（精确解 <span class="arithmatex">\(-2.289\)</span>）。
+<p>试探法算出 <span class="arithmatex">\(d\approx-2.3\)</span>（精确解 <span class="arithmatex">\(-2.289\)</span>）。分离点方程的另两个根是一对共轭复数 <span class="arithmatex">\(d_{2,3}=-0.73\pm\mathrm{j}0.35\)</span>：把它们代入相角条件检验，各向量相角总和为 <span class="arithmatex">\(174.4^\circ\)</span>，不是 <span class="arithmatex">\(180^\circ\)</span> 的奇数倍，说明它们<strong>不在根轨迹上</strong>，应舍去——本系统实际只有一个实数分离点。（课件演示页曾把这对复数候选点与分离点并列给出，写作 <span class="arithmatex">\(d_{2,3}=-0.92\pm\mathrm{j}0.37\)</span>，数值也有出入，勘误已收入章末课件对照表。）
 4) <strong>起始角</strong>：量测各向量相角，算得 <span class="arithmatex">\(\theta_{p_1}=-71.6^\circ\)</span>。
 5) <strong>与虚轴交点</strong>：闭环特征方程</p>
 <div class="arithmatex">\[
@@ -6842,6 +7077,31 @@ s^0 &amp; K^* &amp; &amp;
 <p>用特征方程直接求也可：<span class="arithmatex">\(s=\mathrm{j}\omega\)</span> 代入得<strong>实部方程</strong> <span class="arithmatex">\(\omega^4-8\omega^2+K^*=0\)</span>，<strong>虚部方程</strong> <span class="arithmatex">\(-5\omega^3+6\omega=0\)</span>。虚部方程中 <span class="arithmatex">\(\omega=0\)</span> 显然不是所求解，故交点 <span class="arithmatex">\(\omega=\pm1.1\)</span>；代入实部方程得 <span class="arithmatex">\(K^*=8.16\)</span>，与劳斯表法完全一致。整个系统概略根轨迹如图 4-11。</p>
 <p><img alt="" class="lq-img" src="../images/ch04/fig-4-11.png" /></p>
 <p><em>图 4-11 例 4-4 的开环零、极点分布与概略根轨迹（截自原书）</em></p>
+<div class="admonition note">
+<p class="admonition-title">课件补充：三阶系统的虚轴交点——两种解法并排对比</p>
+<p>课件用更简单的三阶系统 <span class="arithmatex">\(G(s)=\dfrac{K^*}{s(s+1)(s+2)}\)</span> 同时演示两种解法。闭环特征方程</p>
+<div class="arithmatex">\[
+D(s)=s(s+1)(s+2)+K^*=s^3+3s^2+2s+K^*=0
+\]</div>
+<p><strong>解法一（劳斯判据）</strong>：</p>
+<div class="arithmatex">\[
+\begin{array}{c|cc}
+s^3 &amp; 1 &amp; 2\\
+s^2 &amp; 3 &amp; K^*\\
+s^1 &amp; (6-K^*)/3 &amp; \\
+s^0 &amp; K^* &amp;
+\end{array}
+\]</div>
+<p>令 <span class="arithmatex">\(s^1\)</span> 行首元为零得 <span class="arithmatex">\(K^*=6\)</span>；由 <span class="arithmatex">\(s^2\)</span> 行系数构造辅助方程 <span class="arithmatex">\(3s^2+6=0\)</span>，解出交点 <span class="arithmatex">\(s=\pm\mathrm{j}\sqrt{2}\approx\pm\mathrm{j}1.414\)</span>。</p>
+<p><strong>解法二（实部虚部方程）</strong>：<span class="arithmatex">\(s=\mathrm{j}\omega\)</span> 代入，<span class="arithmatex">\(D(\mathrm{j}\omega)=-\mathrm{j}\omega^3-3\omega^2+\mathrm{j}2\omega+K^*=0\)</span>，分别令</p>
+<div class="arithmatex">\[
+\mathrm{Re}[D(\mathrm{j}\omega)]=-3\omega^2+K^*=0,\qquad
+\mathrm{Im}[D(\mathrm{j}\omega)]=-\omega^3+2\omega=0
+\]</div>
+<p>虚部方程给 <span class="arithmatex">\(\omega=\pm\sqrt{2}\)</span>（<span class="arithmatex">\(\omega=0\)</span> 舍去），代回实部方程得 <span class="arithmatex">\(K^*=6\)</span>，与劳斯法完全一致。数值求根验证：<span class="arithmatex">\(K^*=6\)</span> 时闭环极点恰为 <span class="arithmatex">\(-3\)</span> 和 <span class="arithmatex">\(\pm\mathrm{j}\sqrt{2}\)</span>。课件画面上的劳斯表行标全部排成了 <span class="arithmatex">\(S^3\)</span>、部分单元格错乱，应以本表为准。</p>
+<p><img alt="" class="lq-img" src="../images/ch04/ppt-037.png" /></p>
+<p><em>课件 P37：三阶例的特征方程、劳斯表（行标排错）与临界值 <span class="arithmatex">\(K^*=6\)</span>、辅助方程 <span class="arithmatex">\(3s^2+6=0\)</span>（截自课件）</em></p>
+</div>
 <p>根据以上七个法则不难绘出概略根轨迹。为便于查阅，所有绘制法则统一归纳于表 4-1。</p>
 <p><strong>表 4-1 常规根轨迹的绘制法则</strong></p>
 <table>
@@ -6896,7 +7156,7 @@ s^0 &amp; K^* &amp; &amp;
 </tbody>
 </table>
 <h3 id="法则-8根之和">法则 8：根之和<a class="headerlink" href="#法则-8根之和" title="Permanent link">#</a></h3>
-<p>系统的闭环特征方程在 <span class="arithmatex">\(n&gt;m\)</span> 的一般情况下，可有不同形式的表示：</p>
+<p>系统的闭环特征方程在 <span class="arithmatex">\(n&gt;m\)</span> 的一般情况下，可有不同形式的表示（课件编为法则 9）：</p>
 <div class="arithmatex">\[
 \prod_{i=1}^{n}(s-p_i)+K^*\prod_{j=1}^{m}(s-z_j)
 =s^n+a_1 s^{n-1}+\cdots+a_{n-1}s+a_n
@@ -6923,6 +7183,17 @@ s^0 &amp; K^* &amp; &amp;
     F --&gt; G
     G --&gt; H[法则8&lt;br/&gt;根之和检查走向]
     H --&gt; I[概略根轨迹完成&lt;br/&gt;需要精确 K* 时用模值条件]</div>
+<div class="admonition tip">
+<p class="admonition-title">课件要求：手工绘制根轨迹的规范（考试按此给分）</p>
+<p>老师在课上明确了手绘根轨迹的几条硬性要求，作答时照做：</p>
+<ul>
+<li>先把闭环特征方程化成根轨迹方程的形式，画出开环零、极点分布图（"×"表极点、"○"表零点，横纵坐标同比例尺）；</li>
+<li><strong>实轴上的根轨迹不能画错</strong>，并用粗实线标出（判定口诀："向右看奇"）；</li>
+<li>渐近线、分离点一定要求出来并标注在图上；</li>
+<li>渐近线画<strong>虚线</strong>，根轨迹用粗实线并<strong>标出箭头</strong>（<span class="arithmatex">\(K^*\)</span> 增大方向）；</li>
+<li>起始角、终止角一般不会遇到，但法则要会；与虚轴交点课件并列给出两种解法（<span class="arithmatex">\(s=\mathrm{j}\omega\)</span> 实虚部方程、劳斯判据）。</li>
+</ul>
+</div>
 <h3 id="闭环极点的确定">闭环极点的确定<a class="headerlink" href="#闭环极点的确定" title="Permanent link">#</a></h3>
 <p>特定 <span class="arithmatex">\(K^*\)</span> 值下的闭环极点用<strong>模值条件</strong>确定。比较简单的方法：先用试探法确定实数闭环极点的数值，然后用综合除法得到其余闭环极点。若特定 <span class="arithmatex">\(K^*\)</span> 下闭环系统只有一对复数极点，可直接在概略根轨迹图上获得要求的闭环极点。</p>
 <p><strong>例 4-5</strong> 图 4-12 为空间站示意图。为有利于产生能量和进行通信，必须保持空间站对太阳和地球的合适指向。空间站的方位控制系统可由带执行机构和控制器的单位反馈控制系统表征，开环传递函数</p>
@@ -6959,36 +7230,36 @@ K^*=\frac{\prod\limits_{i=1}^{3}\left\vert d-p_i\right\vert}{\left\vert d-z_1\ri
 <p><em>图 4-14 方位控制系统根轨迹图（MATLAB）（截自原书）</em></p>
 <p><img alt="" class="lq-img" src="../images/ch04/fig-4-15.png" /></p>
 <p><em>图 4-15 方位控制系统单位阶跃响应（MATLAB）（截自原书）</em></p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">MATLAB</label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">MATLAB</label><label for="__tabbed_3_2">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c">% ===== 书 4-2 节 例4-5 空间站方位控制 =====</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">num</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="mi">20</span><span class="p">];</span><span class="w"> </span><span class="n">den</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="mi">144</span><span class="w"> </span><span class="mi">0</span><span class="p">];</span><span class="w"> </span><span class="n">G0</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tf</span><span class="p">(</span><span class="n">num</span><span class="p">,</span><span class="w"> </span><span class="n">den</span><span class="p">);</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">rlocus</span><span class="p">(</span><span class="n">G0</span><span class="p">);</span><span class="w"> </span><span class="nb">axis</span><span class="p">([</span><span class="o">-</span><span class="mi">30</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">-</span><span class="mi">20</span><span class="w"> </span><span class="mi">20</span><span class="p">]);</span><span class="w">          </span><span class="c">% 系统根轨迹（书图4-14）</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">K</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">G</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">K</span><span class="o">*</span><span class="n">G0</span><span class="p">;</span><span class="w"> </span><span class="n">sys</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">feedback</span><span class="p">(</span><span class="n">G</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">figure</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">t</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span><span class="mf">0.01</span><span class="p">:</span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="nb">step</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">);</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">axis</span><span class="p">([</span><span class="mi">0</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mf">1.2</span><span class="p">]);</span><span class="w"> </span><span class="nb">grid</span><span class="p">;</span><span class="w">                   </span><span class="c">% 单位阶跃输入响应（书图4-15）</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c">% ===== 书 4-2 节 例4-5 空间站方位控制 =====</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">num</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="mi">20</span><span class="p">];</span><span class="w"> </span><span class="n">den</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="mi">144</span><span class="w"> </span><span class="mi">0</span><span class="p">];</span><span class="w"> </span><span class="n">G0</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tf</span><span class="p">(</span><span class="n">num</span><span class="p">,</span><span class="w"> </span><span class="n">den</span><span class="p">);</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">rlocus</span><span class="p">(</span><span class="n">G0</span><span class="p">);</span><span class="w"> </span><span class="nb">axis</span><span class="p">([</span><span class="o">-</span><span class="mi">30</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">-</span><span class="mi">20</span><span class="w"> </span><span class="mi">20</span><span class="p">]);</span><span class="w">          </span><span class="c">% 系统根轨迹（书图4-14）</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">K</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">G</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">K</span><span class="o">*</span><span class="n">G0</span><span class="p">;</span><span class="w"> </span><span class="n">sys</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">feedback</span><span class="p">(</span><span class="n">G</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nb">figure</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">t</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span><span class="mf">0.01</span><span class="p">:</span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="nb">step</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">);</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nb">axis</span><span class="p">([</span><span class="mi">0</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mf">1.2</span><span class="p">]);</span><span class="w"> </span><span class="nb">grid</span><span class="p">;</span><span class="w">                   </span><span class="c">% 单位阶跃输入响应（书图4-15）</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># ===== 书 4-2 节 例4-5 空间站方位控制 =====</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">control</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ct</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">G0</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">144</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>        <span class="c1"># (s+20)/(s(s+12)^2)</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">ct</span><span class="o">.</span><span class="n">root_locus</span><span class="p">(</span><span class="n">G0</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>    <span class="c1"># 根轨迹（书图4-14）</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">sys</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">feedback</span><span class="p">(</span><span class="mi">10</span> <span class="o">*</span> <span class="n">G0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>               <span class="c1"># K* = 10</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">t</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">step_response</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">))</span>  <span class="c1"># 单位阶跃响应</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">y</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'t/s'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Amplitude'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">)</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">ct</span><span class="o">.</span><span class="n">poles</span><span class="p">(</span><span class="n">sys</span><span class="p">))</span>    <span class="c1"># [-14.06 -8.21 -1.73] 全为负实数 → 无超调</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roots</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">480</span><span class="p">,</span> <span class="mi">1440</span><span class="p">]))</span>  <span class="c1"># 分离点方程实根 -4.75，对应 K*=16.37</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># ===== 书 4-2 节 例4-5 空间站方位控制 =====</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">control</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ct</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">G0</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">144</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>        <span class="c1"># (s+20)/(s(s+12)^2)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">ct</span><span class="o">.</span><span class="n">root_locus</span><span class="p">(</span><span class="n">G0</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>    <span class="c1"># 根轨迹（书图4-14）</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">sys</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">feedback</span><span class="p">(</span><span class="mi">10</span> <span class="o">*</span> <span class="n">G0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>               <span class="c1"># K* = 10</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">t</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">step_response</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">))</span>  <span class="c1"># 单位阶跃响应</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">y</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'t/s'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Amplitude'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">)</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">ct</span><span class="o">.</span><span class="n">poles</span><span class="p">(</span><span class="n">sys</span><span class="p">))</span>    <span class="c1"># [-14.06 -8.21 -1.73] 全为负实数 → 无超调</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roots</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">480</span><span class="p">,</span> <span class="mi">1440</span><span class="p">]))</span>  <span class="c1"># 分离点方程实根 -4.75，对应 K*=16.37</span>
 </code></pre></div>
 </div>
 </div>
@@ -7126,6 +7397,81 @@ c_{\text{Ⅲ}}(t)=t-1+\mathrm{e}^{-0.5t}(\cos 0.87t-0.58\sin 0.87t)
 <p class="admonition-title">拓展：表 4-2 两个数字的口径（补充）</p>
 <p><strong>速度误差一行</strong>：三个数的口径是输出端误差 <span class="arithmatex">\(r(t)-c(t)\)</span>。系统Ⅱ和Ⅲ开环相同，<span class="arithmatex">\(K_v=5\)</span>，输入端误差 <span class="arithmatex">\(E(s)=R(s)-H(s)C(s)\)</span> 的稳态值都是 <span class="arithmatex">\(1/K_v=0.2\)</span>；但系统Ⅲ的反馈通路 <span class="arithmatex">\(H(s)=1+T_a s\)</span> 在稳态时给反馈信号附加了 <span class="arithmatex">\(T_a\dot c=0.8\)</span>，所以输出端误差 <span class="arithmatex">\(r-c=0.2+T_a=1.0\)</span>——这正是式 (4.34) 中 <span class="arithmatex">\(t-1\)</span> 的来历。<strong>调节时间一行</strong>：<span class="arithmatex">\(30/6.1/6.3\)</span> 按包络线公式 <span class="arithmatex">\(t_s=(3+\ln r)/(\zeta_d\omega_n)\)</span>（即 3-3 节式 3.36，<span class="arithmatex">\(r\)</span> 为响应式幅值系数）估算：系统Ⅰ <span class="arithmatex">\(r=1.005\)</span> 得 30，系统Ⅱ <span class="arithmatex">\(r=1.059\)</span> 得 6.1，系统Ⅲ <span class="arithmatex">\(r=1.155\)</span> 得 6.3；数值仿真的实际入带时间更短（Ⅱ 约 4.5 s、Ⅲ 约 5.3 s、Ⅰ 约 29 s，5% 误差带）。峰值时间与超调量三行与仿真一致（3.16/2.64/3.63 s，72.9%/24.5%/16.3%）。</p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">课件补充：例 1——测速反馈系数 <span class="arithmatex">\(K_t\)</span> 的参数根轨迹</p>
+<p>课件另给了一个测速反馈系统画参数根轨迹的完整例子：前向通路 <span class="arithmatex">\(G(s)=\dfrac{10}{s(s+2)}\)</span>，反馈通路 <span class="arithmatex">\(H(s)=1+K_t s\)</span>，<span class="arithmatex">\(K_t\)</span> 由 0 变到无穷。结构图如下：</p>
+<p><img alt="" class="lq-img" src="../images/ch04/ppt-050.png" /></p>
+<p><em>课件 P50：测速反馈系统结构图（截自课件）</em></p>
+<p><strong>解</strong>：开环传递函数与闭环传递函数分别为</p>
+<div class="arithmatex">\[
+G(s)H(s)=\frac{10(1+K_t s)}{s(s+2)},\qquad
+\varPhi(s)=\frac{10}{s^2+2s+10+10K_t s}
+\]</div>
+<p>闭环特征方程 <span class="arithmatex">\(s^2+2s+10+10K_t s=0\)</span> 写成 <span class="arithmatex">\(1+A\dfrac{P(s)}{Q(s)}=0\)</span> 的形式：</p>
+<div class="arithmatex">\[
+1+10K_t\frac{s}{s^2+2s+10}=0
+\]</div>
+<p>即等效开环传递函数 <span class="arithmatex">\(G_1(s)=\dfrac{K_t^* s}{(s+1+\mathrm{j}3)(s+1-\mathrm{j}3)}\)</span>，其中 <span class="arithmatex">\(K_t^*=10K_t\)</span>：零点在原点，极点为 <span class="arithmatex">\(-1\pm\mathrm{j}3\)</span>。它与原系统具有相同的闭环特征方程（闭环极点相同），但闭环零点不同——原系统没有零点，等效系统在原点有一个零点。绘制参数根轨迹：</p>
+<ul>
+<li>实轴上 <span class="arithmatex">\((-\infty,0]\)</span> 是根轨迹；</li>
+<li>复平面上的分支是以有限零点（原点）为圆心、半径 <span class="arithmatex">\(\sqrt{10}=3.16\)</span> 的圆弧（例 4-2 的结论：两个极点加一个零点的轨迹是圆），从 <span class="arithmatex">\(-1\pm\mathrm{j}3\)</span> 出发弯向实轴；</li>
+<li>分离点即圆与实轴的交点 <span class="arithmatex">\(d=-\sqrt{10}=-3.16\)</span>（它对应闭环特征方程 <span class="arithmatex">\(s^2+(2+10K_t)s+10=0\)</span> 的二重根：令判别式为零得 <span class="arithmatex">\((2+10K_t)^2=40\)</span>，展开即 <span class="arithmatex">\(25K_t^2+10K_t-9=0\)</span>，解出 <span class="arithmatex">\(K_t=0.43\)</span>）；</li>
+<li>模值条件核对：分离点处 <span class="arithmatex">\(K_t^*=\dfrac{|d+1-\mathrm{j}3|\cdot|d+1+\mathrm{j}3|}{|d|}=\dfrac{3.70^2}{3.16}=4.33\)</span>，即 <span class="arithmatex">\(K_t=0.43\)</span>。<span class="arithmatex">\(K_t&gt;0.43\)</span> 后一条分支沿实轴右行趋于等效零点（原点），另一条左行趋于 <span class="arithmatex">\(-\infty\)</span>。</li>
+</ul>
+<p><img alt="" class="lq-img" src="../images/ch04/ppt-054.png" /></p>
+<p><em>课件 P54：<span class="arithmatex">\(K_t\)</span> 参数根轨迹——以等效开环零点（原点）为圆心的圆，分离点 <span class="arithmatex">\(-3.16\)</span>（截自课件）</em></p>
+<p><strong>点评</strong>：闭环特征方程 <span class="arithmatex">\(s^2+(2+10K_t)s+10=0\)</span> 的两个系数恒为正，劳斯判据给出系统对一切 <span class="arithmatex">\(K_t\ge0\)</span> 稳定；<span class="arithmatex">\(\omega_n=\sqrt{10}\)</span> 不变、<span class="arithmatex">\(\zeta=(2+10K_t)/(2\sqrt{10})\)</span> 随 <span class="arithmatex">\(K_t\)</span> 增大——测速反馈的作用就是<strong>纯增加阻尼</strong>（<span class="arithmatex">\(K_t=0.43\)</span> 时 <span class="arithmatex">\(\zeta\approx1\)</span> 达临界阻尼），与例 4-6 系统Ⅲ的结论一致。课件最后强调：等效系统画出的轨迹<strong>只能用来确定闭环极点、分析稳定性</strong>；要求稳态误差和动态性能，必须回到原系统（零点仍用原系统的零点）。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">课件补充：例 2——时间常数 <span class="arithmatex">\(\tau\)</span> 变化、<span class="arithmatex">\(m&gt;n\)</span> 的参数根轨迹</p>
+<p>单位反馈系统开环 <span class="arithmatex">\(G(s)=\dfrac{2}{s(s+1)(\tau s+1)}\)</span>，<span class="arithmatex">\(\tau\)</span> 由 0 变到无穷。闭环特征方程</p>
+<div class="arithmatex">\[
+\tau s^2(s+1)+s(s+1)+2=0
+\]</div>
+<p>整理成 <span class="arithmatex">\(1+\tau\dfrac{P(s)}{Q(s)}=0\)</span>，等效开环传递函数</p>
+<div class="arithmatex">\[
+G_1(s)=\frac{\tau s^2(s+1)}{s^2+s+2}=\frac{\tau s^2(s+1)}{(s+0.5-\mathrm{j}1.32)(s+0.5+\mathrm{j}1.32)}
+\]</div>
+<p>分母 <span class="arithmatex">\(s^2+s+2=0\)</span> 的根为 <span class="arithmatex">\(\dfrac{-1\pm\mathrm{j}\sqrt{7}}{2}=-0.5\pm\mathrm{j}1.32\)</span>。这里<strong>零点数多于极点数</strong>：等效零点为 <span class="arithmatex">\(0\)</span>（二重）和 <span class="arithmatex">\(-1\)</span>，<span class="arithmatex">\(m=3\)</span>、<span class="arithmatex">\(n=2\)</span>、<span class="arithmatex">\(m&gt;n\)</span>。按法则 2，分支数取 <span class="arithmatex">\(m\)</span>、<span class="arithmatex">\(n\)</span> 中的大者，即 <strong>3 条</strong>而不是 2 条——其中一条分支的起点在无穷远处（无限极点），另两条起于 <span class="arithmatex">\(-0.5\pm\mathrm{j}1.32\)</span>；三条分支分别终于三个有限零点。求与虚轴交点（课件第 59 页把它标为"法则 7"，按课件自身的编号体系虚轴交点应是法则 8，即本笔记法则 7）：<span class="arithmatex">\(s=\mathrm{j}\omega\)</span> 代入 <span class="arithmatex">\(1+G_1(s)=0\)</span>，整理得实部、虚部方程</p>
+<div class="arithmatex">\[
+2-\omega^2-\tau\omega^2=0,\qquad \omega-\tau\omega^3=0
+\]</div>
+<p>解出 <span class="arithmatex">\(\omega=1\)</span>、<span class="arithmatex">\(\tau=1\)</span>。用劳斯判据核验：闭环特征方程 <span class="arithmatex">\(\tau s^3+(\tau+1)s^2+s+2=0\)</span> 的 <span class="arithmatex">\(s^1\)</span> 行首元为 <span class="arithmatex">\(\dfrac{1-\tau}{1+\tau}\)</span>，临界值同样是 <span class="arithmatex">\(\tau=1\)</span>——<span class="arithmatex">\(\tau&gt;1\)</span> 系统不稳定。三条分支的走向（数值求根核对）：<span class="arithmatex">\(\tau\)</span> 很小时两条复分支在 <span class="arithmatex">\(-0.5\pm\mathrm{j}1.32\)</span> 附近、实分支在 <span class="arithmatex">\(-\infty\)</span> 处；<span class="arithmatex">\(\tau\)</span> 增大，两条复分支向右弯、于 <span class="arithmatex">\(\tau=1\)</span> 穿越虚轴进入右半平面，此后一直在右半平面内逼近原点，<span class="arithmatex">\(\tau\to\infty\)</span> 时终止于虚轴上的二重零点 <span class="arithmatex">\(0\)</span>；实轴分支沿 <span class="arithmatex">\((-\infty,-1]\)</span> 右移，终止于零点 <span class="arithmatex">\(-1\)</span>。</p>
+<p><img alt="" class="lq-img" src="../images/ch04/ppt-060.png" /></p>
+<p><em>课件 P60：<span class="arithmatex">\(\tau\)</span> 参数根轨迹——<span class="arithmatex">\(m&gt;n\)</span> 时分支数为 <span class="arithmatex">\(m=3\)</span>，两条分支在 <span class="arithmatex">\(\tau=\tau_c=1\)</span> 时穿越虚轴（截自课件）</em></p>
+<p><strong>点评</strong>：本例说明两点。其一，参数根轨迹完全可能出现 <span class="arithmatex">\(m&gt;n\)</span>，此时必须按法则 2 取 <span class="arithmatex">\(m\)</span> 条分支、并接受"起点在无穷远"的说法；其二，等效开环传递函数的零点（二重零点 0）与原系统的零点（原系统无零点）毫无关系，闭环极点随 <span class="arithmatex">\(\tau\)</span> 变化可以从轨迹上读，动态性能则要按原闭环传递函数算——再次呼应"等效仅在闭环极点上成立"。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">课件补充：例 3——参数 <span class="arithmatex">\(a\)</span> 变化、含二重开环极点的根轨迹与稳定域划分</p>
+<p>课件第 55 页还有一道把参数根轨迹用作"参数取值分段"的例题：单位负反馈系统开环传递函数</p>
+<div class="arithmatex">\[
+G(s)=\frac{(s+a)/4}{s^2(s+1)},\qquad a: 0\to\infty
+\]</div>
+<p><strong>解</strong>：闭环特征方程 <span class="arithmatex">\(s^2(s+1)+\dfrac{s+a}{4}=0\)</span>，即</p>
+<div class="arithmatex">\[
+s^3+s^2+\frac{1}{4}s+\frac{1}{4}a=0
+\]</div>
+<p>把含 <span class="arithmatex">\(a\)</span> 的项归并到分子，写成 <span class="arithmatex">\(1+\dfrac{a}{4}\cdot\dfrac{1}{s(s+0.5)^2}=0\)</span>，等效开环传递函数</p>
+<div class="arithmatex">\[
+G^*(s)=\frac{a/4}{s(s+0.5)^2}
+\]</div>
+<p>极点为 <span class="arithmatex">\(0\)</span> 和 <span class="arithmatex">\(-0.5\)</span>（二重），无有限零点，<span class="arithmatex">\(n-m=3\)</span>。逐条绘制：</p>
+<ul>
+<li>实轴上 <span class="arithmatex">\((-\infty,0]\)</span> 是根轨迹；</li>
+<li>渐近线：<span class="arithmatex">\(\sigma_a=\dfrac{0-0.5-0.5}{3}=-\dfrac{1}{3}\)</span>，<span class="arithmatex">\(\varphi_a=\pm60^\circ,180^\circ\)</span>；</li>
+<li>分离点（二重极点在方程里记两次）：<span class="arithmatex">\(\dfrac{1}{d}+\dfrac{2}{d+0.5}=0\Rightarrow 3d+0.5=0\Rightarrow d=-\dfrac{1}{6}\)</span>，该点增益 <span class="arithmatex">\(a_d=4|d|\cdot|d+0.5|^2=\dfrac{2}{27}\approx0.074\)</span>；</li>
+<li>与虚轴交点：<span class="arithmatex">\(s=\mathrm{j}\omega\)</span> 代入特征方程，虚部方程 <span class="arithmatex">\(-\omega^3+\dfrac{\omega}{4}=0\)</span> 给 <span class="arithmatex">\(\omega=\pm\dfrac{1}{2}\)</span>，代回实部方程 <span class="arithmatex">\(-\omega^2+\dfrac{a}{4}=0\)</span> 得 <span class="arithmatex">\(a=1\)</span>。</li>
+</ul>
+<p>于是参数 <span class="arithmatex">\(a\)</span> 的取值被两个门槛分成三段（劳斯判据核验一致，<span class="arithmatex">\(s^1\)</span> 行首元 <span class="arithmatex">\(\dfrac{1-a}{4}\)</span>）：</p>
+<ul>
+<li><span class="arithmatex">\(0&lt;a&lt;\dfrac{2}{27}\)</span>：闭环三个根全为互异负实根，阶跃响应单调收敛；</li>
+<li><span class="arithmatex">\(a=\dfrac{2}{27}\)</span>：两根在 <span class="arithmatex">\(-\dfrac{1}{6}\)</span> 重合，临界阻尼形态；</li>
+<li><span class="arithmatex">\(\dfrac{2}{27}&lt;a&lt;1\)</span>：出现一对共轭复根，振荡收敛；</li>
+<li><span class="arithmatex">\(a=1\)</span>：临界稳定（轨迹穿虚轴于 <span class="arithmatex">\(\pm\mathrm{j}0.5\)</span>）；</li>
+<li><span class="arithmatex">\(a&gt;1\)</span>：一对闭环极点进入右半平面，振荡发散。</li>
+</ul>
+<p><strong>点评</strong>：本例有两处值得玩味。其一，二重开环极点 <span class="arithmatex">\(-0.5\)</span> 处的两条分支是<strong>沿实轴向两侧分开</strong>的（数值求根核对：<span class="arithmatex">\(a=0.01\)</span> 时三个根为 <span class="arithmatex">\(-0.566\)</span>、<span class="arithmatex">\(-0.423\)</span>、<span class="arithmatex">\(-0.010\)</span>），并不垂直离开——分支离开方向取决于特征多项式在重根点的二阶导数符号，此处 <span class="arithmatex">\(Q^{(2)}(-0.5)=6\times(-0.5)+2=-1&lt;0\)</span>，这正是 4.3.3 小节"不要机械套公式"那句话的实例。其二，"分离点" <span class="arithmatex">\(-\dfrac{1}{6}\)</span> 在这里是两条分支随 <span class="arithmatex">\(a\)</span> 增大<strong>相遇</strong>的会合点（相遇后进入复平面），课件沿用"分离点"的统称；配上临界值 <span class="arithmatex">\(a=1\)</span>，一张轨迹图就把"参数取多大"划成了单调收敛／振荡收敛／发散三段——这是参数根轨迹最实用的读法。</p>
+</div>
 <h3 id="2-附加开环零点的作用">2. 附加开环零点的作用<a class="headerlink" href="#2-附加开环零点的作用" title="Permanent link">#</a></h3>
 <p>控制系统设计中，常用<strong>附加位置适当的开环零点</strong>的方法改善系统性能，因此研究开环零点变化时的根轨迹变化有很大实际意义。</p>
 <p>设系统开环传递函数</p>
@@ -7148,9 +7494,60 @@ G(s)H(s)=\frac{K^*(s-z_1)}{s(s^2+2s+2)}
 <p>这里需要对"可能"一词说明：增加开环零点就是增加闭环零点，<strong>闭环零点对动态性能的影响相当于减小闭环系统的阻尼</strong>，使过渡过程有出现超调的趋势，且这种作用随闭环零点接近坐标原点的程度而加强；此外系统并非都是真正的一阶系统，附加开环零点过分接近坐标原点时，过渡过程也可能出现振荡。有关闭环零点的作用将在 4-4 节详细探讨。</p>
 <p>从以上定性分析可以看出：只有当附加零点相对原有开环极点的位置选配得当，才能使系统的稳态性能和动态性能同时得到显著改善。</p>
 <div class="admonition note">
-<p class="admonition-title">拓展：零度根轨迹（补充，原书本节未展开）</p>
-<p>有一类问题画出的轨迹遵循 <span class="arithmatex">\(0^\circ+2k\pi\)</span> 的相角条件，称<strong>零度根轨迹</strong>：内回路是正反馈的系统（<span class="arithmatex">\(1-G(s)H(s)=0\)</span>），以及特征方程可化为 <span class="arithmatex">\(1-K^*P(s)/Q(s)=0\)</span> 形式的某些参数根轨迹。此时模值条件不变，绘制法则逐条改号：实轴上某区域右侧开环实数零、极点个数之和为**偶数（含 0）**时才是根轨迹；渐近线交角改为 <span class="arithmatex">\(\varphi_a=2k\pi/(n-m)\)</span>；起始角、终止角与分离角公式中 <span class="arithmatex">\((2k+1)\pi\)</span> 换成 <span class="arithmatex">\(2k\pi\)</span>。画之前先判断轨迹属于 180° 还是 0°，是根轨迹绘制的第一个动作。</p>
+<p class="admonition-title">课件补充：增加开环零点、增加开环极点的"三系统对比"</p>
+<p>课件用两组各三个系统的对比把零、极点的影响做成了对照实验（系统零极点分布决定根轨迹形状，性能不佳时通过改变控制器结构、移动开环零极点来改造轨迹）。</p>
+<p><strong>增加开环零点</strong>（前向通路串联一个微分环节）：<span class="arithmatex">\(G_1=\dfrac{K^*}{s(s^2+2s+2)}\)</span>（无零点）、<span class="arithmatex">\(G_2=\dfrac{K^*(s+2)}{s(s^2+2s+2)}\)</span>、<span class="arithmatex">\(G_3=\dfrac{K^*(s+1)}{s(s^2+2s+2)}\)</span>。用劳斯判据核算各自的稳定域：<span class="arithmatex">\(G_1\)</span> 的闭环特征方程 <span class="arithmatex">\(s^3+2s^2+2s+K^*=0\)</span>，<span class="arithmatex">\(s^1\)</span> 行首元 <span class="arithmatex">\(\dfrac{4-K^*}{2}\)</span>，临界增益 <span class="arithmatex">\(K^*=4\)</span>（交点 <span class="arithmatex">\(\pm\mathrm{j}\sqrt{2}\)</span>）；<span class="arithmatex">\(G_2\)</span>、<span class="arithmatex">\(G_3\)</span> 的 <span class="arithmatex">\(s^1\)</span> 行首元分别为常数 <span class="arithmatex">\(2\)</span> 与 <span class="arithmatex">\(\dfrac{4+K^*}{2}\)</span>，对一切 <span class="arithmatex">\(K^*&gt;0\)</span> 稳定。可见增加一个开环负实零点就能让轨迹整体向左弯、消除虚轴交点；零点越靠近虚轴（<span class="arithmatex">\(G_3\)</span> 的 <span class="arithmatex">\(-1\)</span> 比 <span class="arithmatex">\(G_2\)</span> 的 <span class="arithmatex">\(-2\)</span> 更近）弯曲越显著。若附加零点与某个原极点重合或很近，二者构成偶极子、作用相互抵消——工程上正是用这一条"对消"有害极点。</p>
+<p><strong>增加开环极点</strong>：<span class="arithmatex">\(G_1=\dfrac{K^*}{s(s+2)}\)</span>、<span class="arithmatex">\(G_2=\dfrac{K^*}{s(s+2)(s+3)}\)</span>、<span class="arithmatex">\(G_3=\dfrac{K^*}{s^2(s+2)}\)</span>。核算：<span class="arithmatex">\(G_1\)</span> 的轨迹是过 <span class="arithmatex">\(-1\)</span> 的竖直线，对所有 <span class="arithmatex">\(K^*&gt;0\)</span> 稳定；<span class="arithmatex">\(G_2\)</span> 的特征方程 <span class="arithmatex">\(s^3+5s^2+6s+K^*\)</span>，临界增益 <span class="arithmatex">\(K^*=30\)</span>（交点 <span class="arithmatex">\(\pm\mathrm{j}\sqrt{6}\)</span>）；<span class="arithmatex">\(G_3\)</span> 原点处是二重极点，劳斯表 <span class="arithmatex">\(s^1\)</span> 行首元恒负，任何 <span class="arithmatex">\(K^*&gt;0\)</span> 都不稳定——两条分支从原点出发直接进入右半平面。结论与零点相反：<strong>增加开环极点使轨迹向右弯、降低稳定性，极点越靠近虚轴作用越强</strong>。</p>
+<p><img alt="" class="lq-img" src="../images/ch04/ppt-073.png" /></p>
+<p><em>课件 P73：增加开环极点的三个系统根轨迹对比（截自课件）</em></p>
+<p>两组对比合起来就是校正设计的基本手法：合理选择校正装置的参数和零极点位置，把根轨迹"推"向左半平面期望的区域（第 6 章串联校正的具体做法）。</p>
 </div>
+<h3 id="3-零度根轨迹">3. 零度根轨迹<a class="headerlink" href="#3-零度根轨迹" title="Permanent link">#</a></h3>
+<blockquote>
+<p><strong>课件补充</strong>：本节内容来自课程课件，教材未展开。课件把广义根轨迹明确分成两类：参数根轨迹与零度根轨迹。</p>
+</blockquote>
+<p><strong>零度根轨迹</strong>（zero-degree root locus）是系统实质上处于<strong>正反馈</strong>时的根轨迹，两类典型来源：一是内回路本身按正反馈构成的多回路系统（如某些高性能飞行器的内环），闭环特征方程为 <span class="arithmatex">\(1-G(s)H(s)=0\)</span>；二是特征方程能化成 <span class="arithmatex">\(1-K^*\dfrac{P(s)}{Q(s)}=0\)</span> 形式的参数根轨迹（待定参数以负号归并到分子）。此时根轨迹方程是 <span class="arithmatex">\(G(s)H(s)=+1\)</span>，即</p>
+<div class="arithmatex">\[
+K^*\frac{\prod\limits_{j=1}^{m}(s-z_j)}{\prod\limits_{i=1}^{n}(s-p_i)}=1
+\]</div>
+<p>模值条件与常规根轨迹完全相同（式 (4.10)）；相角条件从 <span class="arithmatex">\((2k+1)\pi\)</span> 变为</p>
+<div class="arithmatex">\[
+\sum_{j=1}^{m}\angle(s-z_j)-\sum_{i=1}^{n}\angle(s-p_i)=2k\pi;\qquad k=0,\pm1,\pm2,\cdots
+\]</div>
+<p>即 <span class="arithmatex">\(0^\circ+2k\pi\)</span>，"零度根轨迹"由此得名。<strong>绘制法则中凡由相角条件推出的条款都要换号</strong>，只依赖零极点位置和模值条件的条款（起点终点、渐近线交点 <span class="arithmatex">\(\sigma_a\)</span>、分离点方程、根之和）不变：</p>
+<table>
+<thead>
+<tr>
+<th>法则条款</th>
+<th>常规根轨迹（180°）</th>
+<th>零度根轨迹（0°）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实轴上的分布</td>
+<td>右侧开环实零、极点个数为<strong>奇数</strong></td>
+<td>右侧开环实零、极点个数为<strong>偶数（含 0）</strong></td>
+</tr>
+<tr>
+<td>渐近线交角</td>
+<td><span class="arithmatex">\(\varphi_a=\dfrac{(2k+1)\pi}{n-m}\)</span></td>
+<td><span class="arithmatex">\(\varphi_a=\dfrac{2k\pi}{n-m}\)</span>，<span class="arithmatex">\(k=0,\pm1,\cdots\)</span></td>
+</tr>
+<tr>
+<td>起始角</td>
+<td><span class="arithmatex">\(\theta_{p_i}=(2k+1)\pi+\left(\sum\varphi_{z_jp_i}-\sum\theta_{p_jp_i}\right)\)</span></td>
+<td><span class="arithmatex">\(\theta_{p_i}=2k\pi+\left(\sum\varphi_{z_jp_i}-\sum\theta_{p_jp_i}\right)\)</span></td>
+</tr>
+<tr>
+<td>终止角</td>
+<td><span class="arithmatex">\(\varphi_{z_i}=(2k+1)\pi-\left(\sum\varphi_{z_jz_i}-\sum\theta_{p_jz_i}\right)\)</span></td>
+<td><span class="arithmatex">\(\varphi_{z_i}=2k\pi-\left(\sum\varphi_{z_jz_i}-\sum\theta_{p_jz_i}\right)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>一点提醒：实轴上两条分支相遇又分开的分离角，180° 与 0° 轨迹<strong>同为直角</strong>（把特征方程在二重根处按 <span class="arithmatex">\((s-d)^2\)</span> 展开即可验证，离开方向取决于零极点分布的二阶导数符号，不由正负反馈直接决定）——不要把"逐条换号"机械地套到每一条法则上，换的只是由相角条件推出的三条。</p>
+<p>画根轨迹的第一个动作因此变成：<strong>先判轨迹类型</strong>。负反馈系统中令 <span class="arithmatex">\(K^*\)</span> 变化——180°；内环正反馈、或特征方程整理后参数带负号——0°。类型判错，实轴区段整个画反，后面全错。</p>
 <h2 id="44-系统性能的分析">4.4 系统性能的分析<a class="headerlink" href="#44-系统性能的分析" title="Permanent link">#</a></h2>
 <p>经典控制理论中，控制系统设计的重要评价取决于系统的单位阶跃响应。应用根轨迹法可迅速确定系统在某一开环增益或某一参数值下的闭环零、极点位置，从而得到闭环传递函数，再用 MATLAB 求出单位阶跃响应和各项性能指标。但在系统初步设计过程中，重要的往往不是如何求出阶跃响应，而是<strong>如何根据已知的闭环零、极点定性地分析系统的性能</strong>。</p>
 <h3 id="1-主导极点与偶极子">1. 主导极点与偶极子<a class="headerlink" href="#1-主导极点与偶极子" title="Permanent link">#</a></h3>
@@ -7202,6 +7599,18 @@ c(t)\approx1-\frac{\delta}{a}+\sqrt{2}\,\mathrm{e}^{-t}\sin(t-135^\circ)
 \varPhi(s)\approx\frac{2a}{(a+\delta)(s^2+2s+2)}
 \]</div>
 <p>则有 <span class="arithmatex">\(\varPhi(0)=a/(a+\delta)\ne1\)</span>，出现了单位阶跃作用下终值误差不为零的错误结果。</p>
+<div class="admonition note">
+<p class="admonition-title">课件补充：主导极点法估算性能的完整算例</p>
+<p>已知闭环传递函数</p>
+<div class="arithmatex">\[
+\varPhi(s)=\frac{1}{(s+1)(0.01s^2+0.08s+1)}
+\]</div>
+<p>试估算超调量 <span class="arithmatex">\(\sigma\%\)</span> 和调节时间 <span class="arithmatex">\(t_s\)</span>。<strong>解</strong>：系统有三个闭环极点。<span class="arithmatex">\(s+1=0\)</span> 给 <span class="arithmatex">\(s_1=-1\)</span>；<span class="arithmatex">\(0.01s^2+0.08s+1=0\)</span> 即 <span class="arithmatex">\(s^2+8s+100=0\)</span>，给 <span class="arithmatex">\(s_{2,3}=-4\pm\mathrm{j}9.17\)</span>（课件取近似值 <span class="arithmatex">\(-4\pm\mathrm{j}9.2\)</span>）。<span class="arithmatex">\(s_2\)</span>、<span class="arithmatex">\(s_3\)</span> 的实部绝对值是 <span class="arithmatex">\(s_1\)</span> 的 4 倍、虚部模更是接近 10 倍，衰减比 <span class="arithmatex">\(s_1\)</span> 分量快得多——图上 <span class="arithmatex">\(s_1\)</span> 离虚轴最近、附近又无闭环零点，取为主导极点。略去 <span class="arithmatex">\(s_{2,3}\)</span> 后系统近似为一阶：</p>
+<div class="arithmatex">\[
+\varPhi(s)\approx\frac{1}{s+1}=\frac{1}{Ts+1},\qquad T=1\,\mathrm{s}
+\]</div>
+<p>一阶系统无超调，<span class="arithmatex">\(\sigma\%=0\)</span>；按 <span class="arithmatex">\(5\%\)</span> 误差带 <span class="arithmatex">\(t_s=3T=3\,\mathrm{s}\)</span>。核算增益：简化前后 <span class="arithmatex">\(\varPhi(0)=1\)</span> 不变，估算合法。要点：判"远"不看模值看<strong>实部倍数</strong>（实部 <span class="arithmatex">\(-4\)</span> 是 <span class="arithmatex">\(-1\)</span> 的 4 倍，实部决定衰减速率），超过 6 倍略去最有把握；本例 4 倍，已超出"常可略去"的 2～3 倍档，略去是稳妥的。</p>
+</div>
 <h3 id="2-系统性能的定性分析">2. 系统性能的定性分析<a class="headerlink" href="#2-系统性能的定性分析" title="Permanent link">#</a></h3>
 <p>采用根轨迹法分析或设计线性控制系统时，了解闭环零点和实数主导极点对系统性能指标的影响非常重要。由例 4-6 可见：闭环零点的存在使系统峰值时间提前，相当于减小闭环系统的阻尼，超调量加大；闭环零点接近坐标原点时这种作用尤甚。对具有一个闭环实数零点的振荡二阶系统，不同零点位置与超调量之间的关系曲线如图 4-22 所示。一般说来，闭环零点对调节时间的影响是不定的。</p>
 <p><img alt="" class="lq-img" src="../images/ch04/fig-4-22.png" /></p>
@@ -7216,6 +7625,16 @@ c(t)\approx1-\frac{\delta}{a}+\sqrt{2}\,\mathrm{e}^{-t}\sin(t-135^\circ)
 6) <strong>偶极子及其处理</strong>：零、极点之间的距离比它们本身的模值小一个数量级即构成偶极子。远离原点的偶极子其影响可略；接近原点的偶极子其影响必须考虑。
 7) <strong>主导极点</strong>：最靠近虚轴而附近又无闭环零点的一些闭环极点对系统性能影响最大，称为主导极点。凡比主导极点的实部大 <strong>3～6 倍</strong>以上的其他闭环零、极点，其影响均可忽略。</p>
 <div class="admonition note">
+<p class="admonition-title">课件补充：定性分析的三条提法与 45° 阻尼比线</p>
+<p>课件把上面七条压成三句话：<strong>系统稳定</strong>——所有闭环极点位于左半 <span class="arithmatex">\(s\)</span> 平面。课件用三个闭环系统演示这条：<span class="arithmatex">\(T_A(s)=\dfrac{4.25}{s^2+s+4.25}\)</span>、<span class="arithmatex">\(T_B(s)=\dfrac{4}{s^2+4}\)</span>、<span class="arithmatex">\(T_C(s)=\dfrac{4.09}{s^2-0.6s+4.09}\)</span> 的共轭极点虚部都是 <span class="arithmatex">\(\pm\mathrm{j}2\)</span>，实部分别为 <span class="arithmatex">\(-0.5\)</span>、<span class="arithmatex">\(0\)</span>、<span class="arithmatex">\(+0.3\)</span>，阶跃响应依次是衰减振荡、等幅振荡、发散振荡——实部过零一步之差，稳定、临界、不稳定立判。<strong>快速性好</strong>——闭环极点远离虚轴（课件用一阶系统演示：极点 <span class="arithmatex">\(-0.5\)</span>、<span class="arithmatex">\(-1\)</span>、<span class="arithmatex">\(-2\)</span> 对应调节时间约 7.8 s、3.9 s、2.0 s，实部翻倍、过渡过程时间减半）；<strong>超调量小</strong>——离虚轴最近的共轭复数极点位于与负实轴成 <span class="arithmatex">\(45^\circ\)</span> 夹角线附近。第三条值得展开：极点 <span class="arithmatex">\(s=-\sigma\pm\mathrm{j}\omega_d\)</span> 与负实轴夹角 <span class="arithmatex">\(\theta\)</span> 满足 <span class="arithmatex">\(\zeta=\cos\theta\)</span>，故超调量</p>
+<div class="arithmatex">\[
+\sigma\%=\mathrm{e}^{-\pi\zeta/\sqrt{1-\zeta^2}}\times100\%=\mathrm{e}^{-\pi\cot\theta}\times100\%
+\]</div>
+<p>只由角度 <span class="arithmatex">\(\theta\)</span> 决定：<span class="arithmatex">\(\theta=45^\circ\)</span> 给 <span class="arithmatex">\(\zeta=0.707\)</span>、<span class="arithmatex">\(\sigma\%=4.3\%\)</span>。课件用三个系统对照：<span class="arithmatex">\(T_A(s)=\dfrac{10}{s^2+2s+10}\)</span>（极点 <span class="arithmatex">\(-1\pm\mathrm{j}3\)</span>，<span class="arithmatex">\(\theta=71.6^\circ\)</span>，<span class="arithmatex">\(\sigma\%=35.1\%\)</span>）、<span class="arithmatex">\(T_B(s)=\dfrac{2}{s^2+2s+2}\)</span> 与 <span class="arithmatex">\(T_C(s)=\dfrac{18}{s^2+6s+18}\)</span>（极点角都是 <span class="arithmatex">\(45^\circ\)</span>，<span class="arithmatex">\(\sigma\%\)</span> 都是 <span class="arithmatex">\(4.32\%\)</span>）；而 <span class="arithmatex">\(T_C\)</span> 极点实部 <span class="arithmatex">\(-3\)</span> 是 <span class="arithmatex">\(T_B\)</span> 的 3 倍，调节时间 <span class="arithmatex">\(1.4\,\mathrm{s}\)</span> 对 <span class="arithmatex">\(4.2\,\mathrm{s}\)</span>。一句话：<strong>角度定超调，实部定快慢</strong>——把主导极点配置在 45° 线附近即可兼顾平稳与快速，这正是 4.5 节 <code>sgrid</code> 等 <span class="arithmatex">\(\zeta\)</span> 网格的用法。</p>
+<p><img alt="" class="lq-img" src="../images/ch04/ppt-067.png" /></p>
+<p><em>课件 P67：极点角 <span class="arithmatex">\(\theta\)</span> 与超调量、调节时间的关系——同在 45° 线上的两个系统超调相同、实部远者更快（截自课件）</em></p>
+</div>
+<div class="admonition note">
 <p class="admonition-title">拓展：偶极子对消是校正设计的常用手法（补充）</p>
 <p>3-4 节讲主导极点时提到"零、极点彼此接近时影响相互削弱"，本节把它精确化为偶极子判据（距离比模值小一个数量级）。工程上的直接推论：串联校正中常用附加开环零点去抵消被控对象靠近虚轴的不良极点，使根轨迹整体左移、动态性能改善——第 6 章的超前校正就常用这一招。注意实际对消很难精确，零极点只是靠近而不是重合，被对消极点对应的时间响应分量幅值变小但仍然存在；只宜对时间常数较小、危害不大的极点做对消。</p>
 </div>
@@ -7228,7 +7647,54 @@ c(t)\approx1-\frac{\delta}{a}+\sqrt{2}\,\mathrm{e}^{-t}\sin(t-135^\circ)
 <p>绘制根轨迹的一般步骤如下：</p>
 <p>1) 先将特征方程写成 <span class="arithmatex">\(1+A\dfrac{P(s)}{Q(s)}=0\)</span> 形式，其中 <span class="arithmatex">\(A\)</span> 为所研究的变化参数，得到等效开环传递函数 <span class="arithmatex">\(G=A\dfrac{P(s)}{Q(s)}\)</span>；
 2) 调用 <code>rlocus</code> 命令绘制根轨迹。命令格式：<code>rlocus(G)</code>。</p>
-<p>Python（python-control 0.10）中 <code>rlocus</code> 对应 <strong><code>ct.root_locus</code></strong>（别名 <code>ct.rlocus</code> 仍可用）；<code>grid=True</code> 时叠画等 <span class="arithmatex">\(\zeta\)</span>、等 <span class="arithmatex">\(\omega_n\)</span> 网格，相当于 MATLAB 的 <code>sgrid</code>。要拿到轨迹数据（根和增益）而不画图，用 <code>ct.root_locus_map(sys, gains=...)</code> 返回的对象（<code>.loci</code> 为各增益下的闭环根，<code>.gains</code> 为增益数组）；MATLAB 的 <code>rlocfind</code>（图上点选返回该点增益与全部闭环极点）没有直接对应函数，可用根轨迹数据反查某点增益，再用 <code>np.roots</code> 求该增益下全部闭环极点，思路见下面第二个代码块。</p>
+<p>Python（python-control 0.10）中 <code>rlocus</code> 对应 <strong><code>ct.root_locus</code></strong>（别名 <code>ct.rlocus</code> 仍可用）；<code>grid=True</code> 时叠画等 <span class="arithmatex">\(\zeta\)</span>、等 <span class="arithmatex">\(\omega_n\)</span> 网格，相当于 MATLAB 的 <code>sgrid</code>。要拿到轨迹数据（根和增益）而不画图，用 <code>ct.root_locus_map(sys, gains=...)</code> 返回的对象（<code>.loci</code> 为各增益下的闭环根，<code>.gains</code> 为增益数组）；MATLAB 的 <code>rlocfind</code>（图上点选返回该点增益与全部闭环极点）没有直接对应函数，可用根轨迹数据反查某点增益，再用 <code>np.roots</code> 求该增益下全部闭环极点，思路见本节"绘图命令进阶"小节的代码块。</p>
+<p><strong>课件例 4-14 / 4-15</strong>（课件编号，与教材例 4-7 无对应）：高阶系统开环传递函数</p>
+<div class="arithmatex">\[
+G(s)=\frac{0.0001s^3+0.0218s^2+1.0436s+9.3599}{0.0006s^3+0.0268s^2+0.6365s+6.2711}
+\]</div>
+<p>先用 <code>pzmap</code> 画零极点图（例 4-14），再用 <code>rlocus</code> 画根轨迹（例 4-15）。三条分支分别终于三个有限零点（<span class="arithmatex">\(n=m=3\)</span>，无渐近线），全程在左半平面——用劳斯判据可核出闭环特征多项式的 <span class="arithmatex">\(s^1\)</span> 行分子 <span class="arithmatex">\(0.0133+0.0356k+0.0218k^2\)</span> 对一切 <span class="arithmatex">\(k\ge0\)</span> 恒正，即系统对任意增益稳定、轨迹不穿虚轴。</p>
+<div class="admonition warning">
+<p class="admonition-title">课件笔误</p>
+<p>课件第 76、78 页的公式把分母的 <span class="arithmatex">\(s\)</span> 项都排成了 <span class="arithmatex">\(0.06365s\)</span>，比同页 MATLAB 代码 <code>dl=[0.0006, 0.0268, 0.6365, 6.2711]</code> 里的 <span class="arithmatex">\(0.6365\)</span> 小了 10 倍。按代码值计算：零点 <span class="arithmatex">\(-154.3\)</span>、<span class="arithmatex">\(-52.05\)</span>、<span class="arithmatex">\(-11.65\)</span>，极点 <span class="arithmatex">\(-17.99\)</span>、<span class="arithmatex">\(-13.34\pm\mathrm{j}20.08\)</span>，与课件 <code>pzmap</code> 图完全吻合；若按 <span class="arithmatex">\(0.06365\)</span> 计算，劳斯表 <span class="arithmatex">\(s^1\)</span> 行首元变负，会出现一对右半平面复极点 <span class="arithmatex">\(1.23\pm\mathrm{j}14.84\)</span>，与课件图矛盾——以代码为准，本节按 <span class="arithmatex">\(0.6365\)</span> 计算。</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">MATLAB</label><label for="__tabbed_4_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c">% ===== 课件例4-14/4-15：pzmap + rlocus =====</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">clear</span><span class="w"> </span><span class="nb">all</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">nl</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0001</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0218</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0436</span><span class="p">,</span><span class="w"> </span><span class="mf">9.3599</span><span class="p">];</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">dl</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0006</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0268</span><span class="p">,</span><span class="w"> </span><span class="mf">0.6365</span><span class="p">,</span><span class="w"> </span><span class="mf">6.2711</span><span class="p">];</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">G</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tf</span><span class="p">(</span><span class="n">nl</span><span class="p">,</span><span class="w"> </span><span class="n">dl</span><span class="p">);</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">figure</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="s">pzmap(G)</span><span class="w">                    </span><span class="s">%</span><span class="w"> </span><span class="s">例4-14：零极点图</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="nb">figure</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">rlocus</span><span class="p">(</span><span class="n">G</span><span class="p">)</span><span class="w">                   </span><span class="c">% 例4-15：根轨迹</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># ===== 课件例4-14/4-15：pzmap + rlocus =====</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">control</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ct</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">nl</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0001</span><span class="p">,</span> <span class="mf">0.0218</span><span class="p">,</span> <span class="mf">1.0436</span><span class="p">,</span> <span class="mf">9.3599</span><span class="p">]</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">dl</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0006</span><span class="p">,</span> <span class="mf">0.0268</span><span class="p">,</span> <span class="mf">0.6365</span><span class="p">,</span> <span class="mf">6.2711</span><span class="p">]</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">(</span><span class="n">nl</span><span class="p">,</span> <span class="n">dl</span><span class="p">)</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="n">ct</span><span class="o">.</span><span class="n">pzmap</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>                 <span class="c1"># 例4-14：零极点图</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="n">ct</span><span class="o">.</span><span class="n">root_locus</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># 例4-15：根轨迹</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"零点:"</span><span class="p">,</span> <span class="n">ct</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">G</span><span class="p">))</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"极点:"</span><span class="p">,</span> <span class="n">ct</span><span class="o">.</span><span class="n">poles</span><span class="p">(</span><span class="n">G</span><span class="p">))</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="c1"># 预期输出：</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="c1"># 零点: [-154.29  -52.05  -11.65]</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="c1"># 极点: [-17.99        -13.34±20.08j]</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="c1"># 三条分支各自终于有限零点，全程在左半平面（劳斯 s1 行 0.0133+0.0356k+0.0218k^2&gt;0）</span>
+</code></pre></div>
+</div>
+</div>
+</div>
 <h3 id="3-综合应用系统性能复域分析">3. 综合应用：系统性能复域分析<a class="headerlink" href="#3-综合应用系统性能复域分析" title="Permanent link">#</a></h3>
 <p><strong>例 4-7</strong> 已知单位负反馈系统的开环传递函数为</p>
 <div class="arithmatex">\[
@@ -7264,72 +7730,113 @@ K^*=\frac{\left\vert d^2+4d+20\right\vert}{\left\vert d+4\right\vert}=\frac{57.9
 <p class="admonition-title">原书笔误</p>
 <p>原书 Python 程序中 <code>x1, y1 = ctr.rlocus(sys, print_gain=True)</code> 在 python-control 0.10.2 下直接报 <code>TypeError: unrecognized keywords: {'print_gain': True}</code>：0.10 版函数已更名为 <code>root_locus</code>，没有 <code>print_gain</code> 参数，默认返回值也不再是 (roots, gains) 二元组（画图时返回绘图对象）。要拿数据用 <code>ct.root_locus_map(sys, gains=...)</code>（不画图、不触发弃用警告）。<code>mat.pzmap(sys)</code> 能画图但会发出弃用 FutureWarning，推荐 <code>ct.pzmap(sys)</code>。下面的代码已按 0.10.2 修正。</p>
 </div>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">MATLAB</label><label for="__tabbed_2_2">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">MATLAB</label><label for="__tabbed_5_2">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c">% ===== 书 4-5 节 例4-7 参数根轨迹 =====</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">G</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tf</span><span class="p">([</span><span class="mi">1</span><span class="w"> </span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">20</span><span class="p">]);</span><span class="w">        </span><span class="c">% 建立等效开环传递函数模型</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">pzmap</span><span class="p">(</span><span class="n">G</span><span class="p">);</span><span class="w">                       </span><span class="c">% 绘制零极点分布图（书图4-23）</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">figure</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">rlocus</span><span class="p">(</span><span class="n">G</span><span class="p">);</span><span class="w">                      </span><span class="c">% 绘制根轨迹（书图4-24）</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c">% 临界阻尼 K* = 12.94：闭环极点 s = -8.47（二重），可由 rlocfind 点选分离点验证</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c">% ===== 书 4-5 节 例4-7 参数根轨迹 =====</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">G</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tf</span><span class="p">([</span><span class="mi">1</span><span class="w"> </span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">20</span><span class="p">]);</span><span class="w">        </span><span class="c">% 建立等效开环传递函数模型</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="nb">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">pzmap</span><span class="p">(</span><span class="n">G</span><span class="p">);</span><span class="w">                       </span><span class="c">% 绘制零极点分布图（书图4-23）</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="nb">figure</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">rlocus</span><span class="p">(</span><span class="n">G</span><span class="p">);</span><span class="w">                      </span><span class="c">% 绘制根轨迹（书图4-24）</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c">% 临界阻尼 K* = 12.94：闭环极点 s = -8.47（二重），可由 rlocfind 点选分离点验证</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># ===== 书 4-5 节 例4-7 参数根轨迹（原书代码已按 0.10.2 修正）=====</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">control</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ct</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">sys</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">])</span>     <span class="c1"># 等效开环传递函数 (s+4)/(s^2+4s+20)</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">ct</span><span class="o">.</span><span class="n">pzmap</span><span class="p">(</span><span class="n">sys</span><span class="p">)</span>                       <span class="c1"># 零极点分布图（书图4-23）</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">ct</span><span class="o">.</span><span class="n">root_locus</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>      <span class="c1"># 根轨迹（书图4-24）；对应 MATLAB rlocus</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="c1"># 临界阻尼：分离点 d 满足 d^2+8d-4=0，取 d = -4-2*sqrt(5) = -8.47</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">d</span> <span class="o">=</span> <span class="o">-</span><span class="mi">4</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="n">K</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">d</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">4</span><span class="o">*</span><span class="n">d</span> <span class="o">+</span> <span class="mi">20</span><span class="p">)</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">d</span> <span class="o">+</span> <span class="mi">4</span><span class="p">)</span>
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>                            <span class="c1"># 12.944：临界 K*（即题中 K 值）</span>
-<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roots</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span> <span class="o">+</span> <span class="n">K</span><span class="p">,</span> <span class="mi">20</span> <span class="o">+</span> <span class="mi">4</span><span class="o">*</span><span class="n">K</span><span class="p">]))</span>   <span class="c1"># [-8.472 -8.472]：二重闭环极点</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># ===== 书 4-5 节 例4-7 参数根轨迹（原书代码已按 0.10.2 修正）=====</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">control</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ct</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">sys</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">])</span>     <span class="c1"># 等效开环传递函数 (s+4)/(s^2+4s+20)</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">ct</span><span class="o">.</span><span class="n">pzmap</span><span class="p">(</span><span class="n">sys</span><span class="p">)</span>                       <span class="c1"># 零极点分布图（书图4-23）</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="n">ct</span><span class="o">.</span><span class="n">root_locus</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>      <span class="c1"># 根轨迹（书图4-24）；对应 MATLAB rlocus</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="c1"># 临界阻尼：分离点 d 满足 d^2+8d-4=0，取 d = -4-2*sqrt(5) = -8.47</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="n">d</span> <span class="o">=</span> <span class="o">-</span><span class="mi">4</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="n">K</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">d</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">4</span><span class="o">*</span><span class="n">d</span> <span class="o">+</span> <span class="mi">20</span><span class="p">)</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">d</span> <span class="o">+</span> <span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>                            <span class="c1"># 12.944：临界 K*（即题中 K 值）</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roots</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span> <span class="o">+</span> <span class="n">K</span><span class="p">,</span> <span class="mi">20</span> <span class="o">+</span> <span class="mi">4</span><span class="o">*</span><span class="n">K</span><span class="p">]))</span>   <span class="c1"># [-8.472 -8.472]：二重闭环极点</span>
 </code></pre></div>
 </div>
 </div>
 </div>
 <h3 id="4-绘图命令进阶sgrid-与-rlocfind-思路">4. 绘图命令进阶：sgrid 与 rlocfind 思路<a class="headerlink" href="#4-绘图命令进阶sgrid-与-rlocfind-思路" title="Permanent link">#</a></h3>
 <p>以例 4-4 的系统 <span class="arithmatex">\(G(s)=\dfrac{K^*}{s(s+3)(s^2+2s+2)}\)</span> 为例：<code>sgrid</code> 在根轨迹上叠画等 <span class="arithmatex">\(\zeta\)</span>、等 <span class="arithmatex">\(\omega_n\)</span> 网格，用于按阻尼比选主导极点；<code>rlocfind</code> 在图上点选一点、返回该点的 <span class="arithmatex">\(K^*\)</span> 与全部闭环极点。Python 里网格用 <code>ct.root_locus(..., grid=True)</code>；"点选取值"用根轨迹数据反查——找轨迹穿过虚轴（或某等 <span class="arithmatex">\(\zeta\)</span> 线）处的增益，再求该增益下全部闭环极点。</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">MATLAB</label><label for="__tabbed_3_2">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">MATLAB</label><label for="__tabbed_6_2">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c">% ===== 书 4-5 节 sgrid 与 rlocfind（例4-4 系统）=====</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">G</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">zpk</span><span class="p">([],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="w"> </span><span class="o">-</span><span class="mi">3</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="o">-</span>1<span class="nb">i</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="o">+</span>1<span class="nb">i</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">   </span><span class="c">% K*/(s(s+3)(s^2+2s+2))</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">rlocus</span><span class="p">(</span><span class="n">G</span><span class="p">),</span><span class="w"> </span><span class="n">sgrid</span><span class="w">                       </span><span class="c">% 根轨迹上叠画等 ζ、等 ωn 网格</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">[</span><span class="n">K</span><span class="p">,</span><span class="w"> </span><span class="n">poles</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">rlocfind</span><span class="p">(</span><span class="n">G</span><span class="p">)</span><span class="w">               </span><span class="c">% 图上点选一点，返回该点 K* 与全部闭环极点</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c">% 点选虚轴交点：K* ≈ 8.16，poles = ±1.095i 与 -2.50±0.74i（与例4-4 劳斯表一致）</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c">% ===== 书 4-5 节 sgrid 与 rlocfind（例4-4 系统）=====</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">G</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">zpk</span><span class="p">([],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="w"> </span><span class="o">-</span><span class="mi">3</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="o">-</span>1<span class="nb">i</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="o">+</span>1<span class="nb">i</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">   </span><span class="c">% K*/(s(s+3)(s^2+2s+2))</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">rlocus</span><span class="p">(</span><span class="n">G</span><span class="p">),</span><span class="w"> </span><span class="n">sgrid</span><span class="w">                       </span><span class="c">% 根轨迹上叠画等 ζ、等 ωn 网格</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="p">[</span><span class="n">K</span><span class="p">,</span><span class="w"> </span><span class="n">poles</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">rlocfind</span><span class="p">(</span><span class="n">G</span><span class="p">)</span><span class="w">               </span><span class="c">% 图上点选一点，返回该点 K* 与全部闭环极点</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c">% 点选虚轴交点：K* ≈ 8.16，poles = ±1.095i 与 -2.50±0.74i（与例4-4 劳斯表一致）</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># ===== 书 4-5 节 sgrid 与 rlocfind 思路（例4-4 系统）=====</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">control</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ct</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">zpk</span><span class="p">([],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="o">+</span><span class="mi">1</span><span class="n">j</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>     <span class="c1"># K*/(s(s+3)(s^2+2s+2))</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">kv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mi">0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4000</span><span class="p">)])</span>   <span class="c1"># 加密增益取样点</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">ct</span><span class="o">.</span><span class="n">root_locus</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">gains</span><span class="o">=</span><span class="n">kv</span><span class="p">)</span>        <span class="c1"># grid=True：等 ζ、等 ωn 网格（sgrid）</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="c1"># rlocfind 思路：由根轨迹数据反查"某点处的增益"</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="n">rlm</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">root_locus_map</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">gains</span><span class="o">=</span><span class="n">kv</span><span class="p">)</span>         <span class="c1"># 不画图，直接算根轨迹数据</span>
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="n">loci</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rlm</span><span class="o">.</span><span class="n">loci</span><span class="p">)</span>                  <span class="c1"># 形状 (增益数, 极点数)，复数</span>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="n">smax</span> <span class="o">=</span> <span class="n">loci</span><span class="o">.</span><span class="n">real</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>                 <span class="c1"># 每个增益下最右闭环极点的实部</span>
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="n">j</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">smax</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">smax</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>   <span class="c1"># 实部穿越 0 处</span>
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">smax</span><span class="p">[</span><span class="n">j</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="mi">2</span><span class="p">],</span> <span class="n">kv</span><span class="p">[</span><span class="n">j</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="mi">2</span><span class="p">])</span>     <span class="c1"># 线性插值得交点增益</span>
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="nb">print</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>                                     <span class="c1"># 8.160（例4-4 劳斯表：8.16）</span>
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roots</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">K</span><span class="p">]))</span>             <span class="c1"># 该增益下全部闭环极点</span>
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="c1"># [-2.50±0.74j, ±1.095j]——两对极点，与劳斯表辅助方程一致</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># ===== 书 4-5 节 sgrid 与 rlocfind 思路（例4-4 系统）=====</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">control</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ct</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">zpk</span><span class="p">([],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="o">+</span><span class="mi">1</span><span class="n">j</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>     <span class="c1"># K*/(s(s+3)(s^2+2s+2))</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="n">kv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mi">0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4000</span><span class="p">)])</span>   <span class="c1"># 加密增益取样点</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="n">ct</span><span class="o">.</span><span class="n">root_locus</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">gains</span><span class="o">=</span><span class="n">kv</span><span class="p">)</span>        <span class="c1"># grid=True：等 ζ、等 ωn 网格（sgrid）</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="c1"># rlocfind 思路：由根轨迹数据反查"某点处的增益"</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="n">rlm</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">root_locus_map</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">gains</span><span class="o">=</span><span class="n">kv</span><span class="p">)</span>         <span class="c1"># 不画图，直接算根轨迹数据</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="n">loci</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rlm</span><span class="o">.</span><span class="n">loci</span><span class="p">)</span>                  <span class="c1"># 形状 (增益数, 极点数)，复数</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="n">smax</span> <span class="o">=</span> <span class="n">loci</span><span class="o">.</span><span class="n">real</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>                 <span class="c1"># 每个增益下最右闭环极点的实部</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="n">j</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">smax</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">smax</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>   <span class="c1"># 实部穿越 0 处</span>
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">smax</span><span class="p">[</span><span class="n">j</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="mi">2</span><span class="p">],</span> <span class="n">kv</span><span class="p">[</span><span class="n">j</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="mi">2</span><span class="p">])</span>     <span class="c1"># 线性插值得交点增益</span>
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a><span class="nb">print</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>                                     <span class="c1"># 8.160（例4-4 劳斯表：8.16）</span>
+<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roots</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">K</span><span class="p">]))</span>             <span class="c1"># 该增益下全部闭环极点</span>
+<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="c1"># [-2.50±0.74j, ±1.095j]——两对极点，与劳斯表辅助方程一致</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>课件例 4-16</strong>（rlocfind 点选取值）：单位负反馈系统开环 <span class="arithmatex">\(G(s)=\dfrac{k}{s(0.5s+1)(4s+1)}\)</span>，画根轨迹并在图上任选一点求该点增益与全部闭环极点。开环极点 <span class="arithmatex">\(0\)</span>、<span class="arithmatex">\(-2\)</span>、<span class="arithmatex">\(-0.25\)</span>；由劳斯判据，轨迹与虚轴交于 <span class="arithmatex">\(\pm\mathrm{j}0.707\)</span>、临界增益 <span class="arithmatex">\(k=2.25\)</span>。这里把"点选"取在虚轴交点处演示反查流程：</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">MATLAB</label><label for="__tabbed_7_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c">% ===== 课件例4-16：rlocfind 点选取值 =====</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nb">clear</span><span class="w"> </span><span class="nb">all</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">nl</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">dl</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">conv</span><span class="p">([</span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="nb">conv</span><span class="p">([</span><span class="mf">0.5</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">4</span><span class="w"> </span><span class="mi">1</span><span class="p">]));</span><span class="w">   </span><span class="c">% s(0.5s+1)(4s+1)</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">G</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tf</span><span class="p">(</span><span class="n">nl</span><span class="p">,</span><span class="w"> </span><span class="n">dl</span><span class="p">);</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="n">rlocus</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">poles</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">rlocfind</span><span class="p">(</span><span class="n">G</span><span class="p">)</span><span class="w">      </span><span class="c">% 图上出现十字光标，点选轨迹上一点</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="c">% 点选虚轴交点：k ≈ 2.25，poles ≈ ±0.707i 与 -2.25</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># ===== 课件例4-16：rlocfind 点选取值 =====</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">control</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ct</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">dl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">convolve</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">convolve</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">]))</span>   <span class="c1"># s(0.5s+1)(4s+1)</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">([</span><span class="mi">1</span><span class="p">],</span> <span class="n">dl</span><span class="p">)</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="n">ct</span><span class="o">.</span><span class="n">root_locus</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="c1"># rlocfind 思路：在根轨迹上找一点反查增益，这里取虚轴穿越点</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="n">kvec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mi">0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6000</span><span class="p">)])</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="n">rlm</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">root_locus_map</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">gains</span><span class="o">=</span><span class="n">kvec</span><span class="p">)</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="n">loci</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rlm</span><span class="o">.</span><span class="n">loci</span><span class="p">)</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="n">smax</span> <span class="o">=</span> <span class="n">loci</span><span class="o">.</span><span class="n">real</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>                 <span class="c1"># 每个增益下最右闭环极点实部</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="n">j</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">smax</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">smax</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">smax</span><span class="p">[</span><span class="n">j</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="mi">2</span><span class="p">],</span> <span class="n">kvec</span><span class="p">[</span><span class="n">j</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="mi">2</span><span class="p">])</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"点选虚轴交点：k ≈ </span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"该增益下全部闭环极点: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sort_complex</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roots</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">poly1d</span><span class="p">(</span><span class="n">dl</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a><span class="c1"># 预期输出：</span>
+<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a><span class="c1"># 点选虚轴交点：k ≈ 2.250（劳斯表 s1 行 (1.125-K*)/2.25=0，K*=k/2=1.125）</span>
+<a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a><span class="c1"># 全部闭环极点: [-2.25±0j  ±0.707j]（辅助方程 2.25s^2+1.125=0）</span>
 </code></pre></div>
 </div>
 </div>
@@ -7344,8 +7851,8 @@ K^*=\frac{\left\vert d^2+4d+20\right\vert}{\left\vert d+4\right\vert}=\frac{57.9
 <ol>
 <li><strong>相角条件才是充要条件</strong>：画轨迹只看相角条件（式 4.9），<span class="arithmatex">\(K^*\)</span> 的取值不影响轨迹形状只影响"刻度"；模值条件（式 4.10）仅用来在既定轨迹上定 <span class="arithmatex">\(K^*\)</span>。反着用（拿模值条件筛点）会白费功夫还可能画错。</li>
 <li><strong>渐近线交点 <span class="arithmatex">\(\sigma_a\)</span> 的分子是"极点和减零点和"</strong>，分母是 <span class="arithmatex">\(n-m\)</span>：<span class="arithmatex">\(\sigma_a=(\sum p_i-\sum z_j)/(n-m)\)</span>。把零点漏掉、或分母写成 <span class="arithmatex">\(n\)</span>，整组渐近线就整体错位；渐近线条数是 <span class="arithmatex">\(n-m\)</span>，不是 <span class="arithmatex">\(n\)</span>。</li>
-<li><strong>分离点方程的根只是"候选"</strong>：必须检验是否落在该系统的实轴根轨迹区段上——例 4-2 舍去 <span class="arithmatex">\(-0.586\)</span> 取 <span class="arithmatex">\(-3.414\)</span>，例 4-5 舍去 <span class="arithmatex">\(-25.2\)</span> 与二重极点 <span class="arithmatex">\(-12\)</span> 取 <span class="arithmatex">\(-4.75\)</span>，例 4-7 舍去 <span class="arithmatex">\(+0.47\)</span> 取 <span class="arithmatex">\(-8.47\)</span>。零极点分布很对称时分离点还可能成对出现在复平面上。</li>
-<li><strong>实轴区段判定只数"右侧实数零极点"</strong>：共轭复零、极点到实轴上任意点的相角和为 <span class="arithmatex">\(2\pi\)</span>（相当于 0），不参与奇偶判定；左侧贡献 0、右侧每个贡献 <span class="arithmatex">\(\pi\)</span>。二重开环极点要数两次（例 4-5 的 <span class="arithmatex">\(-12\)</span>）。</li>
+<li><strong>分离点方程的根只是"候选"</strong>：必须检验是否落在该系统的根轨迹上——实数候选看是否落在实轴根轨迹区段（例 4-2 舍去 <span class="arithmatex">\(-0.586\)</span> 取 <span class="arithmatex">\(-3.414\)</span>，例 4-5 舍去 <span class="arithmatex">\(-25.2\)</span> 与二重极点 <span class="arithmatex">\(-12\)</span> 取 <span class="arithmatex">\(-4.75\)</span>，例 4-7 舍去 <span class="arithmatex">\(+0.47\)</span> 取 <span class="arithmatex">\(-8.47\)</span>）；复数候选（例 4-4 方程的 <span class="arithmatex">\(-0.73\pm\mathrm{j}0.35\)</span>）要用相角条件验证，例 4-4 这一对就不在轨迹上（课件曾把它们与实分离点并列给出）。</li>
+<li><strong>实轴区段判定只数"右侧实数零极点"</strong>：共轭复零、极点到实轴上任意点的相角和为 <span class="arithmatex">\(2\pi\)</span>（相当于 0），不参与奇偶判定；左侧贡献 0、右侧每个贡献 <span class="arithmatex">\(\pi\)</span>。二重开环极点要数两次（例 4-5 的 <span class="arithmatex">\(-12\)</span>）。而且先要判轨迹类型：零度根轨迹（正反馈）判定反转——右侧个数为偶数（含 0）才是轨迹，套用 180° 判据整个实轴区段就画反了。</li>
 <li><strong><span class="arithmatex">\(K\)</span> 与 <span class="arithmatex">\(K^*\)</span> 差一个比例常数</strong>：开环增益 <span class="arithmatex">\(K\)</span> 是时间常数形式的增益，<span class="arithmatex">\(K^*\)</span> 是零极点形式的增益（式 4.3）。图上标注、<code>rlocus</code> 输出的都是 <span class="arithmatex">\(K^*\)</span>；换算开环增益（如 I 型系统的 <span class="arithmatex">\(K_v\)</span>）时先归一化再算，例 4-5 的 <span class="arithmatex">\(K^*&gt;16.37\)</span> 才振荡对应开环增益还要除以相应常数。</li>
 <li><strong>等效开环传递函数只在"闭环极点相同"上等效</strong>：参数根轨迹（式 4.29）给出的闭环零点与原系统不同。例 4-6 中系统Ⅱ、Ⅲ闭环极点相同，但Ⅱ多一个闭环零点 <span class="arithmatex">\(-1/T_a\)</span>——估算动态性能时极点取自参数根轨迹、零点必须取原系统的，否则超调量判断会错。</li>
 <li><strong>主导极点法三道保险</strong>：只略去比主导极点远 6 倍以上（常放宽到 2~3 倍）的零极点；偶极子接近原点时不能略（<span class="arithmatex">\(\delta/a\)</span> 项）；略去偶极子和非主导零极点后<strong>根轨迹增益常会改变，必须重新核算</strong>保持 <span class="arithmatex">\(\varPhi(0)\)</span> 不变（式 4.36 略去偶极子不核增益会得出"有稳态误差"的错误结论）。输入信号极点不参加主导极点挑选。</li>
@@ -7430,7 +7937,7 @@ K^*=\frac{\left\vert d^2+4d+20\right\vert}{\left\vert d+4\right\vert}=\frac{57.9
 <tr>
 <td>zero-degree root locus</td>
 <td>零度根轨迹</td>
-<td>正反馈等情形，相角遵循 <span class="arithmatex">\(2k\pi\)</span>，法则逐条改号（拓展）</td>
+<td>正反馈等情形，相角遵循 <span class="arithmatex">\(2k\pi\)</span>；实轴取偶数、渐近线与起止角换号（4.3 第 3 小节）</td>
 </tr>
 <tr>
 <td>generalized root locus</td>
@@ -7441,6 +7948,11 @@ K^*=\frac{\left\vert d^2+4d+20\right\vert}{\left\vert d+4\right\vert}=\frac{57.9
 <td>parameter root locus</td>
 <td>参数根轨迹</td>
 <td>以非开环增益参数 <span class="arithmatex">\(A\)</span> 变化绘制的根轨迹</td>
+</tr>
+<tr>
+<td>tachometer feedback</td>
+<td>测速反馈</td>
+<td>反馈通路 <span class="arithmatex">\(1+K_t s\)</span>，等效成参数根轨迹后作用是纯加阻尼（课件例 1）</td>
 </tr>
 <tr>
 <td>equivalent open-loop TF</td>
@@ -7466,6 +7978,16 @@ K^*=\frac{\left\vert d^2+4d+20\right\vert}{\left\vert d+4\right\vert}=\frac{57.9
 <td>dominant pole method</td>
 <td>主导极点法</td>
 <td>选留主导极点、略去 6 倍以上（常 2~3 倍）零极点的高阶系统估算方法</td>
+</tr>
+<tr>
+<td>critical gain</td>
+<td>临界开环增益</td>
+<td>根轨迹与虚轴交点处的增益，系统稳定与不稳定的分界（课件例 <span class="arithmatex">\(K^*=3\)</span>）</td>
+</tr>
+<tr>
+<td>45° damping line</td>
+<td>45° 阻尼比线</td>
+<td>主导极点位于与负实轴成 45° 夹角线（<span class="arithmatex">\(\zeta=0.707\)</span>）附近时超调小；角度定超调、实部定快慢</td>
 </tr>
 <tr>
 <td>pzmap / rlocus / sgrid</td>
@@ -7562,6 +8084,249 @@ K^*=\frac{\left\vert d^2+4d+20\right\vert}{\left\vert d+4\right\vert}=\frac{57.9
 <td>例 4-7</td>
 <td><span class="arithmatex">\(G(s)=20/[(s+4)(s+K)]\)</span> 参数根轨迹：临界阻尼 <span class="arithmatex">\(K=12.94\)</span>、<span class="arithmatex">\(s=-8.47\)</span>（含勘误说明 + 双 tab 代码）</td>
 <td>4.5 综合应用</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="note">
+<summary>课件对照（课件页码 → 笔记位置）</summary>
+<table>
+<thead>
+<tr>
+<th>课件页码</th>
+<th>内容</th>
+<th>笔记位置</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1、P2</td>
+<td>封面、课程日程</td>
+<td>跳过</td>
+<td>—</td>
+</tr>
+<tr>
+<td>P3、P21、P48、P63、P74</td>
+<td>目录/过渡页</td>
+<td>跳过</td>
+<td>—</td>
+</tr>
+<tr>
+<td>P4～P8</td>
+<td>引言；例 <span class="arithmatex">\(K/[(s-1)(s+3)]\)</span> 解析画轨迹、临界增益 <span class="arithmatex">\(K=3\)</span></td>
+<td>4.1 根轨迹与系统性能（课件补充 note）</td>
+<td>课件增益记 <span class="arithmatex">\(K\)</span>，本例 <span class="arithmatex">\(K\)</span> 即 <span class="arithmatex">\(K^*\)</span></td>
+</tr>
+<tr>
+<td>P9</td>
+<td>上例 <span class="arithmatex">\(K=3.5/4/6/8\)</span> 阶跃响应族</td>
+<td>同上（双 tab 代码）</td>
+<td>终值 <span class="arithmatex">\(K/(K-3)\)</span>，超调 0/0/10.8/20.8%；课件注明参考课本表 3-5</td>
+</tr>
+<tr>
+<td>P10～P12</td>
+<td>例 <span class="arithmatex">\(K/[s(0.25s+1)]\)</span> 解析画轨迹</td>
+<td>4.1 同上（第二例）</td>
+<td>与教材第一个实例同型，时间常数减半</td>
+</tr>
+<tr>
+<td>P13</td>
+<td>上例特征根变化与性能分析</td>
+<td>同上（含笔误 warning + 嵌 P13 图）</td>
+<td>笔误两处：<span class="arithmatex">\(s_2=-1\)</span> 应为 <span class="arithmatex">\(-4\)</span>；"从 <span class="arithmatex">\(-1\)</span> 向右移"应为从 <span class="arithmatex">\(-4\)</span></td>
+</tr>
+<tr>
+<td>P14、P15</td>
+<td>稳定/稳态/动态三方面结论</td>
+<td>4.1 同上</td>
+<td>I 型系统：斜坡误差 <span class="arithmatex">\(V_0/K\)</span>、加速度误差 <span class="arithmatex">\(\infty\)</span></td>
+</tr>
+<tr>
+<td>P16</td>
+<td>上例 <span class="arithmatex">\(K=0.5/1/2/8\)</span> 三种输入响应族</td>
+<td>4.1 同上（双 tab 代码）</td>
+<td>斜坡误差 <span class="arithmatex">\(1/K\)</span>；课件注明参考课本表 3-5</td>
+</tr>
+<tr>
+<td>P17</td>
+<td>过渡页（引出绘制法则）</td>
+<td>跳过</td>
+<td>—</td>
+</tr>
+<tr>
+<td>P18～P20</td>
+<td>闭环零极点关系、根轨迹方程、模值/相角方程</td>
+<td>4.1 已有</td>
+<td>—</td>
+</tr>
+<tr>
+<td>P22</td>
+<td>例 4-4 系统的七步绘制总览</td>
+<td>4.2 法则 7 例 4-4</td>
+<td>课件先展示完整流程再逐条讲法则</td>
+</tr>
+<tr>
+<td>P23</td>
+<td>课件法则 &frac12;/3：分支数、连续对称、起点终点</td>
+<td>4.2 法则 2、法则 1</td>
+<td>编号对照见 4.2 开头 note</td>
+</tr>
+<tr>
+<td>P24、P25</td>
+<td>课件法则 4：实轴分布及证明</td>
+<td>4.2 法则 4</td>
+<td>页上两道实轴判定小题为课堂练习</td>
+</tr>
+<tr>
+<td>P26～P28</td>
+<td>课件法则 5：渐近线 + 四种布置图</td>
+<td>4.2 法则 3（嵌 P28 图）</td>
+<td>课件交角 <span class="arithmatex">\(k\)</span> 取值带 ±，与教材等价</td>
+</tr>
+<tr>
+<td>P29～P33</td>
+<td>课件法则 6：起止角及公式</td>
+<td>4.2 法则 6</td>
+<td>页上例子（零点 <span class="arithmatex">\(-3\pm\mathrm{j}\)</span>、极点 <span class="arithmatex">\(-1\pm\mathrm{j}3\)</span>）为课堂练习，未给答案</td>
+</tr>
+<tr>
+<td>P34、P35</td>
+<td>课件法则 7：分离点</td>
+<td>4.2 法则 5</td>
+<td>页上例子 <span class="arithmatex">\(k(s+4)/[s(s+2)]\)</span> 为课堂练习</td>
+</tr>
+<tr>
+<td>P36</td>
+<td>课件法则 9：根之和</td>
+<td>4.2 法则 8</td>
+<td>页上公式把开环极点和的上限写成 <span class="arithmatex">\(m\)</span>，应为 <span class="arithmatex">\(n\)</span></td>
+</tr>
+<tr>
+<td>P37</td>
+<td>课件法则 8：虚轴交点（三阶例）</td>
+<td>4.2 法则 7（课件补充 note + 嵌 P37 图）</td>
+<td>劳斯表行标全部错排；正确 <span class="arithmatex">\(s^1\)</span> 行 <span class="arithmatex">\((6-K^*)/3\)</span>，<span class="arithmatex">\(K^*=6\)</span>、交点 <span class="arithmatex">\(\pm\mathrm{j}\sqrt{2}\)</span></td>
+</tr>
+<tr>
+<td>P38</td>
+<td>绘制步骤 + 作图规范</td>
+<td>4.2（课件要求 tip）</td>
+<td>实轴粗线、渐近线虚线、标分离点与箭头</td>
+</tr>
+<tr>
+<td>P39、P40</td>
+<td>例 4-4 系统的七步数据、虚轴交点</td>
+<td>4.2 法则 7 例 4-4</td>
+<td>P39 分离点 <span class="arithmatex">\(d_{2,3}=-0.92\pm\mathrm{j}0.37\)</span> 有误：实为 <span class="arithmatex">\(-0.73\pm\mathrm{j}0.35\)</span> 且不满足相角条件，应舍去</td>
+</tr>
+<tr>
+<td>P41</td>
+<td>步骤总结："向右看奇"、虚轴交点两法</td>
+<td>4.2（课件要求 tip）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>P42、P43</td>
+<td>课件例 4-1（空白坐标，课堂练习）</td>
+<td>4.2 例 4-1 已有</td>
+<td>与教材例 4-1 同题</td>
+</tr>
+<tr>
+<td>P44、P45</td>
+<td>课件例 4-2</td>
+<td>4.2 例 4-2 已有</td>
+<td>课件用 <span class="arithmatex">\(K(0.5s+1)/(0.5s^2+s+1)\)</span>，与教材零极点形式同系统（<span class="arithmatex">\(K=K^*\)</span>）</td>
+</tr>
+<tr>
+<td>P46、P47</td>
+<td>课件例 4-3</td>
+<td>4.2 例 4-3 已有</td>
+<td>与教材例 4-3 同题</td>
+</tr>
+<tr>
+<td>P49</td>
+<td>广义根轨迹 = 参数根轨迹 + 零度根轨迹</td>
+<td>4.3 引言、4.3 第 3 小节</td>
+<td>—</td>
+</tr>
+<tr>
+<td>P50～P54</td>
+<td>例 1：测速反馈 <span class="arithmatex">\(K_t\)</span> 参数根轨迹</td>
+<td>4.3 第 1 部分（课件补充 note + 嵌 P50/P54 图）</td>
+<td>分离点 <span class="arithmatex">\(-\sqrt{10}\)</span>、<span class="arithmatex">\(K_t=0.43\)</span>；对一切 <span class="arithmatex">\(K_t\ge0\)</span> 稳定</td>
+</tr>
+<tr>
+<td>P55</td>
+<td>例：<span class="arithmatex">\(\dfrac{(s+a)/4}{s^2(s+1)}\)</span>，<span class="arithmatex">\(a\)</span> 变化</td>
+<td>4.3 第 1 部分（课件补充 note）</td>
+<td>完整解法已收录：<span class="arithmatex">\(d=-1/6\)</span>、<span class="arithmatex">\(a_d=2/27\)</span>、临界 <span class="arithmatex">\(a=1\)</span>（交点 <span class="arithmatex">\(\pm\mathrm{j}0.5\)</span>）；响应按 <span class="arithmatex">\(2/27\)</span>、<span class="arithmatex">\(1\)</span> 两个门槛分单调／振荡／发散三段</td>
+</tr>
+<tr>
+<td>P56</td>
+<td>"等效"的适用范围说明</td>
+<td>4.3 第 1 部分（Kt 例点评）</td>
+<td>与教材强调段同义：等效仅限闭环极点</td>
+</tr>
+<tr>
+<td>P57～P60</td>
+<td>例 2：<span class="arithmatex">\(\tau\)</span> 变化、<span class="arithmatex">\(m&gt;n\)</span> 的参数根轨迹</td>
+<td>4.3 第 1 部分（课件补充 note + 嵌 P60 图）</td>
+<td>临界 <span class="arithmatex">\(\tau=1\)</span>、交点 <span class="arithmatex">\(\pm\mathrm{j}\)</span>；P59 按课件自身编号把虚轴交点称"法则 7"（其体系应为法则 8）</td>
+</tr>
+<tr>
+<td>P61、P62</td>
+<td>零度根轨迹定义与法则变化</td>
+<td>4.3 第 3 小节</td>
+<td>课件只列实轴/渐近线/起止角三条换号</td>
+</tr>
+<tr>
+<td>P64～P67</td>
+<td>定性三条提法、45° 线演示</td>
+<td>4.4 第 2 部分（课件补充 note + 嵌 P67 图）</td>
+<td>P65（三系统稳定性演示）与 P66（一阶快速性演示）的数值均已并入正文</td>
+</tr>
+<tr>
+<td>P68</td>
+<td>性能分析三步法、主导极点、偶极子</td>
+<td>4.4 第 1 部分 已有</td>
+<td>—</td>
+</tr>
+<tr>
+<td>P69</td>
+<td>主导极点估算性能例</td>
+<td>4.4 第 1 部分（课件补充 note）</td>
+<td>课件写极点 <span class="arithmatex">\(-4\pm\mathrm{j}9.2\)</span>，精确值 <span class="arithmatex">\(-4\pm\mathrm{j}9.165\)</span></td>
+</tr>
+<tr>
+<td>P70、P71</td>
+<td>增加开环零点：三系统对比</td>
+<td>4.3 第 2 部分（课件补充 note）</td>
+<td><span class="arithmatex">\(G_1\)</span> 临界 <span class="arithmatex">\(K^*=4\)</span>；加零点后全稳定</td>
+</tr>
+<tr>
+<td>P72、P73</td>
+<td>增加开环极点：三系统对比</td>
+<td>4.3 第 2 部分（课件补充 note + 嵌 P73 图）</td>
+<td><span class="arithmatex">\(G_2\)</span> 临界 <span class="arithmatex">\(K^*=30\)</span>；双积分例恒不稳定</td>
+</tr>
+<tr>
+<td>P75～P80</td>
+<td>MATLAB：pzmap/rlocus/rlocfind 及例 4-14/15/16</td>
+<td>4.5（两处双 tab 代码）</td>
+<td>课件例号与教材例 4-7 无对应；例 4-14/15 系统对任意增益稳定；P76/P78 公式分母 <span class="arithmatex">\(s\)</span> 项排成 <span class="arithmatex">\(0.06365s\)</span>，应以同页代码的 <span class="arithmatex">\(0.6365\)</span> 为准（见 4.5 的课件笔误 warning）</td>
+</tr>
+<tr>
+<td>P81～P85</td>
+<td>根轨迹绘制复习页（标题页空白，课上手画）</td>
+<td>跳过</td>
+<td>考到的知识点均已在正文覆盖</td>
+</tr>
+<tr>
+<td>P86～P95</td>
+<td>空白页与手写残迹</td>
+<td>跳过</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
