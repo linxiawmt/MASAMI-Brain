@@ -27,6 +27,11 @@ hide:
     <aside class="hero-now">
       <div class="now-kicker">NOW · 手头在啃</div>
       <div class="now-item">
+        <div class="now-name">《动态建模理论》</div>
+        <div class="now-note">前 4 章补漏重构为 8 篇（含 SCR/主汽温仿真），第 5 章待续</div>
+        <div class="now-bar"><i style="--w:89%"></i></div>
+      </div>
+      <div class="now-item">
         <div class="now-name">《随机模拟方法及应用》</div>
         <div class="now-note">Shonkwiler 6 章 1:1 全完结，附录并入正文</div>
         <div class="now-bar done"><i style="--w:100%"></i></div>
@@ -41,22 +46,17 @@ hide:
         <div class="now-note">14 章完结留档，过阵子回头复习</div>
         <div class="now-bar done"><i style="--w:100%"></i></div>
       </div>
-      <div class="now-item">
-        <div class="now-name">《Python极客项目编程》</div>
-        <div class="now-note">14 章全完结，能跑的项目都亲手跑了一遍</div>
-        <div class="now-bar done"><i style="--w:100%"></i></div>
-      </div>
     </aside>
   </section>
 
   <!-- 数字瓷片：四个等宽，数字滚动 -->
   <div class="bento stat reveal" style="--i:1">
-    <div class="stat-num" data-count="13">0</div>
+    <div class="stat-num" data-count="14">0</div>
     <div class="stat-label">书架板块</div>
     <div class="stat-sub">SECTIONS</div>
   </div>
   <div class="bento stat reveal" style="--i:2">
-    <div class="stat-num" data-count="123">0</div>
+    <div class="stat-num" data-count="131">0</div>
     <div class="stat-label">章笔记在线</div>
     <div class="stat-sub">CHAPTERS</div>
   </div>
@@ -76,7 +76,7 @@ hide:
   <!-- 书架：九张等宽瓷片，3×3 对称（markdown 容器必须在顶层） -->
   <div class="sec-head reveal" style="--i:5">
     <span class="sec-kicker">PROJECTS</span>
-    <span class="sec-title">书架上现在有十三样东西</span>
+    <span class="sec-title">书架上现在有十四样东西</span>
   </div>
 
 <div class="home-grid-cards" markdown>
@@ -161,6 +161,14 @@ hide:
     胡寿松《基础教程》第五版全书 9 章完结：根轨迹、奈氏判据、校正、离散、非线性、状态空间；MATLAB / Python 双代码对照，第 4～6 章已对齐课程课件。
 
     [:octicons-arrow-right-24: 去看](自动控制原理/index.md)
+
+-   :fontawesome-solid-industry:{ .lg .middle } **动态建模理论**
+
+    ---
+
+    火电过程动态建模与先进控制 8 篇补漏笔记：机理/辨识/状态空间、MPC 与 SCR 脱硝、汽温/水位/燃烧/AGC 协调/烟温纠偏，含 Simulink 仿真对照。
+
+    [:octicons-arrow-right-24: 去看](动态建模理论/index.md)
 
 -   :fontawesome-solid-gamepad:{ .lg .middle } **Python极客项目编程**
 
