@@ -4678,10 +4678,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#MPC-的三大核心机制" class="md-nav__link">
+  <a href="#MPC-的三大核心机制与滚动时域图解" class="md-nav__link">
     <span class="md-ellipsis">
       
-        MPC 的三大核心机制
+        MPC 的三大核心机制与滚动时域图解
       
     </span>
   </a>
@@ -4728,10 +4728,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-基于-MPC-的-SCR-先进控制方案" class="md-nav__link">
+  <a href="#3-基于-MPC-的-SCR-先进控制方案与工程深度实践" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. 基于 MPC 的 SCR 先进控制方案
+        3. 基于 MPC 的 SCR 先进控制方案与工程深度实践
       
     </span>
   </a>
@@ -6180,10 +6180,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#MPC-的三大核心机制" class="md-nav__link">
+  <a href="#MPC-的三大核心机制与滚动时域图解" class="md-nav__link">
     <span class="md-ellipsis">
       
-        MPC 的三大核心机制
+        MPC 的三大核心机制与滚动时域图解
       
     </span>
   </a>
@@ -6230,10 +6230,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-基于-MPC-的-SCR-先进控制方案" class="md-nav__link">
+  <a href="#3-基于-MPC-的-SCR-先进控制方案与工程深度实践" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. 基于 MPC 的 SCR 先进控制方案
+        3. 基于 MPC 的 SCR 先进控制方案与工程深度实践
       
     </span>
   </a>
@@ -6339,7 +6339,7 @@
 
 <h1 id="第-3-章-智能控制技术MPC-原理与-SCR-脱硝先进控制">第 3 章 智能控制技术：MPC 原理与 SCR 脱硝先进控制<a class="headerlink" href="#第-3-章-智能控制技术MPC-原理与-SCR-脱硝先进控制" title="Permanent link">#</a></h1>
 <blockquote>
-<p><strong>本章解决</strong>：前两章学会了“建模型”，这一章回答“工业现场究竟怎么靠模型打赢 PID”。首先梳理火电先进控制为何从早年的神经网络走向**模型预测控制（MPC）<strong>为主流，并补齐课件里跳过的 MPC 三大核心数学原理（预测模型、带约束的滚动二次优化、反馈校正）；随后深入火电厂 <strong>SCR 烟气脱硝工艺</strong>的化学与工程痛点（氨逃逸、空预器堵塞、大迟延），剖析两套常规控制方案的局限；最后把你</strong>第二次作业（<code>hw2_scr.m</code>）**的三通道传递函数辨识与单回路/前馈/MPC 三种 Simulink 仿真指标逐一拆透。</p>
+<p><strong>本章解决</strong>：前两章学会了“建模型”，这一章回答“工业现场究竟怎么靠模型打赢 PID”。首先梳理火电先进控制为何从早年的神经网络走向**模型预测控制（Model Predictive Control, MPC）<strong>为主流，并补齐课件里跳过的 MPC 核心数学原理（滚动时域预测、动态矩阵控制 DMC 解析律、增广状态空间标准 QP 转化与参数整定）；随后深入火电厂 <strong>SCR 烟气脱硝工艺</strong>的化学与工程痛点（氨逃逸、硫酸氢铵 ABS 露点堵塞、低负荷投运与分区喷氨 CV 指标），剖析两套常规控制方案的局限；最后把你</strong>第二次作业（<code>hw2_scr.m</code>）**的三通道传递函数辨识与单回路/前馈/MPC 三种 Simulink 仿真指标逐一拆透。</p>
 </blockquote>
 <h2 id="30-本章导图">3.0 本章导图<a class="headerlink" href="#30-本章导图" title="Permanent link">#</a></h2>
 <div class="brtree">
@@ -6360,18 +6360,19 @@
         <span class="brlabel">MPC 核心数学框架（3.2）</span>
         <span class="brace"></span>
         <div class="brkids">
-          <span class="brleaf">MV / DV / CV 变量体系</span>
-          <span class="brleaf">多步预测 + 滚动时域二次规划</span>
-          <span class="brleaf">硬约束处理与反馈校正机制</span>
+          <span class="brleaf">MV / DV / CV 变量与滚动优化原理</span>
+          <span class="brleaf">DMC 阶跃响应、动态矩阵 A 与解析律</span>
+          <span class="brleaf">增广状态空间消静差与标准 QP 约束</span>
+          <span class="brleaf">工业参数整定口诀与终端稳定性</span>
         </div>
       </div>
       <div class="brrow">
         <span class="brlabel">SCR 脱硝机理与方案（3.3）</span>
         <span class="brace"></span>
         <div class="brkids">
-          <span class="brleaf">反应窗（370℃）与氨逃逸空预器堵塞</span>
-          <span class="brleaf">四大扰动与摩尔比非线性曲线</span>
-          <span class="brleaf">常规方案 1/2 vs MPC+软测量</span>
+          <span class="brleaf">反应窗（370°C）与摩尔比非线性曲线</span>
+          <span class="brleaf">ABS 露点瓶颈、低负荷调温与均布 CV</span>
+          <span class="brleaf">常规方案 1/2（SAMA）vs MPC+软测量</span>
         </div>
       </div>
       <div class="brrow">
@@ -6395,34 +6396,40 @@
 </ul>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-3-2.png" />
 <em>图 3.1 现场小幅度扰动试验与黑箱辨识验证流程（截自第三章课件第 6 页）</em></p>
-<p>在现场获取模型时，绝不可能停炉做实验，而是如图 3.1 所示：<strong>在不影响机组正常发电的前提下，对控制变量 MV 注入小幅度 PRBS 阶跃脉冲序列</strong>，同时采集生产过程的输入、输出数据送入辨识算法，算出多变量阶跃响应或传递函数模型，再回代仿真验证拟合误差（图中 <code>ERROR% = 0.8966</code>）。</p>
+<p>在现场获取模型时，绝不可能停炉做实验，而是如图 3.1 所示：<strong>在不影响机组正常发电的前提下，对控制变量 MV 注入小幅度伪随机二位序列（Pseudo-Random Binary Sequence, PRBS）阶跃脉冲</strong>，同时采集生产过程的输入、输出数据送入辨识算法，算出多变量阶跃响应或传递函数模型，再回代仿真验证拟合误差（图中 <code>ERROR% = 0.8966</code>）。</p>
 <p>硬件接入方面，先进控制上位机并不直接替代 DCS 执行器，而是作为一个外挂智能大脑运行：<strong>先进控制计算机 <span class="arithmatex">\(\xrightarrow{\text{RS485}}\)</span> 协议转换模块 ADAM-4520 <span class="arithmatex">\(\xrightarrow{\text{RS232 / Modbus}}\)</span> DCS 控制柜</strong>，下发给定值或阀门偏置指令给 DCS，由 DCS 完成底层安全联锁与伺服输出。</p>
 <h2 id="32-补全数学核心模型预测控制MPC原理">3.2 补全数学核心：模型预测控制（MPC）原理<a class="headerlink" href="#32-补全数学核心模型预测控制MPC原理" title="Permanent link">#</a></h2>
-<p>课件第 4～5 页只画了一张多变量盒子和原理框图，却完全没讲 MPC 内部到底在算什么数学。这一节把 MPC 能击败传统 PID 的底层机制一次性讲透。</p>
+<p>课件第 4～5 页只画了一张多变量盒子和原理框图，却完全没讲 MPC 内部到底在算什么数学。这一节把 MPC 能击败传统 PID 的底层机制从直觉到严格矩阵推导一次性讲透。</p>
 <h3 id="变量角色分工MVDVCV">变量角色分工：MV、DV、CV<a class="headerlink" href="#变量角色分工MVDVCV" title="Permanent link">#</a></h3>
 <ol>
 <li><strong>MV（Manipulated Variable，控制变量 / 操纵变量）</strong>：控制器能直接拧动的阀门或指令（如给水阀开度、喷氨流量给定）。</li>
-<li><strong>DV（Disturbance Variable，干扰变量）</strong>：不受控制器指挥却影响结果的外部扰动；分为<strong>可测扰动 MD</strong>（如进口 <span class="arithmatex">\(\text{NO}_x\)</span> 浓度、机组负荷，MPC 直接拿来做前馈）和<strong>不可测扰动 UD</strong>（如煤质波动、催化剂积灰，靠反馈慢慢消）。</li>
+<li><strong>DV（Disturbance Variable，干扰变量）</strong>：不受控制器指挥却影响结果的外部扰动；分为<strong>可测扰动（Measured Disturbance, MD）</strong>（如进口 <span class="arithmatex">\(\text{NO}_x\)</span> 浓度、机组负荷，MPC 直接拿来做前馈）和<strong>不可测扰动（Unmeasured Disturbance, UD）</strong>（如煤质波动、催化剂积灰，靠反馈校正慢慢消）。</li>
 <li><strong>CV（Controlled Variable，被控变量）</strong>：我们要死死盯住并稳在设定值或控制区间内的输出（如水流量、出口 <span class="arithmatex">\(\text{NO}_x\)</span> 浓度）。</li>
 </ol>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-3-1.png" />
-<em>图 3.2 模型预测控制（MPC）闭环结构原理图（截自第三章课件第 5 页）</em></p>
-<h3 id="MPC-的三大核心机制">MPC 的三大核心机制<a class="headerlink" href="#MPC-的三大核心机制" title="Permanent link">#</a></h3>
-<p>把图 3.2 虚线框里的“控制优化算法 + 辨识模型 + 比较点”拆成每一步都在运行的三个动作：</p>
+<em>图 3.2 模型预测控制（MPC）闭环结构原理图（据第三章课件第 5 页重绘）</em></p>
+<h3 id="MPC-的三大核心机制与滚动时域图解">MPC 的三大核心机制与滚动时域图解<a class="headerlink" href="#MPC-的三大核心机制与滚动时域图解" title="Permanent link">#</a></h3>
+<p>把图 3.2 虚线框里的“控制优化算法 + 辨识模型 + 比较点”拆成每一步都在运行的三个动作，并配合图 3.3 滚动时域轨迹一起看：</p>
+<p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-3-mpc-horizon.png" />
+<em>图 3.3 MPC 滚动时域预测与控制原理图（Camacho / 席裕庚经典框架）</em></p>
 <div class="admonition note">
 <p class="admonition-title">补全推导：MPC 每到一个采样周期 k 都在算什么？</p>
 <ol>
-<li><strong>多步预测（Prediction Model）</strong>：利用辨识得到的动态模型（状态空间或阶跃响应矩阵），结合当前实测状态、未来可测扰动 <span class="arithmatex">\(DV\)</span> 的保持/预测值，以及未来 <span class="arithmatex">\(N_u\)</span> 步假定的控制增量 <span class="arithmatex">\(\Delta u(k|k), \dots, \Delta u(k+N_u-1|k)\)</span>，向前一口气算出未来 <span class="arithmatex">\(N_p\)</span> 步（<strong>预测时域</strong>）的被控输出轨迹 <span class="arithmatex">\(\hat{y}(k+i|k)\)</span>。</li>
-<li><strong>滚动带约束优化（Receding Horizon Optimization）</strong>：在每个采样瞬间求解一个<strong>有限时域二次规划（QP）<strong>问题，让预测输出紧贴设定值 <span class="arithmatex">\(r\)</span>，同时惩罚控制阀门动作过猛：
-   [
-   \min_{\Delta U_k}\; J = \sum_{i=1}^{N_p} w_y \bigl|\hat{y}(k+i|k) - r(k+i)\bigr|^2 + \sum_{j=0}^{N_u-1} w_{\Delta u} \bigl|\Delta u(k+j|k)\bigr|^2
-   ]
-   且必须同时硬性满足安全物理边界（<strong>这是 PID 完全做不到的硬核优势！</strong>）：
-   [
-   u_{\min} \le u(k+j|k) \le u_{\max}, \qquad \Delta u_{\min} \le \Delta u(k+j|k) \le \Delta u_{\max}, \qquad y_{\min} \le \hat{y}(k+i|k) \le y_{\max}
-   ]
-   算出整条最优未来控制序列 <span class="arithmatex">\(\Delta U_k^*\)</span> 后，<strong>只把第一步 <span class="arithmatex">\(\Delta u^*(k|k)\)</span> 发给阀门执行</strong>！到了 <span class="arithmatex">\(k+1\)</span> 时刻，丢弃旧序列，重新测量、重新优化——这就是</strong>滚动优化</strong>。</li>
-<li><strong>反馈校正（Feedback Correction）</strong>：真实过程存在模型误差和不可测干扰，实际测到的 <span class="arithmatex">\(y(k)\)</span> 会和上一步模型预测值 <span class="arithmatex">\(\hat{y}(k|k-1)\)</span> 有差值 <span class="arithmatex">\(e(k) = y(k) - \hat{y}(k|k-1)\)</span>。MPC 把这个偏差加权叠加到未来的预测曲线上，保证<strong>稳态无静差</strong>，不因为模型不准就跑偏。</li>
+<li><strong>多步预测（Prediction Model）</strong>：如图 3.3 上图所示，利用辨识得到的动态模型（阶跃响应或状态空间），结合当前实测输出、未来可测扰动 <span class="arithmatex">\(DV\)</span> 的保持/预测值，以及未来 <span class="arithmatex">\(N_u\)</span> 步假定的控制增量 <span class="arithmatex">\(\Delta u(k|k), \dots, \Delta u(k+N_u-1|k)\)</span>，向前一口气算出未来 <span class="arithmatex">\(N_p\)</span> 步（<strong>预测时域</strong>）的被控输出轨迹 <span class="arithmatex">\(\hat{y}(k+i|k)\)</span>。若未来完全不改阀门（<span class="arithmatex">\(\Delta u = 0\)</span>），系统会沿灰色的<strong>自由响应 <span class="arithmatex">\(y_0\)</span></strong> 漂移；控制优化要做的就是用 <span class="arithmatex">\(\Delta U\)</span> 把曲线从 <span class="arithmatex">\(y_0\)</span> 拉向柔和参考轨迹 <span class="arithmatex">\(r_{\text{ref}}\)</span>（图中橙线）。</li>
+<li>
+<p><strong>滚动带约束优化（Receding Horizon Optimization）</strong>：在每个采样瞬间求解一个**有限时域二次规划（QP）**问题，让预测输出紧贴设定轨迹，同时惩罚控制阀门动作过猛：</p>
+<div class="arithmatex">\[
+\min_{\Delta U_k}\; J = \sum_{i=1}^{N_p} \bigl\|\hat{y}(k+i|k) - r(k+i)\bigr\|_{Q}^2 + \sum_{j=0}^{N_u-1} \bigl\|\Delta u(k+j|k)\bigr\|_{R}^2
+\]</div>
+<p>且必须同时硬性满足安全物理边界（<strong>这是 PID 完全做不到的硬核优势！</strong>）：</p>
+<div class="arithmatex">\[
+u_{\min} \le u(k+j|k) \le u_{\max}, \qquad \Delta u_{\min} \le \Delta u(k+j|k) \le \Delta u_{\max}, \qquad y_{\min} \le \hat{y}(k+i|k) \le y_{\max}
+\]</div>
+<p>如图 3.3 下图红色阶梯所示，算出整条最优未来控制序列 <span class="arithmatex">\(\Delta U_k^*\)</span> 后，<strong>只把第一步 <span class="arithmatex">\(\Delta u^*(k|k)\)</span> 发给阀门执行</strong>！到了 <span class="arithmatex">\(k+1\)</span> 时刻，丢弃旧序列，整个预测窗口向右移动一拍，重新测量、重新优化——这就是<strong>滚动优化</strong>。</p>
+</li>
+<li>
+<p><strong>反馈校正（Feedback Correction）</strong>：真实过程存在模型误差和不可测干扰，实际测到的 <span class="arithmatex">\(y(k)\)</span> 会和上一步模型预测值 <span class="arithmatex">\(\hat{y}(k|k-1)\)</span> 有差值 <span class="arithmatex">\(e(k) = y(k) - \hat{y}(k|k-1)\)</span>。MPC 把这个偏差加权叠加到未来的预测曲线上，保证<strong>稳态无静差</strong>，不因为模型失配就跑偏。</p>
+</li>
 </ol>
 </div>
 <table>
@@ -6461,61 +6468,226 @@
 </tr>
 </tbody>
 </table>
+<p>下面两块“大师进阶”把课件跳过、但手写工业控制器与学术论文绕不开的两条主线数学推导一次给全：<strong>（1）席裕庚《预测控制》经典的动态矩阵控制（DMC）解析律</strong>；（2）<strong>Camacho / Maciejowski 体系的增广状态空间 QP 转化与整定口诀</strong>。</p>
+<div class="admonition tip">
+<p class="admonition-title">大师进阶：动态矩阵控制（DMC）完整数学推导</p>
+<p><strong>动态矩阵控制（Dynamic Matrix Control, DMC）<strong>直接用工业现场最容易测出的</strong>单位阶跃响应采样序列</strong> <span class="arithmatex">\(\{a_1, a_2, \dots, a_N\}\)</span> 作非参数预测模型（其中 <span class="arithmatex">\(N\)</span> 为截断建模时域，当 <span class="arithmatex">\(i &gt; N\)</span> 时系统已接近稳态，<span class="arithmatex">\(a_i \approx a_N\)</span>）。</p>
+<p><strong>1. 动态矩阵 <span class="arithmatex">\(A\)</span> 与多步增量预测</strong></p>
+<p>设预测时域为 <span class="arithmatex">\(P\)</span>（对应前文 <span class="arithmatex">\(N_p\)</span>）、控制时域为 <span class="arithmatex">\(M\)</span>（对应前文 <span class="arithmatex">\(N_u\)</span>，满足 <span class="arithmatex">\(M \le P \le N\)</span>）。若从 <span class="arithmatex">\(k\)</span> 时刻起施加未来 <span class="arithmatex">\(M\)</span> 步控制增量向量 <span class="arithmatex">\(\Delta \mathbf{u}_M(k) = [\Delta u(k), \Delta u(k+1), \dots, \Delta u(k+M-1)]^T \in \mathbb{R}^M\)</span>，由线性叠加原理，未来 <span class="arithmatex">\(P\)</span> 步模型预测输出 <span class="arithmatex">\(\tilde{\mathbf{y}}_P(k) = [\tilde{y}(k+1|k), \dots, \tilde{y}(k+P|k)]^T \in \mathbb{R}^P\)</span> 满足：</p>
+<div class="arithmatex">\[
+\tilde{\mathbf{y}}_P(k) = \tilde{\mathbf{y}}_0(k) + A\,\Delta \mathbf{u}_M(k)
+\]</div>
+<p>其中 <span class="arithmatex">\(\tilde{\mathbf{y}}_0(k) \in \mathbb{R}^P\)</span> 为未来控制增量全零（<span class="arithmatex">\(\Delta \mathbf{u}_M = \mathbf{0}\)</span>）时的<strong>初始自由响应预测向量</strong>；<span class="arithmatex">\(A \in \mathbb{R}^{P \times M}\)</span> 为下三角 Toeplitz 结构的<strong>动态矩阵（Dynamic Matrix）</strong>：</p>
+<div class="arithmatex">\[
+A = \begin{bmatrix}
+a_1 &amp; 0 &amp; \cdots &amp; 0 \\
+a_2 &amp; a_1 &amp; \cdots &amp; 0 \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+a_M &amp; a_{M-1} &amp; \cdots &amp; a_1 \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+a_P &amp; a_{P-1} &amp; \cdots &amp; a_{P-M+1}
+\end{bmatrix}
+\]</div>
+<p><strong>2. 误差反馈校正向量 <span class="arithmatex">\(\mathbf{h}\)</span> 与滚动递推</strong></p>
+<p>在 <span class="arithmatex">\(k\)</span> 时刻测得实际输出 <span class="arithmatex">\(y(k)\)</span>，将其与上一拍留下的当前步模型预测值 <span class="arithmatex">\(\tilde{y}_1(k|k-1)\)</span> 比较，得到实时预测误差 <span class="arithmatex">\(e(k) = y(k) - \tilde{y}_1(k|k-1)\)</span>。为了补偿模型失配与不可测慢扰动，引入<strong>误差校正向量 <span class="arithmatex">\(\mathbf{h} = [h_1, h_2, \dots, h_N]^T\)</span></strong>（最常用常值修正取 <span class="arithmatex">\(h_1 = 1\)</span> 及全 <span class="arithmatex">\(1\)</span> 向量 <span class="arithmatex">\(\mathbf{h} = [1, 1, \dots, 1]^T\)</span>），对全时域 <span class="arithmatex">\(N\)</span> 维初始预测向量 <span class="arithmatex">\(\tilde{\mathbf{y}}_{N,0}(k)\)</span> 进行平移校正：</p>
+<div class="arithmatex">\[
+\tilde{\mathbf{y}}_{N,\mathrm{cor}}(k) = \tilde{\mathbf{y}}_{N,0}(k) + \mathbf{h}\,e(k)
+\]</div>
+<p>截出前 <span class="arithmatex">\(P\)</span> 行记作 <span class="arithmatex">\(\mathbf{y}_0(k) = \tilde{\mathbf{y}}_0(k) + \mathbf{h}_P\,e(k)\)</span>（<span class="arithmatex">\(\mathbf{h}_P\)</span> 取 <span class="arithmatex">\(\mathbf{h}\)</span> 的前 <span class="arithmatex">\(P\)</span> 项），便得到经误差校正的预测输出 <span class="arithmatex">\(\hat{\mathbf{y}}_P(k) = \mathbf{y}_0(k) + A\,\Delta \mathbf{u}_M(k)\)</span>。当首步控制增量 <span class="arithmatex">\(\Delta u(k)\)</span> 下发执行后，全时域预测向量先叠加 <span class="arithmatex">\(\mathbf{a}\,\Delta u(k)\)</span>（<span class="arithmatex">\(\mathbf{a} = [a_1,\dots,a_N]^T\)</span>），再通过 <span class="arithmatex">\(N \times N\)</span> 移位矩阵 <span class="arithmatex">\(S\)</span>（把第 <span class="arithmatex">\(2\sim N\)</span> 行上移至第 <span class="arithmatex">\(1\sim N-1\)</span> 行，第 <span class="arithmatex">\(N\)</span> 行保持稳态值不变）整体左移一拍，即可直接作为 <span class="arithmatex">\(k+1\)</span> 时刻的初始自由响应：</p>
+<div class="arithmatex">\[
+\tilde{\mathbf{y}}_{N,0}(k+1) = S \bigl[\tilde{\mathbf{y}}_{N,\mathrm{cor}}(k) + \mathbf{a}\,\Delta u(k)\bigr]
+\]</div>
+<p><strong>3. 无约束解析增量控制律 <span class="arithmatex">\(\Delta u(k) = \mathbf{d}^T (\mathbf{r} - \mathbf{y}_0)\)</span></strong></p>
+<p>定义带误差权重 <span class="arithmatex">\(Q = \operatorname{diag}(q_1,\dots,q_P) \succeq 0\)</span> 与控制增量权重 <span class="arithmatex">\(R = \operatorname{diag}(r_1,\dots,r_M) \succ 0\)</span> 的二次性能指标（<span class="arithmatex">\(\mathbf{r}(k) \in \mathbb{R}^P\)</span> 为未来参考轨迹）：</p>
+<div class="arithmatex">\[
+J(k) = \bigl(\mathbf{r}(k) - \mathbf{y}_0(k) - A\,\Delta \mathbf{u}_M(k)\bigr)^T Q \bigl(\mathbf{r}(k) - \mathbf{y}_0(k) - A\,\Delta \mathbf{u}_M(k)\bigr) + \Delta \mathbf{u}_M(k)^T R\,\Delta \mathbf{u}_M(k)
+\]</div>
+<p>在无约束情形下，令梯度 <span class="arithmatex">\(\frac{\partial J}{\partial \Delta \mathbf{u}_M(k)} = \mathbf{0}\)</span>：</p>
+<div class="arithmatex">\[
+-2A^T Q\bigl(\mathbf{r}(k) - \mathbf{y}_0(k) - A\,\Delta \mathbf{u}_M(k)\bigr) + 2R\,\Delta \mathbf{u}_M(k) = \mathbf{0}
+\]</div>
+<p>直接解得未来 <span class="arithmatex">\(M\)</span> 步解析最优增量序列：</p>
+<div class="arithmatex">\[
+\Delta \mathbf{u}_M^*(k) = (A^T Q A + R)^{-1} A^T Q \bigl(\mathbf{r}(k) - \mathbf{y}_0(k)\bigr)
+\]</div>
+<p>因为滚动优化只实施第一拍控制增量 <span class="arithmatex">\(\Delta u(k) = \mathbf{c}^T \Delta \mathbf{u}_M^*(k)\)</span>（其中 <span class="arithmatex">\(\mathbf{c}^T = [1, 0, \dots, 0] \in \mathbb{R}^{1 \times M}\)</span>），把前段常值矩阵相乘预先合并为<strong>控制向量</strong></p>
+<div class="arithmatex">\[
+\mathbf{d}^T = \mathbf{c}^T (A^T Q A + R)^{-1} A^T Q \in \mathbb{R}^{1 \times P}
+\]</div>
+<p>最终得到极其简洁的<strong>无约束 DMC 解析增量控制律</strong>：</p>
+<div class="arithmatex">\[
+\Delta u(k) = \mathbf{d}^T \bigl(\mathbf{r}(k) - \mathbf{y}_0(k)\bigr)
+\]</div>
+<p>只要 <span class="arithmatex">\(A, Q, R\)</span> 不变，<span class="arithmatex">\(\mathbf{d}^T\)</span> 可在<strong>离线一次性算好</strong>，在线每个采样周期只需执行一次 <span class="arithmatex">\(P\)</span> 维向量点积！这也是 DMC 在上世纪 80 年代算力极低的石化 DCS 上就能大规模落地的直接原因。</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">大师进阶：增广状态空间 MPC、标准 QP 转化与工业参数整定口诀</p>
+<p>一旦阀门幅值、变化率或出口环保指标带硬约束，解析公式就不再直接适用（强行截断会破坏最优性甚至导致失稳），现代 MPC（Camacho &amp; Bordons / Maciejowski 体系）改用<strong>状态空间模型</strong>将控制问题在线转化为<strong>线性约束二次规划（QP）</strong>。</p>
+<p><strong>1. 引入 <span class="arithmatex">\(\Delta x_m(k)\)</span> 增广状态消除稳态误差</strong></p>
+<p>记被控对象离散线性模型为 <span class="arithmatex">\(x_m(k+1) = A_m x_m(k) + B_m u(k),\ y(k) = C_m x_m(k)\)</span>。若直接用 <span class="arithmatex">\(x_m, u\)</span> 做预测，遇非零设定值或常值阶跃扰动会残留静差。对状态方程做一阶差分（<span class="arithmatex">\(\Delta x_m(k) = x_m(k) - x_m(k-1),\ \Delta u(k) = u(k) - u(k-1)\)</span>），并利用 <span class="arithmatex">\(y(k+1) - y(k) = C_m \Delta x_m(k+1)\)</span>，把输出 <span class="arithmatex">\(y(k)\)</span> 拼进状态，构造<strong>增广状态向量（Augmented State）</strong> <span class="arithmatex">\(x(k) = \begin{bmatrix} \Delta x_m(k)^T &amp; y(k)^T \end{bmatrix}^T\)</span>：</p>
+<div class="arithmatex">\[
+\underbrace{\begin{bmatrix} \Delta x_m(k+1) \\ y(k+1) \end{bmatrix}}_{x(k+1)}
+= \underbrace{\begin{bmatrix} A_m &amp; 0 \\ C_m A_m &amp; I \end{bmatrix}}_{A}
+\underbrace{\begin{bmatrix} \Delta x_m(k) \\ y(k) \end{bmatrix}}_{x(k)}
++ \underbrace{\begin{bmatrix} B_m \\ C_m B_m \end{bmatrix}}_{B} \Delta u(k),
+\qquad
+y(k) = \underbrace{\begin{bmatrix} 0 &amp; I \end{bmatrix}}_{C} x(k)
+\]</div>
+<p>矩阵 <span class="arithmatex">\(A\)</span> 右下角的单位阵 <span class="arithmatex">\(I\)</span> 等价于在内部模型中<strong>强制嵌入了一个积分器（<span class="arithmatex">\(z=1\)</span> 极点）</strong>，根据内模原理，闭环系统对常值参考信号和阶跃扰动天然实现<strong>稳态零静差</strong>。</p>
+<p><strong>2. 化成标准 QP：<span class="arithmatex">\(\min \frac{1}{2}\Delta U^T H \Delta U + g^T \Delta U \quad \text{s.t.}\; M\,\Delta U \le \gamma\)</span></strong></p>
+<p>令 <span class="arithmatex">\(j \ge N_u\)</span> 后 <span class="arithmatex">\(\Delta u(k+j|k) = 0\)</span>，沿增广模型递推未来 <span class="arithmatex">\(N_p\)</span> 步输出向量 <span class="arithmatex">\(Y = [y(k+1|k)^T, \dots, y(k+N_p|k)^T]^T\)</span>：</p>
+<div class="arithmatex">\[
+Y = F\,x(k) + \Phi\,\Delta U,
+\qquad
+F = \begin{bmatrix} CA \\ CA^2 \\ \vdots \\ CA^{N_p} \end{bmatrix},
+\quad
+\Phi = \begin{bmatrix}
+CB &amp; 0 &amp; \cdots &amp; 0 \\
+CAB &amp; CB &amp; \cdots &amp; 0 \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+CA^{N_p-1}B &amp; CA^{N_p-2}B &amp; \cdots &amp; CA^{N_p-N_u}B
+\end{bmatrix}
+\]</div>
+<p>代入二次性能指标 <span class="arithmatex">\(J = (Y - R_s)^T \bar{Q} (Y - R_s) + \Delta U^T \bar{R}\,\Delta U\)</span>（其中 <span class="arithmatex">\(\bar{Q} = \operatorname{diag}(Q,\dots,Q) \succeq 0\)</span>，<span class="arithmatex">\(\bar{R} = \operatorname{diag}(R,\dots,R) \succ 0\)</span>），展开并丢弃与 <span class="arithmatex">\(\Delta U\)</span> 无关的常数项，写成标准二次规划目标：</p>
+<div class="arithmatex">\[
+\min_{\Delta U}\; \frac{1}{2}\Delta U^T H \Delta U + g^T \Delta U \qquad \text{s.t.}\quad M\,\Delta U \le \gamma
+\]</div>
+<p>严格展开系数对应如下（若原始代价前已乘 <span class="arithmatex">\(\frac{1}{2}\)</span>，则 <span class="arithmatex">\(H, g\)</span> 去掉最外层因子 <span class="arithmatex">\(2\)</span>）：</p>
+<div class="arithmatex">\[
+H = 2\bigl(\Phi^T \bar{Q}\,\Phi + \bar{R}\bigr) \succ 0, \qquad g = 2\,\Phi^T \bar{Q}\bigl(F\,x(k) - R_s\bigr)
+\]</div>
+<p>只要 <span class="arithmatex">\(\bar{R} \succ 0\)</span>，Hessian 矩阵 <span class="arithmatex">\(H\)</span> 严格正定且与实时状态无关，可预先分解；所有物理限制统一打包进矩阵不等式 <span class="arithmatex">\(M\,\Delta U \le \gamma\)</span>（记 <span class="arithmatex">\(C_L\)</span> 为把 <span class="arithmatex">\(\Delta U\)</span> 累加还原为绝对控制量序列的下三角单位矩阵）：</p>
+<div class="arithmatex">\[
+M = \begin{bmatrix} I \\ -I \\ C_L \\ -C_L \\ \Phi \\ -\Phi \end{bmatrix},
+\qquad
+\gamma = \begin{bmatrix}
+\Delta U_{\max} \\ -\Delta U_{\min} \\ U_{\max} - \mathbf{1}u(k-1) \\ -U_{\min} + \mathbf{1}u(k-1) \\ Y_{\max} - F\,x(k) \\ -Y_{\min} + F\,x(k)
+\end{bmatrix}
+\]</div>
+<p><strong>工程保险丝（软约束）</strong>：当剧烈扰动把输出顶出 <span class="arithmatex">\(Y_{\max}\)</span> 时，纯硬约束可能导致 QP 无可行解而死机。工业软件通常给输出上下限加上非负松弛变量 <span class="arithmatex">\(\varepsilon \ge 0\)</span> 与极大惩罚项 <span class="arithmatex">\(\rho\,\varepsilon^2\)</span>，保证任何时刻都能稳定求解。</p>
+<p><strong>3. 工业 MPC 参数整定口诀与终端约束稳定性</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: left;">整定口诀与物理直觉</th>
+<th style="text-align: left;">本章作业 <code>hw2_scr.m</code> 对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>采样周期 <span class="arithmatex">\(T_s\)</span></strong></td>
+<td style="text-align: left;">取对象主导时间常数 / 上升时间的 <span class="arithmatex">\(1/10 \sim 1/4\)</span>；太小费算力且吃噪声，太大漏快速扰动</td>
+<td style="text-align: left;">SCR 主惯性约 <span class="arithmatex">\(50\sim 100\,\text{s}\)</span>，取 <code>Ts = 10 s</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>预测时域 <span class="arithmatex">\(N_p\)</span></strong></td>
+<td style="text-align: left;"><span class="arithmatex">\(N_p T_s\)</span> 需覆盖开环过渡过程的 <span class="arithmatex">\(80\% \sim 100\%\)</span>，且<strong>必须大于纯迟延步数</strong>，否则“看不见后果”</td>
+<td style="text-align: left;"><code>Np = 30</code> 步（前瞻 <code>300 s</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>控制时域 <span class="arithmatex">\(N_u\)</span></strong></td>
+<td style="text-align: left;">取 <span class="arithmatex">\(1 \le N_u \le N_p\)</span>，经验值为 <span class="arithmatex">\(N_p\)</span> 的 <span class="arithmatex">\(1/5 \sim 1/3\)</span>；增大提速但加剧阀门高频折腾与 QP 算力</td>
+<td style="text-align: left;"><code>Nu = 10</code> 步（<span class="arithmatex">\(1/3\,N_p\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>权重 <span class="arithmatex">\(Q, R\)</span></strong></td>
+<td style="text-align: left;">起手用 <strong>Bryson 法则</strong>（<span class="arithmatex">\(Q_{ii}=1/e_{i,\max}^2,\ R_{jj}=1/\Delta u_{j,\max}^2\)</span>）消量纲；随后<strong>先定 <span class="arithmatex">\(Q\)</span>，逐步调大 <span class="arithmatex">\(R\)</span>（<code>MVRate</code>）直到阀门不抖</strong></td>
+<td style="text-align: left;"><code>MVRate = 0.1</code> 平衡超调与阀门动作</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>终端稳定三要素</strong></td>
+<td style="text-align: left;">为避免有限时域“短视发散”，现代稳定 MPC 需引入<strong>终端代价 <span class="arithmatex">\(V_f(x)=x^T P x\)</span></strong>（<span class="arithmatex">\(P\)</span> 取 LQR 黎卡提方程解）与<strong>终端不变集约束 <span class="arithmatex">\(x(k+N_p) \in \Omega\)</span></strong>，令最优代价 <span class="arithmatex">\(J^*(x(k))\)</span> 充当 <strong>Lyapunov 函数</strong>，严格保证受约束闭环渐近稳定</td>
+<td style="text-align: left;">工业慢过程通常通过足够长的 <span class="arithmatex">\(N_p\)</span> 逼近稳定，高速对象必加终端加权</td>
+</tr>
+</tbody>
+</table>
+</div>
 <h2 id="33-火电厂-SCR-脱硝工艺与控制演进">3.3 火电厂 SCR 脱硝工艺与控制演进<a class="headerlink" href="#33-火电厂-SCR-脱硝工艺与控制演进" title="Permanent link">#</a></h2>
 <h3 id="1-SCR-工艺流程与化学反应机理">1. SCR 工艺流程与化学反应机理<a class="headerlink" href="#1-SCR-工艺流程与化学反应机理" title="Permanent link">#</a></h3>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-3-3.png" />
-<em>图 3.3 火电机组 SCR 烟气脱硝系统工艺流程图（截自第三章课件第 9 页）</em></p>
-<p><strong>SCR（选择性催化还原法，Selective Catalytic Reduction）<strong>布置在锅炉</strong>省煤器出口（约 370 °C）与空预器入口（约 150 °C）之间</strong>，核心任务是在催化剂作用下以 <span class="arithmatex">\(\text{NH}_3\)</span> 作还原剂，把有害氮氧化物 <span class="arithmatex">\(\text{NO}_x\)</span>（烟气中 90% 以上为 <span class="arithmatex">\(\text{NO}\)</span>）还原成无害的 <span class="arithmatex">\(\text{N}_2\)</span> 和 <span class="arithmatex">\(\text{H}_2\text{O}\)</span>。</p>
+<em>图 3.4 火电机组 SCR 烟气脱硝系统工艺流程图（据第三章课件第 9 页重绘）</em></p>
+<p>如图 3.4 所示，<strong>SCR（选择性催化还原法，Selective Catalytic Reduction）<strong>布置在锅炉</strong>省煤器出口（约 370 °C）与空气预热器（空预器）之间</strong>，核心任务是在催化剂作用下以 <span class="arithmatex">\(\text{NH}_3\)</span> 作还原剂，把有害氮氧化物 <span class="arithmatex">\(\text{NO}_x\)</span>（烟气中 90% 以上为 <span class="arithmatex">\(\text{NO}\)</span>）还原成无害的 <span class="arithmatex">\(\text{N}_2\)</span> 和 <span class="arithmatex">\(\text{H}_2\text{O}\)</span>，随后烟气经空预器冷端降至约 150 °C，再依次进入电除尘器（ESP）和湿法脱硫系统（FGD）。</p>
 <div class="admonition note">
-<p class="admonition-title">补全化学机理：为什么温度必须卡在 300~400 °C？为什么氨逃逸会堵空预器？</p>
+<p class="admonition-title">补全化学机理：为什么温度必须卡在 320~400 °C？为什么氨逃逸会堵空预器？</p>
 <ul>
-<li><strong>主反应（标准 SCR，<span class="arithmatex">\(1:1\)</span> 摩尔比）</strong>：
-  [
-  4\text{NO} + 4\text{NH}_3 + \text{O}_2 \xrightarrow{\text{催化剂}} 4\text{N}_2 + 6\text{H}_2\text{O}
-  ]
-  以及快速 SCR 反应 <span class="arithmatex">\(2\text{NH}_3 + \text{NO} + \text{NO}_2 \to 2\text{N}_2 + 3\text{H}_2\text{O}\)</span>。</li>
-<li><strong>温度窗口限制（320～400 °C）</strong>：温度太高，催化剂烧结失活且氨气被直接氧化反而生成更多 <span class="arithmatex">\(\text{NO}_x\)</span>；温度太低，反应速率骤降，未反应的氨逃逸出去，与烟气里的 <span class="arithmatex">\(\text{SO}_3\)</span> 和水蒸气结合生成<strong>硫酸氢铵（ABS，<span class="arithmatex">\(\text{NH}_4\text{HSO}_4\)</span>）</strong>——这是一种黏稠腐蚀性液体，黏在下游 150 °C 左右的空气预热器冷端换热片上，<strong>死死堵住烟道、大幅拉高风机电耗并腐蚀金属</strong>！</li>
+<li>
+<p><strong>主反应（标准 SCR，<span class="arithmatex">\(1:1\)</span> 摩尔比）</strong>：</p>
+<div class="arithmatex">\[
+4\text{NO} + 4\text{NH}_3 + \text{O}_2 \xrightarrow{\text{催化剂}} 4\text{N}_2 + 6\text{H}_2\text{O}
+\]</div>
+<p>以及快速 SCR 反应 <span class="arithmatex">\(2\text{NH}_3 + \text{NO} + \text{NO}_2 \to 2\text{N}_2 + 3\text{H}_2\text{O}\)</span>。</p>
+</li>
+<li>
+<p><strong>温度窗口限制（320～400 °C）</strong>：温度太高，催化剂烧结失活且氨气被直接氧化反而生成更多 <span class="arithmatex">\(\text{NO}_x\)</span>；温度太低，反应速率骤降，未反应的氨逃逸出去，与烟气里的 <span class="arithmatex">\(\text{SO}_3\)</span> 和水蒸气结合生成<strong>硫酸氢铵（Ammonium Bisulfate, ABS，<span class="arithmatex">\(\text{NH}_4\text{HSO}_4\)</span>）</strong>——这是一种黏稠腐蚀性液体，黏在下游 150 °C 左右的空气预热器冷端换热片上，<strong>死死堵住烟道、大幅拉高风机电耗并腐蚀金属</strong>！</p>
+</li>
 </ul>
 </div>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-3-4.png" />
-<em>图 3.4 脱硝效率（NO Conversion）和氨逃逸（Ammonia Slip）随氨氮摩尔比的变化规律（截自第三章课件第 12 页）</em></p>
-<p>从图 3.4 就能一眼看懂 SCR 控制的<strong>经济与环保两难</strong>：</p>
+<em>图 3.5 脱硝效率（NO Conversion）和氨逃逸（Ammonia Slip）随氨氮摩尔比的变化规律（据第三章课件第 12 页重绘）</em></p>
+<p>从图 3.5 就能一眼看懂 SCR 控制的<strong>经济与环保两难</strong>：</p>
 <ul>
-<li>横轴 <span class="arithmatex">\(\text{NH}_3 / \text{NO}_x\)</span> 摩尔比从 0.7 升到 1.0 时，脱硝率（左轴）稳步升至近 98%；</li>
-<li>但一旦摩尔比超过 0.95，右轴的<strong>氨逃逸量呈指数式暴涨</strong>！所以工程目标决不是“喷越多越好”，而是在满足国家排放标准（课件取 <span class="arithmatex">\(\le 50\,\text{mg/Nm}^3\)</span>）的前提下，<strong>尽量压低出口 <span class="arithmatex">\(\text{NO}_x\)</span> 波动方差、抬高设定值以减少喷氨量和氨逃逸，保护催化剂与空预器</strong>。</li>
+<li>横轴 <span class="arithmatex">\(\text{NH}_3 / \text{NO}_x\)</span> 摩尔比从 0.7 升到 0.95 时，脱硝效率（左轴）稳步升至约 94.5%，而氨逃逸量（右轴）仍控制在 3～4 ppm 附近；</li>
+<li>但一旦摩尔比超过 0.95，右轴的<strong>氨逃逸量呈指数式暴涨</strong>（摩尔比刚过 1.0 就飙到 24 ppm）！所以工程目标决不是“喷越多越好”，而是在满足国家排放标准（课件取 <span class="arithmatex">\(\le 50\,\text{mg/Nm}^3\)</span>）的前提下，<strong>尽量压低出口 <span class="arithmatex">\(\text{NO}_x\)</span> 波动方差、抬高设定值以减少喷氨量和氨逃逸，保护催化剂与空预器</strong>。</li>
 </ul>
 <h3 id="2-四大扰动与两套常规控制方案的局限">2. 四大扰动与两套常规控制方案的局限<a class="headerlink" href="#2-四大扰动与两套常规控制方案的局限" title="Permanent link">#</a></h3>
 <p>课件第 11 页归纳了影响出口 <span class="arithmatex">\(\text{NO}_x\)</span> 的四大因素及对应手段：
-1. <strong>反应器流场与喷氨分布不均</strong>（催化剂磨损/烧结）→ 手动调整喷氨格栅（AIG）各支管手动阀开度；
+1. <strong>反应器流场与喷氨分布不均</strong>（催化剂磨损/烧结）→ 调整喷氨格栅（AIG）各支管手动阀或分区自动阀开度；
 2. <strong>进口烟气温度波动</strong>（影响催化剂活性）→ 调整锅炉燃烧或省煤器旁路；
 3. <strong>进口 <span class="arithmatex">\(\text{NO}_x\)</span> 浓度剧烈波动</strong>（受机组负荷、风煤比、煤质影响，是出口波动主因）→ 燃烧优化 + 脱硝前馈；
 4. <strong><span class="arithmatex">\(\text{NH}_3 / \text{NO}_x\)</span> 摩尔比偏离</strong> → 实时优化喷氨流量。</p>
 <p>电厂常规两套控制方案（记 <span class="arithmatex">\(\eta\)</span> 为目标脱硝率，<span class="arithmatex">\(M_x\)</span> 为氨氮摩尔比，<span class="arithmatex">\(G_{\text{Air}}\)</span> 为烟气流量，<span class="arithmatex">\(N_{\text{In-NO}_x}, N_{\text{Out-NO}_x}, N_{\text{Set-NO}_x}\)</span> 分别为进口、出口测量、出口设定浓度）：</p>
 <ul>
-<li><strong>方案 1（纯开环控制脱硝效率）</strong>：
-  [
-  \eta = \frac{N_{\text{In-NO}<em _text_Set-NO="\text{Set-NO">x} - N</em><em _text_In-NO="\text{In-NO">x}}{N</em><em _text_NH="\text{NH">x}}, \qquad M_x = f(\eta), \qquad G</em><em _text_In-NO="\text{In-NO">3} = M_x \cdot (N</em><em _text_Air="\text{Air">x} \cdot G</em>)
-  ]
-  完全依赖设计院给的经验曲线 }<span class="arithmatex">\(f(\eta)\)</span>，<strong>压根不看实际出口 <span class="arithmatex">\(\text{NO}_x\)</span> 测值</strong>，全靠值班员手动改设定值兜底。</li>
-<li><strong>方案 2（经验曲线 + 负荷前馈 + 出口 PI 闭环，图 3.5）</strong>：
-  [
-  M_x = f(\eta) + f(\text{MW}) + f(\text{err}_{\text{NO}<em _text_NH="\text{NH">x}), \qquad G</em><em _text_In-NO="\text{In-NO">3} = M_x \cdot (N</em><em _text_Air="\text{Air">x} \cdot G</em>)
-  ]}</li>
+<li>
+<p><strong>方案 1（纯开环控制脱硝效率）</strong>：</p>
+<div class="arithmatex">\[
+\eta = \frac{N_{\text{In-NO}_x} - N_{\text{Set-NO}_x}}{N_{\text{In-NO}_x}}, \qquad M_x = f(\eta), \qquad G_{\text{NH}_3} = M_x \cdot (N_{\text{In-NO}_x} \cdot G_{\text{Air}})
+\]</div>
+<p>完全依赖设计院给的经验曲线 <span class="arithmatex">\(f(\eta)\)</span>，<strong>压根不看实际出口 <span class="arithmatex">\(\text{NO}_x\)</span> 测值</strong>，全靠值班员手动改设定值兜底。
+- <strong>方案 2（经验曲线 + 负荷前馈 + 出口 PI 闭环，图 3.6）</strong>：</p>
+<div class="arithmatex">\[
+M_x = f(\eta) + f(\text{MW}) + f(\text{err}_{\text{NO}_x}), \qquad G_{\text{NH}_3} = M_x \cdot (N_{\text{In-NO}_x} \cdot G_{\text{Air}})
+\]</div>
+</li>
 </ul>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-3-5.png" />
-<em>图 3.5 常规脱硝控制方案 2 的 SAMA 逻辑组态图（截自第三章课件第 13 页）</em></p>
-<p><strong>为什么常规 PID 还是搞不定？</strong> 从喷氨格栅喷入氨气，经过反应器催化反应，再到烟道尾部 CEMS 仪表测出出口 <span class="arithmatex">\(\text{NO}_x\)</span>，存在<strong>几十秒到上百秒的纯迟延和大惯性</strong>。PID 面对大迟延只能“事后猛加/猛减”，造成如图 3.6 左侧所示的剧烈锯齿振荡（出口浓度经常上冲 100 <span class="arithmatex">\(\text{mg/Nm}^3\)</span> 以上），电厂为了防止瞬时超标，只能被迫把目标设定值压得很低、疯狂过量喷氨。</p>
-<h3 id="3-基于-MPC-的-SCR-先进控制方案">3. 基于 MPC 的 SCR 先进控制方案<a class="headerlink" href="#3-基于-MPC-的-SCR-先进控制方案" title="Permanent link">#</a></h3>
+<em>图 3.6 常规脱硝控制方案 2 的 SAMA 逻辑组态图（据第三章课件第 13 页重绘）</em></p>
+<p><strong>为什么常规 PID 还是搞不定？</strong> 从喷氨格栅喷入氨气，经过反应器催化反应，再到烟道尾部 CEMS 仪表测出出口 <span class="arithmatex">\(\text{NO}_x\)</span>，存在<strong>几十秒到上百秒的纯迟延和大惯性</strong>。PID 面对大迟延只能“事后猛加/猛减”，造成如图 3.8 左侧所示的剧烈锯齿振荡（出口浓度经常上冲 100 <span class="arithmatex">\(\text{mg/Nm}^3\)</span> 以上），电厂为了防止瞬时超标，只能被迫把目标设定值压得很低、疯狂过量喷氨。</p>
+<h3 id="3-基于-MPC-的-SCR-先进控制方案与工程深度实践">3. 基于 MPC 的 SCR 先进控制方案与工程深度实践<a class="headerlink" href="#3-基于-MPC-的-SCR-先进控制方案与工程深度实践" title="Permanent link">#</a></h3>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-3-6.png" />
-<em>图 3.6 基于 MPC 与氨逃逸软测量的 SCR 先进控制系统结构（截自第三章课件第 16 页）</em></p>
+<em>图 3.7 基于 MPC 与氨逃逸软测量的 SCR 先进控制系统结构（据第三章课件第 16 页重绘）</em></p>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-3-7.png" />
-<em>图 3.7 常规 PID（左）与 MPC 投入后（右，2000 点后切入且提高设定值）现场投运效果对比（截自第三章课件第 17 页）</em></p>
-<p>把图 3.6 和图 3.7 放在一起看就全通了：<strong>上位机 MPC 把进口 <span class="arithmatex">\(\text{NO}_x\)</span> 浓度、烟气流量、烟气温度作为可测扰动，同时引入氨逃逸软测量约束，向下给 DCS 发喷氨流量设定值</strong>。投运 MPC 后，出口 <span class="arithmatex">\(\text{NO}_x\)</span> 波动幅值被大幅压扁（方差缩小），电厂因此<strong>敢于把出口 <span class="arithmatex">\(\text{NO}_x\)</span> 设定值（红线）安全上移、逼近排放限值</strong>，喷氨量直接掉下一个台阶，一举解决过量喷氨和空预器堵塞难题！</p>
+<em>图 3.8 常规 PID（左）与 MPC 投入后（右，2000 点后切入且提高设定值）现场投运效果对比（截自第三章课件第 17 页）</em></p>
+<p>把图 3.7 和图 3.8 放在一起看就全通了：<strong>上位机 MPC 把进口 <span class="arithmatex">\(\text{NO}_x\)</span> 浓度、烟气流量、烟气温度作为可测扰动，同时引入氨逃逸软测量约束，向下给 DCS 发喷氨流量设定值</strong>。投运 MPC 后，出口 <span class="arithmatex">\(\text{NO}_x\)</span> 波动幅值被大幅压扁（方差缩小），电厂因此<strong>敢于把出口 <span class="arithmatex">\(\text{NO}_x\)</span> 设定值（红线）安全上移、逼近排放限值</strong>，喷氨量直接掉下一个台阶，一举解决过量喷氨和空预器堵塞难题！</p>
+<div class="admonition tip">
+<p class="admonition-title">大师进阶：硫酸氢铵（ABS）露点瓶颈、低负荷投运与分区喷氨 CV 指标</p>
+<p>真正在电厂跑过调峰脱硝就会发现，决定运行安全下限的往往不是算法本身，而是<strong>硫酸氢铵（ABS）生成规律</strong>与<strong>截面均匀度</strong>两大硬边界：</p>
+<p><strong>1. ABS 生成温度区间与动态露点</strong></p>
+<p>催化剂在还原 <span class="arithmatex">\(\text{NO}_x\)</span> 的同时，也会把烟气中约 <span class="arithmatex">\(0.5\% \sim 1.5\%\)</span> 的 <span class="arithmatex">\(\text{SO}_2\)</span> 氧化为 <span class="arithmatex">\(\text{SO}_3\)</span>；未反应的逃逸 <span class="arithmatex">\(\text{NH}_3\)</span> 与 <span class="arithmatex">\(\text{SO}_3\)</span>、水蒸气发生可逆反应生成硫酸氢铵：</p>
+<div class="arithmatex">\[
+\text{NH}_3 + \text{SO}_3 + \text{H}_2\text{O} \rightleftharpoons \text{NH}_4\text{HSO}_4\;(\text{ABS})
+\]</div>
+<ul>
+<li><strong>黏稠凝结温区</strong>：ABS 在 <strong><span class="arithmatex">\(150 \sim 230\,^\circ\text{C}\)</span></strong>（高硫工况可达 <span class="arithmatex">\(260\,^\circ\text{C}\)</span>）范围内呈高黏性液态或半固态，恰巧落在空预器中冷段换热元件表面，极易黏附飞灰导致压差飙升与板结腐蚀；</li>
+<li><strong>露点并非定值</strong>：ABS 有效露点随烟气中 <span class="arithmatex">\(\text{NH}_3\)</span> 与 <span class="arithmatex">\(\text{SO}_3\)</span> 浓度乘积升高而上升，常规燃煤锅炉运行工况下约为 <strong><span class="arithmatex">\(140 \sim 150\,^\circ\text{C}\)</span></strong>。壁温低于露点或局部氨逃逸偏高时，凝结速度急剧加快。</li>
+</ul>
+<p><strong>2. 深度调峰下的低负荷投运瓶颈</strong></p>
+<p>在新能源消纳要求的 <span class="arithmatex">\(30\% \sim 50\%\)</span> 低负荷深度调峰时，锅炉省煤器出口烟温往往跌破 <span class="arithmatex">\(300\,^\circ\text{C}\)</span>：催化剂活性大幅下降、氨逃逸急剧增多，且催化剂微孔内与下游空预器的 ABS 凝结风险成倍放大。因此火电厂严格设定<strong>最低允许连续喷氨温度（常规催化剂约 <span class="arithmatex">\(300 \sim 320\,^\circ\text{C}\)</span>）</strong>：低负荷下必须依靠图 3.4 中的<strong>省煤器烟气/水旁路</strong>或分级省煤器改造先把烟温顶回安全窗内，才允许联锁投入喷氨。</p>
+<p><strong>3. 流场均布、分区喷氨与变异系数（CV）指标</strong></p>
+<p>现场哪怕全塔总出口氨逃逸平均值低于 <span class="arithmatex">\(2\,\text{ppm}\)</span>，空预器依然可能局部糊死——根源在于<strong>烟道截面局部过喷或偏流</strong>。工程上统一用**变异系数（Coefficient of Variation, CV）**衡量截面多个测点 <span class="arithmatex">\(x_1, \dots, x_n\)</span> 的分布均匀度：</p>
+<div class="arithmatex">\[
+\mathrm{CV} = \frac{\sigma}{\mu} = \frac{1}{\bar{x}} \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}
+\]</div>
+<ul>
+<li><strong>流场速度 CV</strong>：经导流叶片与整流格栅冷态/热态调平后，进入首层催化剂截面的烟气流速通常要求 <strong><span class="arithmatex">\(\mathrm{CV} \le 10\%\)</span></strong>（严格标准 <span class="arithmatex">\(\le 5\%\)</span>）；</li>
+<li><strong>分区喷氨与出口浓度 CV</strong>：大型机组普遍把 AIG 拆为十余至二十余路分区调门，配合网格化多点在线测量动态调平各分区 <span class="arithmatex">\(\text{NH}_3 / \text{NO}_x\)</span> 当量比，工程通常考核喷氨格栅后及出口截面的浓度 <strong><span class="arithmatex">\(\mathrm{CV} \le 10\%\)</span></strong>。把上层 MPC 的“总氨量预测优化”与底层 AIG“分区均布调平”结合，才能既保环保达标又彻底扼制局部 ABS 结垢。</li>
+</ul>
+</div>
 <h2 id="34-作业实战闭环SCR-辨识与三种控制方案-Simulink-对比hw2_scrm">3.4 作业实战闭环：SCR 辨识与三种控制方案 Simulink 对比（<code>hw2_scr.m</code>）<a class="headerlink" href="#34-作业实战闭环SCR-辨识与三种控制方案-Simulink-对比hw2_scrm" title="Permanent link">#</a></h2>
 <p>把理论直接对齐你的第二次作业代码 <code>hw2_scr.m</code>（数据集 <code>crudedata_SCR.mat</code>，采样周期 <span class="arithmatex">\(T_s = 1\,\text{s}\)</span>，共 <span class="arithmatex">\(N = 17276\)</span> 个采样点）。</p>
 <h3 id="1-数据去均值与三通道传递函数辨识">1. 数据去均值与三通道传递函数辨识<a class="headerlink" href="#1-数据去均值与三通道传递函数辨识" title="Permanent link">#</a></h3>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-3-hw-data.png" />
-<em>图 3.8 <code>crudedata_SCR.mat</code> 四变量原始运行曲线（来自 <code>hw2_scr.m</code>）</em></p>
+<em>图 3.9 <code>crudedata_SCR.mat</code> 四变量原始运行曲线（来自 <code>hw2_scr.m</code>）</em></p>
 <p>工业运行数据不是从零开始的，而是围绕一个稳态工作点小幅波动。所以第一步必须用 <code>detrend</code> 减去均值，把所有物理量统一化成<strong>增量信号</strong>：</p>
 <table>
 <thead>
@@ -6567,7 +6739,7 @@ G_3(s) &amp;= \frac{\Delta\text{nox\_out}(s)}{\Delta P(s)} = \frac{-0.06773s + 0
 \end{aligned}
 \]</div>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-3-hw-fit.png" />
-<em>图 3.9 辨识模型输出与实测出口 <span class="arithmatex">\(\text{NO}_x\)</span> 浓度对比（NRMSE 拟合度 59.6%，来自 <code>hw2_scr.m</code>）</em></p>
+<em>图 3.10 辨识模型输出与实测出口 <span class="arithmatex">\(\text{NO}_x\)</span> 浓度对比（NRMSE 拟合度 59.6%，来自 <code>hw2_scr.m</code>）</em></p>
 <p><strong>物理符号验算</strong>：<span class="arithmatex">\(K_1 = -1.566 &lt; 0\)</span>（多喷氨、出口 <span class="arithmatex">\(\text{NO}_x\)</span> 降），<span class="arithmatex">\(K_2 = +0.127 &gt; 0\)</span>（进口浓度涨、出口跟着涨），<span class="arithmatex">\(K_3 = +0.064 &gt; 0\)</span>（负荷升、烟气量增大导致出口涨），三项稳态增益符号 100% 契合反应机理！在复杂工业噪底数据上取得 59.6% 的全局拟合度，已经精准抓住了主动态趋势。</p>
 <h3 id="2-三种-Simulink-控制方案设计要点">2. 三种 Simulink 控制方案设计要点<a class="headerlink" href="#2-三种-Simulink-控制方案设计要点" title="Permanent link">#</a></h3>
 <p>所有方案统一给阀门加一阶惯性执行机构 <span class="arithmatex">\(G_v(s) = \frac{1}{10s+1}\)</span>，测试工况含：0 s 起始向 40 过渡，300～600 s 进口 <span class="arithmatex">\(\text{NO}_x\)</span> 斜坡上升 +20，1500 s 设定值阶跃 <span class="arithmatex">\(40 \to 35\)</span>，2500～3100 s 负荷斜坡上升 +50。</p>
@@ -6581,9 +6753,9 @@ G_3(s) &amp;= \frac{\Delta\text{nox\_out}(s)}{\Delta P(s)} = \frac{-0.06773s + 0
   <div><img src="../../images/动态建模理论/fig-3-hw-ff.png" alt="前馈+反馈" style="width:100%"><p style="text-align:center;font-size:0.85em"><em>(b) 方案二：扰动前馈 + 反馈</em></p></div>
   <div><img src="../../images/动态建模理论/fig-3-hw-mpc.png" alt="MPC串级" style="width:100%"><p style="text-align:center;font-size:0.85em"><em>(c) 方案三：MPC + PID 串级</em></p></div>
 </div>
-<p><em>图 3.10 第二次作业三种控制方案 Simulink 组态图（来自 <code>hw2_scr.m</code>）</em></p>
+<p><em>图 3.11 第二次作业三种控制方案 Simulink 组态图（来自 <code>hw2_scr.m</code>）</em></p>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-3-hw-compare.png" />
-<em>图 3.11 三种控制方案出口 <span class="arithmatex">\(\text{NO}_x\)</span> 浓度仿真响应对比（来自 <code>hw2_scr.m</code>）</em></p>
+<em>图 3.12 三种控制方案出口 <span class="arithmatex">\(\text{NO}_x\)</span> 浓度仿真响应对比（来自 <code>hw2_scr.m</code>）</em></p>
 <table>
 <thead>
 <tr>
@@ -6629,23 +6801,24 @@ G_3(s) &amp;= \frac{\Delta\text{nox\_out}(s)}{\Delta P(s)} = \frac{-0.06773s + 0
 <p><strong>工程权衡解读</strong>：MPC 串级把进口 <span class="arithmatex">\(\text{NO}_x\)</span> 扰动 IAE 从 236 直接砍到 45、阶跃调节时间从 108 s 压缩到 42 s；付出的代价是阀门动作积极得多（阶跃瞬间喷氨冲到约 26.1）。而对变化极慢的负荷斜坡扰动，算准稳态比值的静态前馈甚至小胜一筹（IAE 16 对 47）——这再次印证：<strong>前馈与模型预测本质上共享同一份“提前补偿”的思想</strong>。</p>
 <h2 id="坑与陷阱">坑与陷阱<a class="headerlink" href="#坑与陷阱" title="Permanent link">#</a></h2>
 <div class="admonition danger">
-<p class="admonition-title">避坑指南：第 3 章与 SCR 工程实践的 6 个常见误区</p>
+<p class="admonition-title">避坑指南：第 3 章与 SCR 工程实践的 7 个常见误区</p>
 <ol>
 <li><strong>忘记辨识前“去均值”</strong>：工业历史数据都在高基数稳态附近跑（如 <span class="arithmatex">\(\text{NO}_x \approx 41\)</span>，负荷 <span class="arithmatex">\(233\)</span>），直接喂给线性 <code>tfest</code> 会把直流偏置塞进动态，必须先 <code>detrend</code> 转成增量。</li>
-<li><strong>只追求高脱硝率忽视氨逃逸</strong>：脱硝率 98% 以上时多喷一滴氨，多余的 <span class="arithmatex">\(\text{NH}_3\)</span> 就会在空预器生成黏稠硫酸氢铵，最终逼停整台机组洗空预器。</li>
+<li><strong>只追求高脱硝率忽视氨逃逸与 ABS 露点</strong>：脱硝率 98% 以上时多喷一滴氨，多余的 <span class="arithmatex">\(\text{NH}_3\)</span> 就会在 150～230 °C 温区生成黏稠硫酸氢铵（ABS），最终逼停整台机组洗空预器。</li>
+<li><strong>低负荷强行不顾烟温投氨</strong>：深度调峰省煤器出口烟温跌破 300 °C 时，必须先靠省煤器旁路把烟温拉回 320 °C 以上再喷氨，否则催化剂中毒且氨逃逸失控。</li>
 <li><strong>单回路调节器正/反作用搞反</strong>：喷氨通道增益 <span class="arithmatex">\(K_1 &lt; 0\)</span>，调节器必须设<strong>反作用</strong>（<span class="arithmatex">\(K_p &lt; 0\)</span>）；若误用正作用，浓度越超标越关小氨门，系统瞬间正反馈飞车。</li>
 <li><strong>迷信“静态前馈能消除一切扰动”</strong>：当扰动通道比控制通道快很多时（如进口 <span class="arithmatex">\(\text{NO}_x\)</span> 突升，喷氨通道大惯性），静态前馈挡不住初期动态凸起，只有动态前馈或 MPC 才能提前压平。</li>
-<li><strong>忽略 MPC 的控制动作率权重（<code>MVRate</code>）</strong>：若把控制增量权重设为 0，MPC 为了追求完美跟踪会让喷氨调节阀像抽筋一样高频剧烈开关，把执行机构磨坏。</li>
-<li><strong>把“软测量”当成可有可无</strong>：现场氨逃逸在线表极易被粉尘和硫酸氢铵堵死失真，工程上常借烟温、进口 <span class="arithmatex">\(\text{NO}_x\)</span>、风量与喷氨量建立软测量模型来兜底约束。</li>
+<li><strong>忽略 MPC 的控制动作率权重（<span class="arithmatex">\(R\)</span> / <code>MVRate</code>）或硬约束无解</strong>：若 <code>MVRate</code> 设为 0，喷氨调节阀会像抽筋一样高频开关磨坏执行机构；若输出硬约束在剧烈扰动下无可行解且未加松弛变量，QP 求解器可能直接报错退出。</li>
+<li><strong>只盯全塔平均氨逃逸而忽视截面 CV</strong>：全塔平均逃逸低于 2 ppm 时局部仍可能爆表堵灰；必须配合流场均布（流速 <span class="arithmatex">\(\mathrm{CV} \le 10\%\)</span>）与分区喷氨（出口 <span class="arithmatex">\(\mathrm{CV} \le 10\%\)</span>），并结合烟温、风量、进口 <span class="arithmatex">\(\text{NO}_x\)</span> 与喷氨量建立软测量兜底约束。</li>
 </ol>
 </div>
 <h2 id="速览">速览<a class="headerlink" href="#速览" title="Permanent link">#</a></h2>
 <ol>
 <li>现代火电先进控制主流架构：<strong>优化层（寻优/神经网络）+ 动态控制层（在线测试模型驱动的 MPC）</strong>，通过 Modbus 与 DCS 通讯。</li>
-<li>MPC 三大支柱：<strong>多步预测模型 + 滚动时域带约束二次优化 + 实时反馈校正</strong>；每个周期只执行最优控制序列的第一步。</li>
-<li>MPC 把物理上下限、变化率限制和可测扰动前馈自然融入同一个优化问题，天生适合强耦合、大迟延工业对象。</li>
-<li>SCR 在催化剂和 320～400 °C 窗口下用 <span class="arithmatex">\(\text{NH}_3\)</span> 还原 <span class="arithmatex">\(\text{NO}_x\)</span>；出口必须达标（<span class="arithmatex">\(\le 50\,\text{mg/Nm}^3\)</span>），同时严防氨逃逸生成 <span class="arithmatex">\(\text{NH}_4\text{HSO}_4\)</span> 堵塞空预器。</li>
-<li>常规 PID 面对 SCR 大迟延大惯性极易大幅振荡；MPC 压小方差后可将设定值安全上移，显著减少喷氨消耗。</li>
+<li>MPC 三大支柱：<strong>多步预测模型 + 滚动时域带约束二次优化 + 实时反馈校正</strong>；每个周期只执行最优控制序列的第一步，下一拍窗口右移重算。</li>
+<li>**DMC（动态矩阵控制）**直接用阶跃响应系数构建 Toeplitz 动态矩阵 <span class="arithmatex">\(A\)</span>，配合校正向量 <span class="arithmatex">\(\mathbf{h}\)</span> 在无约束下导出可离线预计算的极简内积律 <span class="arithmatex">\(\Delta u(k) = \mathbf{d}^T (\mathbf{r} - \mathbf{y}_0)\)</span>。</li>
+<li><strong>增广状态空间 MPC</strong> 通过引入 <span class="arithmatex">\(\Delta x_m(k)\)</span> 内嵌积分器消除静差，将带物理上下限的控制问题化为严格正定标准 QP：<span class="arithmatex">\(\min \frac{1}{2}\Delta U^T H \Delta U + g^T \Delta U\;\text{s.t.}\; M\Delta U \le \gamma\)</span>；配合 <span class="arithmatex">\(T_s, N_p, N_u, Q, R\)</span> 整定口诀与终端不变集约束即可严密保证闭环稳定性。</li>
+<li>SCR 在催化剂和 320～400 °C 窗口下用 <span class="arithmatex">\(\text{NH}_3\)</span> 还原 <span class="arithmatex">\(\text{NO}_x\)</span>；既要守住排放标准（<span class="arithmatex">\(\le 50\,\text{mg/Nm}^3\)</span>），又要严防低负荷低温喷氨与截面流场不均（<span class="arithmatex">\(\mathrm{CV}\)</span> 超标）诱发硫酸氢铵（ABS，150～230 °C 凝结、露点约 140～150 °C）堵塞空预器。</li>
 <li>第二次作业实测表明：MPC 串级在追踪给定值和抑制快速进口 <span class="arithmatex">\(\text{NO}_x\)</span> 扰动上遥遥领先（IAE 45 vs 单回路 236），但以更大的控制阀动作幅度为代价。</li>
 </ol>
 <h2 id="术语速查">术语速查<a class="headerlink" href="#术语速查" title="Permanent link">#</a></h2>
@@ -6662,6 +6835,16 @@ G_3(s) &amp;= \frac{\Delta\text{nox\_out}(s)}{\Delta P(s)} = \frac{-0.06773s + 0
 <td style="text-align: left;">MPC (Model Predictive Control)</td>
 <td style="text-align: left;">模型预测控制</td>
 <td style="text-align: left;">基于过程模型预测未来输出并在线滚动求解带约束优化的控制算法</td>
+</tr>
+<tr>
+<td style="text-align: left;">DMC (Dynamic Matrix Control)</td>
+<td style="text-align: left;">动态矩阵控制</td>
+<td style="text-align: left;">基于非参数阶跃响应与 Toeplitz 动态矩阵 <span class="arithmatex">\(A\)</span> 的经典工业 MPC 算法</td>
+</tr>
+<tr>
+<td style="text-align: left;">Augmented State-Space</td>
+<td style="text-align: left;">增广状态空间</td>
+<td style="text-align: left;">将 <span class="arithmatex">\(\Delta x_m\)</span> 与输出 <span class="arithmatex">\(y\)</span> 拼成新状态，内嵌积分效应消除稳态静差</td>
 </tr>
 <tr>
 <td style="text-align: left;">MV / DV / CV</td>
@@ -6684,9 +6867,19 @@ G_3(s) &amp;= \frac{\Delta\text{nox\_out}(s)}{\Delta P(s)} = \frac{-0.06773s + 0
 <td style="text-align: left;">未参与反应穿过催化剂层的残余氨气，易生成硫酸氢铵堵塞空预器</td>
 </tr>
 <tr>
+<td style="text-align: left;">ABS (Ammonium Bisulfate)</td>
+<td style="text-align: left;">硫酸氢铵</td>
+<td style="text-align: left;">逃逸 <span class="arithmatex">\(\text{NH}_3\)</span> 与 <span class="arithmatex">\(\text{SO}_3\)</span>、水蒸气在约 150～230 °C 生成的黏稠腐蚀性物质</td>
+</tr>
+<tr>
 <td style="text-align: left;">AIG (Ammonia Injection Grid)</td>
 <td style="text-align: left;">喷氨格栅</td>
-<td style="text-align: left;">布置在 SCR 反应器上游烟道截面、用于均匀喷射氨气的格栅管路系统</td>
+<td style="text-align: left;">布置在 SCR 反应器上游烟道截面、用于分区均匀喷射氨气的格栅管路系统</td>
+</tr>
+<tr>
+<td style="text-align: left;">CV (Coefficient of Variation)</td>
+<td style="text-align: left;">变异系数</td>
+<td style="text-align: left;">标准差与均值之比（<span class="arithmatex">\(\sigma/\mu\)</span>），用于量化截面烟速、浓度及喷氨均布程度</td>
 </tr>
 <tr>
 <td style="text-align: left;">Soft Sensor</td>
@@ -6704,6 +6897,10 @@ G_3(s) &amp;= \frac{\Delta\text{nox\_out}(s)}{\Delta P(s)} = \frac{-0.06773s + 0
 </li>
 <li>在第二次作业的 MPC 方案三里，为什么还要多加一个副回路 PID 去控喷氨流量，而不是让 MPC 直接输出阀门开度指令？<blockquote>
 <p><strong>参考</strong>：把阀门一阶惯性 <span class="arithmatex">\(G_v\)</span> 包进快速副回路后，主回路面对的等效喷氨响应更快、更线性，还能提前隔离喷氨母管压力波动等内扰，这也是工业先进控制“MPC + 底层 PID 串级”的标准分层架构。</p>
+</blockquote>
+</li>
+<li>为什么标准状态空间 MPC 必须把原状态改写为包含 <span class="arithmatex">\(\Delta x_m(k)\)</span> 和 <span class="arithmatex">\(y(k)\)</span> 的增广形式，而不是直接拿 <span class="arithmatex">\(x_m(k)\)</span> 进 QP 优化？<blockquote>
+<p><strong>参考</strong>：增广模型中状态转移矩阵右下角的单位阵 <span class="arithmatex">\(I\)</span> 等价于引入单位根积分器；若不增广且无额外扰动观测器，遇到非零设定值或未知常值阶跃扰动时闭环必然残留稳态余差。</p>
 </blockquote>
 </li>
 </ol>

@@ -6577,6 +6577,7 @@
           <span class="brleaf">质量-弹簧-阻尼 / 二级 RC 网络</span>
           <span class="brleaf">单容水箱与小偏差泰勒线性化</span>
           <span class="brleaf">纯迟延 / 双容 / 无自平衡积分对象</span>
+          <span class="brleaf">可控性比 τ/T 与 Smith 预估器</span>
         </div>
       </div>
       <div class="brrow">
@@ -6586,7 +6587,7 @@
           <span class="brleaf">时域阶跃：切线法与两点法</span>
           <span class="brleaf">频域法：正弦扫频测幅相</span>
           <span class="brleaf">统计相关法：PRBS 辨识脉冲响应</span>
-          <span class="brleaf">数据驱动最小二乘 / tfest 桥接</span>
+          <span class="brleaf">ARX 最小二乘 / RLS 与持续激励条件</span>
         </div>
       </div>
       <div class="brrow">
@@ -6597,6 +6598,7 @@
           <span class="brleaf">RLC 网络与 SISO/MIMO 矢量矩阵</span>
           <span class="brleaf">实现问题：无零点 / 有零点 / MIMO</span>
           <span class="brleaf">坐标变换 x=Tz 与传递阵不变性</span>
+          <span class="brleaf">Kalman 秩判据与最小实现（零极点对消）</span>
         </div>
       </div>
     </div>
@@ -6616,28 +6618,34 @@
 <hr />
 <h3 id="例-1质量弹簧摩擦阻尼系统">例 1：质量–弹簧–摩擦（阻尼）系统<a class="headerlink" href="#例-1质量弹簧摩擦阻尼系统" title="Permanent link">#</a></h3>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-2-1.png" />
-<em>图 2.1 质量–弹簧–摩擦（阻尼）系统示意图（截自第二章课件第 7 页，原图标注为图 2-5 例 2）</em></p>
+<em>图 2.1 质量–弹簧–摩擦（阻尼）系统物理结构与隔离体受力分析（据第二章课件第 7 页重绘，原图标注为图 2-5 例 2）</em></p>
 <p>设外力 <span class="arithmatex">\(F_A(t)\)</span> 为输入，质量块 <span class="arithmatex">\(m\)</span> 的位移 <span class="arithmatex">\(x(t)\)</span> 为输出，弹簧刚度系数为 <span class="arithmatex">\(K\)</span>，粘性摩擦（阻尼）系数为 <span class="arithmatex">\(f\)</span>。</p>
 <ul>
 <li>对质量块做受力分析：外推力 <span class="arithmatex">\(F_A\)</span> 向右，弹簧弹性恢复力 <span class="arithmatex">\(Kx\)</span> 与阻尼力 <span class="arithmatex">\(f\frac{\mathrm{d}x}{\mathrm{d}t}\)</span> 均阻止运动（向左）。</li>
-<li>由牛顿第二定律 <span class="arithmatex">\(\sum F = m a\)</span>：
-  [
-  F_A - Kx - f\frac{\mathrm{d}x}{\mathrm{d}t} = m\frac{\mathrm{d}^2 x}{\mathrm{d}t^2}
-  ]</li>
-<li>标准化排列（输出在左、输入在右）：
-  [
-  m\frac{\mathrm{d}^2 x}{\mathrm{d}t^2} + f\frac{\mathrm{d}x}{\mathrm{d}t} + Kx = F_A
-  ]</li>
-<li>取零初始条件拉普拉斯变换，直接得到经典二阶系统传递函数：
-  [
-  G(s) = \frac{X(s)}{F_A(s)} = \frac{1}{ms^2 + fs + K}
-  ]</li>
+<li>
+<p>由牛顿第二定律 <span class="arithmatex">\(\sum F = m a\)</span>：</p>
+<div class="arithmatex">\[
+F_A - Kx - f\frac{\mathrm{d}x}{\mathrm{d}t} = m\frac{\mathrm{d}^2 x}{\mathrm{d}t^2}
+\]</div>
+</li>
+<li>
+<p>标准化排列（输出在左、输入在右）：</p>
+<div class="arithmatex">\[
+m\frac{\mathrm{d}^2 x}{\mathrm{d}t^2} + f\frac{\mathrm{d}x}{\mathrm{d}t} + Kx = F_A
+\]</div>
+</li>
+<li>
+<p>取零初始条件拉普拉斯变换，直接得到经典二阶系统传递函数：</p>
+<div class="arithmatex">\[
+G(s) = \frac{X(s)}{F_A(s)} = \frac{1}{ms^2 + fs + K}
+\]</div>
+</li>
 </ul>
 <hr />
 <h3 id="例-2两级-RC-网络与系统方框图">例 2：两级 RC 网络与系统方框图<a class="headerlink" href="#例-2两级-RC-网络与系统方框图" title="Permanent link">#</a></h3>
 <p>实际系统元件一多，硬消中间变量容易算晕。<strong>更好的办法是给每个物理方程画一个小方框，再把同名信号线连起来</strong>。设两级 RC 网络输入为 <span class="arithmatex">\(u_1(t)\)</span>，输出为 <span class="arithmatex">\(u_2(t)\)</span>，中间节点电压为 <span class="arithmatex">\(u_0(t)\)</span>。</p>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-2-2a.png" />
-<em>图 2.2(a) 两级 RC 网络电路原理图（截自第二章课件第 8 页）</em></p>
+<em>图 2.2(a) 两级 RC 网络电路原理图（据第二章课件第 8 页重绘）</em></p>
 <p>根据基尔霍夫电流定律（KCL）和欧姆定律，按因果流向逐个写出 4 个方程，并假定零初始条件做拉氏变换：</p>
 <div class="arithmatex">\[
 \begin{cases}
@@ -6656,46 +6664,50 @@ U_2(s) = \dfrac{1}{C_2 s}I_2(s)
 \]</div>
 <p>把每一行看作“比较点 + 增益框”，从 <span class="arithmatex">\(U_1(s)\)</span> 出发首尾相接，就得到两级 RC 网络的系统方框图：</p>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-2-2b.png" />
-<em>图 2.2(b) 两级 RC 网络系统方框图（截自第二章课件第 9 页）</em></p>
+<em>图 2.2(b) 两级 RC 网络系统方框图（据第二章课件第 9 页重绘，凸显负载效应反馈通道 <span class="arithmatex">\(I_2(s)\)</span>）</em></p>
 <div class="admonition note">
 <p class="admonition-title">补全推导：两级 RC 网络的传递函数不等于两个一阶惯性直接相乘！</p>
-<p>观察图 2.2(b)，第二级会通过电流 <span class="arithmatex">\(I_2(s)\)</span> 从第一级节点 <span class="arithmatex">\(U_0\)</span> 抽水（存在<strong>负载效应</strong>，即图上方的那条负反馈线 <span class="arithmatex">\(I_2(s)\)</span>）。用梅森公式或方框图等效化简可算出总传递函数：
-[
+<p>观察图 2.2(b)，第二级会通过电流 <span class="arithmatex">\(I_2(s)\)</span> 从第一级节点 <span class="arithmatex">\(U_0\)</span> 抽水（存在<strong>负载效应</strong>，即图上方的那条负反馈线 <span class="arithmatex">\(I_2(s)\)</span>）。用梅森公式或方框图等效化简可算出总传递函数：</p>
+<div class="arithmatex">\[
 \frac{U_2(s)}{U_1(s)} = \frac{1}{R_1 C_1 R_2 C_2 s^2 + (R_1 C_1 + R_2 C_2 + R_1 C_2)s + 1}
-]
-分母里多出来的交叉耦合项 <span class="arithmatex">\(R_1 C_2 s\)</span> 正是负载效应的结果——后面你学“双容水箱”时若无负载效应，就不会有这个交叉项！</p>
+\]</div>
+<p>分母里多出来的交叉耦合项 <span class="arithmatex">\(R_1 C_2 s\)</span> 正是负载效应的结果——后面你学“双容水箱”时若无负载效应，就不会有这个交叉项！</p>
 </div>
 <hr />
 <h3 id="例-3单容水箱小偏差泰勒线性化与纯迟延">例 3：单容水箱、小偏差泰勒线性化与纯迟延<a class="headerlink" href="#例-3单容水箱小偏差泰勒线性化与纯迟延" title="Permanent link">#</a></h3>
 <p>这是火电与化工过程建模的“母模型”——几乎所有容器液位、压力和温度蓄热过程都能抽象成水箱。</p>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-2-3.png" />
-<em>图 2.3 单容水箱结构与进水阀阶跃开大后水位过渡曲线（截自第二章课件第 11 页）</em></p>
+<em>图 2.3 单容有自平衡水箱物理结构与进水阀阶跃开大后过渡响应曲线（据第二章课件第 11 页重绘）</em></p>
 <p><strong>物理量定义</strong>：进水流量 <span class="arithmatex">\(Q_1\)</span>，出水流量 <span class="arithmatex">\(Q_2\)</span>，水箱截面积 <span class="arithmatex">\(A\)</span>，水位高度 <span class="arithmatex">\(h\)</span>，进水阀开度 <span class="arithmatex">\(\mu\)</span>，出水阀阻力（液阻）<span class="arithmatex">\(R\)</span>。</p>
 <ol>
-<li><strong>原始平衡与质量守恒</strong>：<span class="arithmatex">\(t_0\)</span> 之前系统处于稳态，<span class="arithmatex">\(Q_{10} = Q_{20}, h = h_0, \mu = \mu_0\)</span>。<span class="arithmatex">\(t_0\)</span> 时刻将进水阀开大 <span class="arithmatex">\(\Delta\mu\)</span>，进水瞬间增多使水位上升；水位升高又会增大出水压头导致 <span class="arithmatex">\(Q_2\)</span> 增大，直到 <span class="arithmatex">\(Q_2 = Q_1\)</span> 才稳定在更高的新水位（<strong>有自平衡能力</strong>）。根据物质平衡原理：
-   [
-   (Q_1 - Q_{10}) - (Q_2 - Q_{20}) = \frac{\mathrm{d}}{\mathrm{d}t}(V - V_0) = A\frac{\mathrm{d}(h - h_0)}{\mathrm{d}t}
-   ]</li>
-<li><strong>用增量形式改写</strong>：记所有变量相对于稳态平衡点的增量为 <span class="arithmatex">\(\Delta Q_1, \Delta Q_2, \Delta h, \Delta \mu\)</span>（课件简写作零初始条件下的 <span class="arithmatex">\(Q_1, Q_2, h, \mu\)</span>，阅读时心里要清楚它们都是<strong>增量</strong>）：
-   [
-   \Delta Q_1 - \Delta Q_2 = A\frac{\mathrm{d}\Delta h}{\mathrm{d}t}, \qquad \Delta Q_1 = K_\mu \Delta \mu
-   ]
-   其中 <span class="arithmatex">\(K_\mu\)</span> 为进水阀门流量系数。</li>
+<li>
+<p><strong>原始平衡与质量守恒</strong>：<span class="arithmatex">\(t_0\)</span> 之前系统处于稳态，<span class="arithmatex">\(Q_{10} = Q_{20}, h = h_0, \mu = \mu_0\)</span>。<span class="arithmatex">\(t_0\)</span> 时刻将进水阀开大 <span class="arithmatex">\(\Delta\mu\)</span>，进水瞬间增多使水位上升；水位升高又会增大出水压头导致 <span class="arithmatex">\(Q_2\)</span> 增大，直到 <span class="arithmatex">\(Q_2 = Q_1\)</span> 才稳定在更高的新水位（<strong>有自平衡能力</strong>）。根据物质平衡原理：</p>
+<div class="arithmatex">\[
+(Q_1 - Q_{10}) - (Q_2 - Q_{20}) = \frac{\mathrm{d}}{\mathrm{d}t}(V - V_0) = A\frac{\mathrm{d}(h - h_0)}{\mathrm{d}t}
+\]</div>
+</li>
+<li>
+<p><strong>用增量形式改写</strong>：记所有变量相对于稳态平衡点的增量为 <span class="arithmatex">\(\Delta Q_1, \Delta Q_2, \Delta h, \Delta \mu\)</span>（课件简写作零初始条件下的 <span class="arithmatex">\(Q_1, Q_2, h, \mu\)</span>，阅读时心里要清楚它们都是<strong>增量</strong>）：</p>
+<div class="arithmatex">\[
+\Delta Q_1 - \Delta Q_2 = A\frac{\mathrm{d}\Delta h}{\mathrm{d}t}, \qquad \Delta Q_1 = K_\mu \Delta \mu
+\]</div>
+<p>其中 <span class="arithmatex">\(K_\mu\)</span> 为进水阀门流量系数。</p>
+</li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">补全推导：为什么非线性出水公式 <span class="arithmatex">\(Q_2 = A_1\sqrt{2gh}\)</span> 能变成线性液阻 <span class="arithmatex">\(R\)</span>？</p>
 <p>根据伯努利流体力学，水箱底部小孔出流速度 <span class="arithmatex">\(v = \sqrt{2gh}\)</span>，乘以流通面积 <span class="arithmatex">\(A_1\)</span> 得 <span class="arithmatex">\(Q_2 = A_1\sqrt{2gh} = D\sqrt{h}\)</span>，这是一个<strong>非线性平方根关系</strong>，不能直接做拉氏变换！
-在稳态工作点 <span class="arithmatex">\((Q_{20}, h_0)\)</span> 附近做<strong>一阶泰勒展开（小偏差线性化）</strong>，忽略二阶及以上高阶无穷小：
-[
-Q_2(h) \approx Q_2(h_0) + \left.\frac{\mathrm{d}Q_2}{\mathrm{d}h}\right|<em h_0="h_0">{h=h_0} (h - h_0)
+在稳态工作点 <span class="arithmatex">\((Q_{20}, h_0)\)</span> 附近做<strong>一阶泰勒展开（小偏差线性化）</strong>，忽略二阶及以上高阶无穷小：</p>
+<div class="arithmatex">\[
+Q_2(h) \approx Q_2(h_0) + \left.\frac{\mathrm{d}Q_2}{\mathrm{d}h}\right|_{h=h_0} (h - h_0)
 \quad \Longrightarrow \quad
-\Delta Q_2 \approx \left.\frac{\mathrm{d}Q_2}{\mathrm{d}h}\right|</em> \Delta h
-]
-求导计算斜率：
-[
-\left.\frac{\mathrm{d}Q_2}{\mathrm{d}h}\right|<em 20="20">{h_0} = A_1\sqrt{2g}\cdot\frac{1}{2\sqrt{h_0}} = \frac{A_1\sqrt{2gh_0}}{2h_0} = \frac{Q</em>
-]
-定义}}{2h_0<strong>液阻（Liquid Resistance）</strong> <span class="arithmatex">\(R \triangleq \frac{\Delta h}{\Delta Q_2} = \frac{2h_0}{Q_{20}}\)</span>，于是线性化后的出水关系简洁地写成 <span class="arithmatex">\(\Delta Q_2 = \frac{\Delta h}{R}\)</span>。</p>
+\Delta Q_2 \approx \left.\frac{\mathrm{d}Q_2}{\mathrm{d}h}\right|_{h_0} \Delta h
+\]</div>
+<p>求导计算斜率：</p>
+<div class="arithmatex">\[
+\left.\frac{\mathrm{d}Q_2}{\mathrm{d}h}\right|_{h_0} = A_1\sqrt{2g}\cdot\frac{1}{2\sqrt{h_0}} = \frac{A_1\sqrt{2gh_0}}{2h_0} = \frac{Q_{20}}{2h_0}
+\]</div>
+<p>定义<strong>液阻（Liquid Resistance）</strong> <span class="arithmatex">\(R \triangleq \frac{\Delta h}{\Delta Q_2} = \frac{2h_0}{Q_{20}}\)</span>，于是线性化后的出水关系简洁地写成 <span class="arithmatex">\(\Delta Q_2 = \frac{\Delta h}{R}\)</span>。</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">课件笔误提醒（第 13 页）</p>
@@ -6703,52 +6715,119 @@ Q_2(h) \approx Q_2(h_0) + \left.\frac{\mathrm{d}Q_2}{\mathrm{d}h}\right|<em h_0=
 </div>
 <ol>
 <li>
-<p><strong>整理微分方程与传递函数</strong>：把 <span class="arithmatex">\(\Delta Q_1 = K_\mu \Delta \mu\)</span> 与 <span class="arithmatex">\(\Delta Q_2 = \Delta h / R\)</span> 代入物质平衡式，两边同乘 <span class="arithmatex">\(R\)</span>：
-   [
-   RA\frac{\mathrm{d}\Delta h}{\mathrm{d}t} + \Delta h = K_\mu R\,\Delta\mu
-   ]
-   零初始条件下拉氏变换，得<strong>单容有自平衡对象的传递函数</strong>（一阶惯性环节）：
-   [
-   G(s) = \frac{H(s)}{U(s)} = \frac{K}{Ts + 1}, \qquad T = RA, \quad K = K_\mu R
-   ]
-   时间常数 <span class="arithmatex">\(T = RA\)</span> 极其直观：<strong>水箱越粗（<span class="arithmatex">\(A\)</span> 大）、出水阀阻力越大（<span class="arithmatex">\(R\)</span> 大），水位变化就越慢</strong>。</p>
+<p><strong>整理微分方程与传递函数</strong>：把 <span class="arithmatex">\(\Delta Q_1 = K_\mu \Delta \mu\)</span> 与 <span class="arithmatex">\(\Delta Q_2 = \Delta h / R\)</span> 代入物质平衡式，两边同乘 <span class="arithmatex">\(R\)</span>：</p>
+<div class="arithmatex">\[
+RA\frac{\mathrm{d}\Delta h}{\mathrm{d}t} + \Delta h = K_\mu R\,\Delta\mu
+\]</div>
+<p>零初始条件下拉氏变换，得<strong>单容有自平衡对象的传递函数</strong>（一阶惯性环节）：</p>
+<div class="arithmatex">\[
+G(s) = \frac{H(s)}{U(s)} = \frac{K}{Ts + 1}, \qquad T = RA, \quad K = K_\mu R
+\]</div>
+<p>时间常数 <span class="arithmatex">\(T = RA\)</span> 极其直观：<strong>水箱越粗（<span class="arithmatex">\(A\)</span> 大）、出水阀阻力越大（<span class="arithmatex">\(R\)</span> 大），水位变化就越慢</strong>。</p>
 </li>
 <li>
-<p><strong>加入传输纯迟延</strong>：如果进水阀门离水箱还有一段长管道，流体走完管道需要时间 <span class="arithmatex">\(\tau\)</span>，即 <span class="arithmatex">\(Q_1(t) = K_\mu \mu(t-\tau)\)</span>。由拉氏变换时移定理 <span class="arithmatex">\(\mathcal{L}[f(t-\tau)] = \mathrm{e}^{-\tau s}F(s)\)</span>，整个对象变成一阶惯性加纯迟延（FOPDT）模型：
-   [
-   G(s) = \frac{H(s)}{U(s)} = \frac{K}{Ts + 1}\mathrm{e}^{-\tau s}
-   ]</p>
+<p><strong>加入传输纯迟延</strong>：如果进水阀门离水箱还有一段长管道，流体走完管道需要时间 <span class="arithmatex">\(\tau\)</span>，即 <span class="arithmatex">\(Q_1(t) = K_\mu \mu(t-\tau)\)</span>。由拉氏变换时移定理 <span class="arithmatex">\(\mathcal{L}[f(t-\tau)] = \mathrm{e}^{-\tau s}F(s)\)</span>，整个对象变成一阶惯性加纯迟延（FOPDT）模型：</p>
+<div class="arithmatex">\[
+G(s) = \frac{H(s)}{U(s)} = \frac{K}{Ts + 1}\mathrm{e}^{-\tau s}
+\]</div>
 </li>
 </ol>
+<div class="admonition tip">
+<p class="admonition-title">大师进阶：过程可控性金律（<span class="arithmatex">\(\tau/T\)</span> 分级判据）与 Smith 预估器闭环推导</p>
+<p>拿到 FOPDT 模型 <span class="arithmatex">\(G_p(s) = G_0(s)\mathrm{e}^{-\tau s}\)</span>（其中 <span class="arithmatex">\(G_0(s) = \frac{K}{Ts+1}\)</span> 为无迟延开环稳定部分），先算一个比值就能直接给这个过程“批难度等级”。在 Seborg《<em>Process Dynamics and Control</em>》中，该无量纲比值被称为<strong>可控性比（Controllability Ratio）</strong>（Seborg 原书用 <span class="arithmatex">\(\theta\)</span> 记纯迟延、<span class="arithmatex">\(\tau\)</span> 记时间常数，对应本课程记号即为迟延时间常数比 <span class="arithmatex">\(\tau/T\)</span>）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="arithmatex">\(\tau / T\)</span> 区间</th>
+<th style="text-align: left;">动态特征</th>
+<th style="text-align: left;">常规 PID 可控性分级与工程对策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><span class="arithmatex">\(\tau/T &lt; 0.2 \sim 0.3\)</span></strong></td>
+<td style="text-align: left;">惯性主导（Lag-Dominant）</td>
+<td style="text-align: left;"><strong>易控区</strong>：滞后很小，常规 PI/PID 即可获得陡峭响应与充足稳定裕度。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><span class="arithmatex">\(0.3 \le \tau/T \le 1.0\)</span></strong></td>
+<td style="text-align: left;">惯性与迟延并重</td>
+<td style="text-align: left;"><strong>中等难度区</strong>：PID 仍可用，但必须调低比例增益或采用串联滞后补偿，否则超调显著。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><span class="arithmatex">\(\tau/T &gt; 1.0\)</span></strong></td>
+<td style="text-align: left;">迟延主导（Dead-Time-Dominant）</td>
+<td style="text-align: left;"><strong>难控区</strong>：动作发出后超过一个时间常数才见反应，常规 PID 极易振荡或慢得不可接受；<strong>必须上 Smith 预估器、内模控制（IMC）或 MPC</strong>。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么 Smith 预估器（Smith Predictor, 1957）能“破解”大迟延？</strong></p>
+<p>思路极其巧妙：在控制柜里并联运行一套对象模型 <span class="arithmatex">\(\hat{G}_p(s) = \hat{G}_0(s)\mathrm{e}^{-\hat{\tau}s}\)</span>，从控制器输出 <span class="arithmatex">\(U(s)\)</span> 引出一条<strong>内部补偿支路</strong>，把“无迟延模型的即时响应”和“带迟延模型的延迟响应”作差后再叠加到真实测量反馈 <span class="arithmatex">\(Y(s)\)</span> 上，送回比较点：</p>
+<div class="arithmatex">\[
+Y_{\text{comp}}(s) = \hat{G}_0(s)\bigl(1 - \mathrm{e}^{-\hat{\tau}s}\bigr)U(s), \qquad
+E(s) = R(s) - \Bigl[ Y(s) + \hat{G}_0(s)U(s) - \hat{G}_0(s)\mathrm{e}^{-\hat{\tau}s}U(s) \Bigr]
+\]</div>
+<p>当模型精确匹配（<span class="arithmatex">\(\hat{G}_0(s) = G_0(s),\;\hat{\tau} = \tau\)</span>）时，代入真实对象输出 <span class="arithmatex">\(Y(s) = G_0(s)\mathrm{e}^{-\tau s}U(s)\)</span>，<strong>严格推导闭环传递函数如下</strong>：</p>
+<ol>
+<li>
+<p><strong>先消误差方程里的纯迟延项</strong>：</p>
+<div class="arithmatex">\[
+E(s) = R(s) - \Bigl[ \underbrace{G_0(s)\mathrm{e}^{-\tau s}U(s) - G_0(s)\mathrm{e}^{-\tau s}U(s)}_{\text{精确对消为零！}} + G_0(s)U(s) \Bigr] = R(s) - G_0(s)U(s)
+\]</div>
+</li>
+<li>
+<p><strong>联立主控制器 <span class="arithmatex">\(U(s) = G_c(s)E(s)\)</span> 解出控制量</strong>：</p>
+<div class="arithmatex">\[
+E(s) = R(s) - G_c(s)G_0(s)E(s)
+\implies
+E(s) = \frac{R(s)}{1 + G_c(s)G_0(s)}
+\implies
+U(s) = \frac{G_c(s)}{1 + G_c(s)G_0(s)} R(s)
+\]</div>
+</li>
+<li>
+<p><strong>回代真实对象输出 <span class="arithmatex">\(Y(s) = G_0(s)\mathrm{e}^{-\tau s}U(s)\)</span>，得闭环传递函数</strong>：</p>
+<div class="arithmatex">\[
+\Phi(s) = \frac{Y(s)}{R(s)} = \frac{G_c(s)G_0(s)}{1 + G_c(s)G_0(s)}\,\mathrm{e}^{-\tau s}
+\]</div>
+</li>
+</ol>
+<p><strong>核心结论</strong>：闭环特征方程变为 <span class="arithmatex">\(1 + G_c(s)G_0(s) = 0\)</span>——<strong>超越项 <span class="arithmatex">\(\mathrm{e}^{-\tau s}\)</span> 被彻底从特征方程里消去了！</strong> 物理上，<span class="arithmatex">\(\mathrm{e}^{-\tau s}\)</span> 被“搬”到了闭环之外，主控制器 <span class="arithmatex">\(G_c(s)\)</span> 可以大胆按无迟延对象 <span class="arithmatex">\(G_0(s)\)</span> 来整定，设定值响应既快又稳（只是整体不可避免地晚到 <span class="arithmatex">\(\tau\)</span> 秒）。</p>
+<p><strong>Seborg 特别强调的工程边界（千万别神化 Smith 预估器）</strong>：</p>
+<ul>
+<li><strong>模型失配风险</strong>：若实际迟延漂移（<span class="arithmatex">\(\hat{\tau} \neq \tau\)</span>）或增益失准，对消不再完全，特征方程变为 <span class="arithmatex">\(1 + G_c(s)\hat{G}_0(s) + G_c(s)\bigl[G_0(s)\mathrm{e}^{-\tau s} - \hat{G}_0(s)\mathrm{e}^{-\hat{\tau}s}\bigr] = 0\)</span>。在 <span class="arithmatex">\(\tau/T \gg 1\)</span> 时，哪怕 15%～20% 的 <span class="arithmatex">\(\tau\)</span> 估计偏差就可能让按“无迟延”激进整定的 <span class="arithmatex">\(G_c(s)\)</span> 直接失稳，因此工程上常需配一阶低通滤波器提高鲁棒性。</li>
+<li><strong>适用前提</strong>：标准 Smith 预估器要求对象<strong>开环稳定</strong>（若用于例 5 的无自平衡积分对象，模型误差会在内部积分发散，必须改用改进型 Astrom/Matausek 结构）；且对于通道前部进入的负载扰动 <span class="arithmatex">\(D(s)\)</span>，输出仍不可避免要等 <span class="arithmatex">\(\tau\)</span> 秒后才能开始抑制。</li>
+</ul>
+</div>
 <hr />
 <h3 id="例-4例-6双容对象与无自平衡积分对象">例 4～例 6：双容对象与无自平衡（积分）对象<a class="headerlink" href="#例-4例-6双容对象与无自平衡积分对象" title="Permanent link">#</a></h3>
 <p>把单容水箱串联或改变出水条件，立刻得到工业里另外三种最常见的典型对象（均用增量表示）：</p>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-2-4.png" />
-<em>图 2.4 无交互作用的串联双容水箱及其方框图（截自第二章课件第 17 页）</em></p>
+<em>图 2.4 无交互作用的串联双容水箱及其方框图（据第二章课件第 17 页重绘）</em></p>
 <ul>
 <li>
-<p><strong>例 4 · 双容有自平衡对象（无反压交互）</strong>：上水箱出水直接自由落入下水箱，两者液位互不反压。分别列方程：
-  [
-  Q_1 = K_\mu \mu, \quad Q_1 - Q_2 = A_1\frac{\mathrm{d}h_1}{\mathrm{d}t}, \quad Q_2 = \frac{h_1}{R_1}, \quad Q_2 - Q_3 = A_2\frac{\mathrm{d}h_2}{\mathrm{d}t}, \quad Q_3 = \frac{h_2}{R_2}
-  ]
-  第一级 <span class="arithmatex">\(\frac{Q_2(s)}{U(s)} = \frac{K_\mu}{T_1 s + 1}\)</span>（因为 <span class="arithmatex">\(\frac{H_1}{U} = \frac{K_\mu R_1}{T_1 s+1}\)</span>，再除以 <span class="arithmatex">\(R_1\)</span> 消掉了 <span class="arithmatex">\(R_1\)</span>），第二级 <span class="arithmatex">\(\frac{H_2(s)}{Q_2(s)} = \frac{R_2}{T_2 s + 1}\)</span>，两级相乘得（令 <span class="arithmatex">\(T_1 = A_1 R_1, T_2 = A_2 R_2, K = K_\mu R_2\)</span>）：
-  [
-  G(s) = \frac{H_2(s)}{U(s)} = \frac{K_\mu R_2}{(T_1 s + 1)(T_2 s + 1)} = \frac{K}{T_1 T_2 s^2 + (T_1 + T_2)s + 1}
-  ]
-  对比前面例 2 的 RC 网络：双容水箱由于上水箱自由下落、<strong>没有负载效应</strong>，分母恰好能分解成 <span class="arithmatex">\((T_1 s+1)(T_2 s+1)\)</span>，因此它的两个实极点总是负实数、阶跃响应永不振荡！</p>
+<p><strong>例 4 · 双容有自平衡对象（无反压交互）</strong>：上水箱出水直接自由落入下水箱，两者液位互不反压。分别列方程：</p>
+<div class="arithmatex">\[
+Q_1 = K_\mu \mu, \quad Q_1 - Q_2 = A_1\frac{\mathrm{d}h_1}{\mathrm{d}t}, \quad Q_2 = \frac{h_1}{R_1}, \quad Q_2 - Q_3 = A_2\frac{\mathrm{d}h_2}{\mathrm{d}t}, \quad Q_3 = \frac{h_2}{R_2}
+\]</div>
+<p>第一级 <span class="arithmatex">\(\frac{Q_2(s)}{U(s)} = \frac{K_\mu}{T_1 s + 1}\)</span>（因为 <span class="arithmatex">\(\frac{H_1}{U} = \frac{K_\mu R_1}{T_1 s+1}\)</span>，再除以 <span class="arithmatex">\(R_1\)</span> 消掉了 <span class="arithmatex">\(R_1\)</span>），第二级 <span class="arithmatex">\(\frac{H_2(s)}{Q_2(s)} = \frac{R_2}{T_2 s + 1}\)</span>，两级相乘得（令 <span class="arithmatex">\(T_1 = A_1 R_1, T_2 = A_2 R_2, K = K_\mu R_2\)</span>）：</p>
+<div class="arithmatex">\[
+G(s) = \frac{H_2(s)}{U(s)} = \frac{K_\mu R_2}{(T_1 s + 1)(T_2 s + 1)} = \frac{K}{T_1 T_2 s^2 + (T_1 + T_2)s + 1}
+\]</div>
+<p>对比前面例 2 的 RC 网络：双容水箱由于上水箱自由下落、<strong>没有负载效应</strong>，分母恰好能分解成 <span class="arithmatex">\((T_1 s+1)(T_2 s+1)\)</span>，因此它的两个实极点总是负实数、阶跃响应永不振荡！</p>
 </li>
 <li>
-<p><strong>例 5 · 无自平衡能力的单容水箱</strong>：若水箱底部改由定排量水泵抽水，出水流量 <span class="arithmatex">\(Q_2 = \text{常数}\)</span>，则变化量 <span class="arithmatex">\(\Delta Q_2 = 0\)</span>！此时无论水位多高，出水都不跟着变多。物质平衡方程退化为 <span class="arithmatex">\(Q_1 = A\frac{\mathrm{d}h}{\mathrm{d}t}\)</span>，传递函数变成<strong>纯积分环节</strong>：
-  [
-  G(s) = \frac{H(s)}{U(s)} = \frac{K_\mu}{As} = \frac{1}{T_a s}, \qquad T_a = \frac{A}{K_\mu}
-  ]
-  阶跃输入下水位会一直线性上涨（飞升速度 <span class="arithmatex">\(\varepsilon = 1/T_a\)</span>），直到溢出或抽干——第 5 章的<strong>火电汽包水位</strong>正是这种无自平衡对象！</p>
+<p><strong>例 5 · 无自平衡能力的单容水箱</strong>：若水箱底部改由定排量水泵抽水，出水流量 <span class="arithmatex">\(Q_2 = \text{常数}\)</span>，则变化量 <span class="arithmatex">\(\Delta Q_2 = 0\)</span>！此时无论水位多高，出水都不跟着变多。物质平衡方程退化为 <span class="arithmatex">\(Q_1 = A\frac{\mathrm{d}h}{\mathrm{d}t}\)</span>，传递函数变成<strong>纯积分环节</strong>：</p>
+<div class="arithmatex">\[
+G(s) = \frac{H(s)}{U(s)} = \frac{K_\mu}{As} = \frac{1}{T_a s}, \qquad T_a = \frac{A}{K_\mu}
+\]</div>
+<p>阶跃输入下水位会一直线性上涨（飞升速度 <span class="arithmatex">\(\varepsilon = 1/T_a\)</span>），直到溢出或抽干——第 5 章的<strong>火电汽包水位</strong>正是这种无自平衡对象！</p>
 </li>
 <li>
-<p><strong>例 6 · 无自平衡的双容对象</strong>：第一级有自平衡（<span class="arithmatex">\(T_1 = A_1 R_1\)</span>），第二级底部由恒流泵抽水（无自平衡，<span class="arithmatex">\(T_a = A_2 / K_\mu\)</span>），两者串联后（注意第一级输出为流量 <span class="arithmatex">\(Q_2\)</span>，故 <span class="arithmatex">\(Q_2(s)/U(s) = K_\mu / (T_1 s+1)\)</span>，再乘第二级 <span class="arithmatex">\(1/(A_2 s)\)</span>）：
-  [
-  G(s) = \frac{H_2(s)}{U(s)} = \frac{1}{A_1 R_1 s + 1} \cdot \frac{K_\mu}{A_2 s} = \frac{1}{T_1 s + 1} \cdot \frac{1}{T_a s}
-  ]</p>
+<p><strong>例 6 · 无自平衡的双容对象</strong>：第一级有自平衡（<span class="arithmatex">\(T_1 = A_1 R_1\)</span>），第二级底部由恒流泵抽水（无自平衡，<span class="arithmatex">\(T_a = A_2 / K_\mu\)</span>），两者串联后（注意第一级输出为流量 <span class="arithmatex">\(Q_2\)</span>，故 <span class="arithmatex">\(Q_2(s)/U(s) = K_\mu / (T_1 s+1)\)</span>，再乘第二级 <span class="arithmatex">\(1/(A_2 s)\)</span>）：</p>
+<div class="arithmatex">\[
+G(s) = \frac{H_2(s)}{U(s)} = \frac{1}{A_1 R_1 s + 1} \cdot \frac{K_\mu}{A_2 s} = \frac{1}{T_1 s + 1} \cdot \frac{1}{T_a s}
+\]</div>
 </li>
 </ul>
 <table>
@@ -6794,38 +6873,118 @@ Q_2(h) \approx Q_2(h_0) + \left.\frac{\mathrm{d}Q_2}{\mathrm{d}h}\right|<em h_0=
 <div class="admonition note">
 <p class="admonition-title">补全算法：如何从一条阶跃曲线直接算出 K、T、τ？</p>
 <ul>
-<li><strong>稳态增益 <span class="arithmatex">\(K\)</span></strong>：直接用终值增量比输入增量：
-  [
-  K = \frac{y(\infty) - y(0)}{\Delta u}
-  ]</li>
-<li><strong>方法 A（切线法 / 作图法）</strong>：在阶跃响应曲线上升最陡的拐点处作切线，切线与初始水平线（<span class="arithmatex">\(y=y(0)\)</span>）的交点横坐标近似为纯迟延 <span class="arithmatex">\(\tau\)</span>，切线与终值水平线（<span class="arithmatex">\(y=y(\infty)\)</span>）交点到 <span class="arithmatex">\(\tau\)</span> 的水平距离即为时间常数 <span class="arithmatex">\(T\)</span>。缺点是<strong>人为找拐点作切线误差大</strong>。</li>
-<li><strong>方法 B（Smith 两点法 — 更准）</strong>：利用理论阶跃响应 <span class="arithmatex">\(y^*(t) = \frac{\Delta y(t)}{\Delta y(\infty)} = 1 - \mathrm{e}^{-(t-\tau)/T}\)</span> 的两个精确特征点：</li>
+<li>
+<p><strong>稳态增益 <span class="arithmatex">\(K\)</span></strong>：直接用终值增量比输入增量：</p>
+<div class="arithmatex">\[
+K = \frac{y(\infty) - y(0)}{\Delta u}
+\]</div>
+</li>
+<li>
+<p><strong>方法 A（切线法 / 作图法）</strong>：在阶跃响应曲线上升最陡的拐点处作切线，切线与初始水平线（<span class="arithmatex">\(y=y(0)\)</span>）的交点横坐标近似为纯迟延 <span class="arithmatex">\(\tau\)</span>，切线与终值水平线（<span class="arithmatex">\(y=y(\infty)\)</span>）交点到 <span class="arithmatex">\(\tau\)</span> 的水平距离即为时间常数 <span class="arithmatex">\(T\)</span>。缺点是<strong>人为找拐点作切线误差大</strong>。</p>
+</li>
+<li>
+<ol>
 <li>当响应达到终值的 <strong>28.3%</strong>（因 <span class="arithmatex">\(1 - \mathrm{e}^{-1/3} = 0.2835\)</span>）时，读取对应时刻 <span class="arithmatex">\(t_1 = \tau + \frac{1}{3}T\)</span>；</li>
 <li>当响应达到终值的 <strong>63.2%</strong>（因 <span class="arithmatex">\(1 - \mathrm{e}^{-1} = 0.6321\)</span>）时，读取对应时刻 <span class="arithmatex">\(t_2 = \tau + T\)</span>；
-  解这个二元一次方程组直接得参数：
-  [
-  T = 1.5(t_2 - t_1), \qquad \tau = t_2 - T = 1.5 t_1 - 0.5 t_2
-  ]</li>
-<li><strong>无自平衡积分对象</strong>：阶跃后曲线最终以恒定斜率上升，斜率除以 <span class="arithmatex">\(\Delta u\)</span> 即飞升速度 <span class="arithmatex">\(\varepsilon = \frac{1}{T_a}\)</span>，斜线反向延长与时间轴交点即迟延 <span class="arithmatex">\(\tau\)</span>。</li>
+解这个二元一次方程组直接得参数：</li>
+</ol>
+<p><strong>方法 B（Smith 两点法 — 更准）</strong>：利用理论阶跃响应 <span class="arithmatex">\(y^*(t) = \frac{\Delta y(t)}{\Delta y(\infty)} = 1 - \mathrm{e}^{-(t-\tau)/T}\)</span> 的两个精确特征点：</p>
+<div class="arithmatex">\[
+T = 1.5(t_2 - t_1), \qquad \tau = t_2 - T = 1.5 t_1 - 0.5 t_2
+\]</div>
+</li>
+<li>
+<p><strong>无自平衡积分对象</strong>：阶跃后曲线最终以恒定斜率上升，斜率除以 <span class="arithmatex">\(\Delta u\)</span> 即飞升速度 <span class="arithmatex">\(\varepsilon = \frac{1}{T_a}\)</span>，斜线反向延长与时间轴交点即迟延 <span class="arithmatex">\(\tau\)</span>。</p>
+</li>
 </ul>
 </div>
+<p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-2-id.png" />
+<em>图 2.5 FOPDT 阶跃响应辨识对比：切线法 vs Smith 两点法（<span class="arithmatex">\(t_{0.283}\)</span> / <span class="arithmatex">\(t_{0.632}\)</span>）</em></p>
+<p>如图 2.5 对典型二阶加迟延 S 形阶跃曲线（真实对象 <span class="arithmatex">\(G(s) = \frac{1}{(12s+1)(5s+1)}\mathrm{e}^{-4s}\)</span>）的数值对比所示：切线法受拐点斜率主导，往往高估时间常数而低估纯迟延（图中得出 <span class="arithmatex">\(\tau = 6.1\,\text{s},\; T = 22.4\,\text{s}\)</span>），且现场只要带一点高频测量毛刺，切线方向就会飘偏；而 <strong>Smith 两点法</strong>直接读取 <span class="arithmatex">\(t_{0.283} = 12.4\,\text{s}\)</span> 与 <span class="arithmatex">\(t_{0.632} = 21.8\,\text{s}\)</span>，算得 <span class="arithmatex">\(\tau = 7.7\,\text{s},\; T = 14.1\,\text{s}\)</span>，拟合曲线紧贴实测响应且天然抗局部噪声。</p>
 <h3 id="2-频域法不同频率正弦波扫频">2. 频域法：不同频率正弦波扫频<a class="headerlink" href="#2-频域法不同频率正弦波扫频" title="Permanent link">#</a></h3>
-<p>给线性定常系统输入正弦信号 <span class="arithmatex">\(u(t) = A\sin(\omega t)\)</span>，等过渡过程衰减完进入稳态后，输出一定是同频率正弦波：
-[
+<p>给线性定常系统输入正弦信号 <span class="arithmatex">\(u(t) = A\sin(\omega t)\)</span>，等过渡过程衰减完进入稳态后，输出一定是同频率正弦波：</p>
+<div class="arithmatex">\[
 y_{ss}(t) = A\bigl|G(\mathrm{j}\omega)\bigr|\sin\bigl(\omega t + \varphi(\omega)\bigr)
-]
-逐个改变频率 <span class="arithmatex">\(\omega\)</span>（火电与化工过程时间常数动辄几十秒到几百秒，需要专用超低频信号发生器），测出输出/输入幅值比 <span class="arithmatex">\(|G(\mathrm{j}\omega)|\)</span> 与相位差 <span class="arithmatex">\(\varphi(\omega)\)</span>，画出实验 Bode 图后用渐近线反推传递函数极点与增益。<strong>精度极高、抗噪声强，但现场试验时间极长、影响正常发电，电厂很少全频段扫频。</strong></p>
+\]</div>
+<p>逐个改变频率 <span class="arithmatex">\(\omega\)</span>（火电与化工过程时间常数动辄几十秒到几百秒，需要专用超低频信号发生器），测出输出/输入幅值比 <span class="arithmatex">\(|G(\mathrm{j}\omega)|\)</span> 与相位差 <span class="arithmatex">\(\varphi(\omega)\)</span>，画出实验 Bode 图后用渐近线反推传递函数极点与增益。<strong>精度极高、抗噪声强，但现场试验时间极长、影响正常发电，电厂很少全频段扫频。</strong></p>
 <h3 id="3-统计相关法与现代预测误差辨识接轨第-3-章与作业-2">3. 统计相关法与现代预测误差辨识（接轨第 3 章与作业 2）<a class="headerlink" href="#3-统计相关法与现代预测误差辨识接轨第-3-章与作业-2" title="Permanent link">#</a></h3>
 <p>在不影响机组正常运行的前提下，向系统注入<strong>小幅度伪随机二进制序列（PRBS，最常见为 M 序列）</strong>，采集大量输入输出数据。</p>
 <div class="admonition note">
 <p class="admonition-title">补全数学：为什么伪随机序列相关运算能抗干扰且算出脉冲响应？</p>
-<p>由线性系统卷积公式，输出（叠加随机干扰噪声 <span class="arithmatex">\(v(t)\)</span>）为 <span class="arithmatex">\(y(t) = \int_0^\infty g(\lambda) u(t-\lambda)\,\mathrm{d}\lambda + v(t)\)</span>。计算输入与输出的互相关函数 <span class="arithmatex">\(R_{uy}(\tau) = \lim_{T\to\infty}\frac{1}{T}\int_0^T u(t-\tau)y(t)\,\mathrm{d}t\)</span>：
-- 由于噪声 <span class="arithmatex">\(v(t)\)</span> 与我们人工注入的 PRBS 信号 <span class="arithmatex">\(u(t)\)</span> 相互独立，互相关 <span class="arithmatex">\(R_{uv}(\tau) = 0\)</span>——<strong>噪声被天然滤掉了！</strong>
-- 又因为 PRBS 逼近白噪声，自相关函数近似冲击函数 <span class="arithmatex">\(R_{uu}(\tau - \lambda) \approx S_0 \delta(\tau - \lambda)\)</span>，于是：
-  [
-  R_{uy}(\tau) = \int_0^\infty g(\lambda) R_{uu}(\tau - \lambda)\,\mathrm{d}\lambda \approx S_0\, g(\tau)
-  ]
-  <strong>互相关函数直接正比于系统的脉冲响应 <span class="arithmatex">\(g(\tau)\)</span></strong>！再把离散脉冲响应或输入输出序列送入最小二乘 / 预测误差估计器（即 MATLAB 里的 <code>tfest</code>、<code>arx</code>），直接拟合出连续或离散传递函数（如第 2 次作业用 <code>tfest(datad, [2 2 1], [1 1 1])</code> 一次辨识出 SCR 三通道传函）。</p>
+<p>由线性系统卷积公式，输出（叠加随机干扰噪声 <span class="arithmatex">\(v(t)\)</span>）为 <span class="arithmatex">\(y(t) = \int_0^\infty g(\lambda) u(t-\lambda)\,\mathrm{d}\lambda + v(t)\)</span>。计算输入与输出的互相关函数 <span class="arithmatex">\(R_{uy}(\tau) = \lim_{T\to\infty}\frac{1}{T}\int_0^T u(t-\tau)y(t)\,\mathrm{d}t\)</span>：</p>
+<ul>
+<li>由于噪声 <span class="arithmatex">\(v(t)\)</span> 与我们人工注入的 PRBS 信号 <span class="arithmatex">\(u(t)\)</span> 相互独立，互相关 <span class="arithmatex">\(R_{uv}(\tau) = 0\)</span>——<strong>噪声被天然滤掉了！</strong></li>
+<li>
+<p>又因为 PRBS 逼近白噪声，自相关函数近似冲击函数 <span class="arithmatex">\(R_{uu}(\tau - \lambda) \approx S_0 \delta(\tau - \lambda)\)</span>，于是：</p>
+<div class="arithmatex">\[
+R_{uy}(\tau) = \int_0^\infty g(\lambda) R_{uu}(\tau - \lambda)\,\mathrm{d}\lambda \approx S_0\, g(\tau)
+\]</div>
+<p><strong>互相关函数直接正比于系统的脉冲响应 <span class="arithmatex">\(g(\tau)\)</span></strong>！再把离散脉冲响应或输入输出序列送入最小二乘 / 预测误差估计器（即 MATLAB 里的 <code>tfest</code>、<code>arx</code>），直接拟合出连续或离散传递函数（如第 2 次作业用 <code>tfest(datad, [2 2 1], [1 1 1])</code> 一次辨识出 SCR 三通道传函）。</p>
+</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">大师进阶：离散最小二乘（ARX / LS / RLS）矩阵推导与持续激励条件</p>
+<p>在方崇智、萧德云《过程辨识》与 Lennart Ljung《<em>System Identification: Theory for the User</em>》的体系里，参数辨识最硬核的基石是 <strong>ARX（Auto-Regressive with eXogenous input，自回归外生输入）模型</strong>配<strong>最小二乘法（Least Squares, LS）</strong>。</p>
+<p><strong>1. ARX 线性回归参数化</strong></p>
+<p>在采样周期 <span class="arithmatex">\(T_s\)</span> 下，设带 <span class="arithmatex">\(d\)</span> 步传输迟延（<span class="arithmatex">\(d \ge 0\)</span>）的离散过程满足差分方程：</p>
+<div class="arithmatex">\[
+A(q^{-1})y(k) = B(q^{-1})u(k - d) + e(k)
+\]</div>
+<p>其中 <span class="arithmatex">\(q^{-1}\)</span> 为单位后移算子（<span class="arithmatex">\(q^{-1}y(k) = y(k-1)\)</span>），<span class="arithmatex">\(e(k)\)</span> 为建模残差/白噪声，多项式定义为：</p>
+<div class="arithmatex">\[
+A(q^{-1}) = 1 + a_1 q^{-1} + \dots + a_{n_a} q^{-n_a}, \qquad
+B(q^{-1}) = b_1 q^{-1} + b_2 q^{-2} + \dots + b_{n_b} q^{-n_b}
+\]</div>
+<p>把 <span class="arithmatex">\(y(k)\)</span> 留在左边、历史输入输出全移到右边，定义待估参数矢量 <span class="arithmatex">\(\theta \in \mathbb{R}^{p}\)</span> 与回归数据矢量 <span class="arithmatex">\(\varphi(k) \in \mathbb{R}^{p}\)</span>（<span class="arithmatex">\(p = n_a + n_b\)</span>）：</p>
+<div class="arithmatex">\[
+\theta = \begin{bmatrix} a_1 &amp; \cdots &amp; a_{n_a} &amp; b_1 &amp; \cdots &amp; b_{n_b} \end{bmatrix}^T, \qquad
+\varphi(k) = \begin{bmatrix} -y(k-1) &amp; \cdots &amp; -y(k-n_a) &amp; u(k-d-1) &amp; \cdots &amp; u(k-d-n_b) \end{bmatrix}^T
+\]</div>
+<p>于是 ARX 模型被漂亮地写成了关于未知参数 <span class="arithmatex">\(\theta\)</span> 的<strong>线性回归式</strong>：<span class="arithmatex">\(y(k) = \varphi^T(k)\theta + e(k)\)</span>。</p>
+<p><strong>2. 批量最小二乘（LS）闭式解推导</strong></p>
+<p>采集 <span class="arithmatex">\(N\)</span> 组有效样本（<span class="arithmatex">\(k = 1, 2, \dots, N\)</span>）堆叠成矩阵方程 <span class="arithmatex">\(Y = \Phi\theta + E\)</span>，其中：</p>
+<div class="arithmatex">\[
+Y = \begin{bmatrix} y(1) \\ y(2) \\ \vdots \\ y(N) \end{bmatrix} \in \mathbb{R}^{N\times 1}, \qquad
+\Phi = \begin{bmatrix} \varphi^T(1) \\ \varphi^T(2) \\ \vdots \\ \varphi^T(N) \end{bmatrix} \in \mathbb{R}^{N\times p}, \qquad
+E = \begin{bmatrix} e(1) \\ e(2) \\ \vdots \\ e(N) \end{bmatrix} \in \mathbb{R}^{N\times 1}
+\]</div>
+<p>最小化预测残差平方和 <span class="arithmatex">\(J(\theta) = \sum_{k=1}^N e^2(k) = (Y - \Phi\theta)^T(Y - \Phi\theta)\)</span>：</p>
+<div class="arithmatex">\[
+J(\theta) = Y^T Y - 2\theta^T\Phi^T Y + \theta^T(\Phi^T\Phi)\theta
+\]</div>
+<p>对 <span class="arithmatex">\(\theta\)</span> 求一阶梯度并令其为零（二阶 Hessian 矩阵 <span class="arithmatex">\(\nabla_\theta^2 J = 2\Phi^T\Phi\)</span>）：</p>
+<div class="arithmatex">\[
+\frac{\partial J(\theta)}{\partial \theta} = -2\Phi^T Y + 2(\Phi^T\Phi)\theta = 0
+\quad \Longrightarrow \quad
+(\Phi^T\Phi)\hat{\theta} = \Phi^T Y
+\]</div>
+<p>只要<strong>信息矩阵 <span class="arithmatex">\(\Phi^T\Phi \in \mathbb{R}^{p\times p}\)</span> 正定可逆</strong>，即得唯一全局最优估计：</p>
+<div class="arithmatex">\[
+\hat{\theta}_{\mathrm{LS}} = (\Phi^T\Phi)^{-1}\Phi^T Y
+\]</div>
+<p>（注：若真实方程噪声 <span class="arithmatex">\(e(k)\)</span> 为有色噪声，<span class="arithmatex">\(\varphi(k)\)</span> 中的历史 <span class="arithmatex">\(y\)</span> 会与 <span class="arithmatex">\(e(k)\)</span> 相关导致 LS 估计有偏，此时方崇智《过程辨识》中通过扩维噪声模型改用<strong>增广最小二乘 RELS</strong> 或工具变量法 IV 消除偏差。）</p>
+<p><strong>3. 递推最小二乘（RLS）：在线边采边算</strong></p>
+<p>控制现场样本不断涌入，每次都对大矩阵求逆算力吃不消。记 <span class="arithmatex">\(P(k) = (\Phi_k^T\Phi_k)^{-1} = \bigl[P^{-1}(k-1) + \varphi(k)\varphi^T(k)\bigr]^{-1}\)</span>，由矩阵求逆引理（Sherman-Morrison 公式）直接得到三步**递推最小二乘（RLS）**更新律：</p>
+<div class="arithmatex">\[
+\begin{cases}
+K(k) = \dfrac{P(k-1)\varphi(k)}{1 + \varphi^T(k)P(k-1)\varphi(k)} &amp; \text{（卡尔曼式增益向量）} \\[10pt]
+\hat{\theta}(k) = \hat{\theta}(k-1) + K(k)\bigl[y(k) - \varphi^T(k)\hat{\theta}(k-1)\bigr] &amp; \text{（按新息误差在线修正）} \\[8pt]
+P(k) = \bigl[I - K(k)\varphi^T(k)\bigr]P(k-1) &amp; \text{（协方差矩阵递推缩小）}
+\end{cases}
+\]</div>
+<p>实际投运时常在分母的 <span class="arithmatex">\(1\)</span> 处改为<strong>遗忘因子 <span class="arithmatex">\(\lambda \in (0.95, 0.99)\)</span></strong>，让旧数据指数衰减，从而在线跟踪机组结渣或煤质切换带来的参数慢时变。</p>
+<p><strong>4. 持续激励条件（Persistent Excitation, PE）：为什么现场必须用 PRBS/M 序列？</strong></p>
+<p>公式 <span class="arithmatex">\(\hat{\theta}_{\mathrm{LS}} = (\Phi^T\Phi)^{-1}\Phi^T Y\)</span> 成立的生死线在于<strong>信息矩阵 <span class="arithmatex">\(\Phi^T\Phi = \sum_{k=1}^N \varphi(k)\varphi^T(k)\)</span> 必须严格正定（条件数不能爆炸）</strong>。Ljung 与方崇智给出了**<span class="arithmatex">\(n\)</span> 阶持续激励（PE of order <span class="arithmatex">\(n\)</span>）**的严格判据：</p>
+<ul>
+<li><strong>时域定义</strong>：输入序列 <span class="arithmatex">\(\{u(k)\}\)</span> 的 <span class="arithmatex">\(n\times n\)</span> 阶自相关矩阵 <span class="arithmatex">\(R_u(n)\)</span>（第 <span class="arithmatex">\((i,j)\)</span> 元为 <span class="arithmatex">\(r_u(i-j) = \lim_{N\to\infty}\frac{1}{N}\sum_{k=1}^N u(k-i)u(k-j)\)</span>）<strong>严格正定</strong>；</li>
+<li><strong>频域等价（Parseval 定理）</strong>：输入的功率谱密度 <span class="arithmatex">\(\Phi_u(\omega)\)</span> 至少在 <span class="arithmatex">\(n\)</span> 个不同频点上严格非零——<strong>一个单频正弦波最多只提供 2 阶 PE（仅够辨识 2 个未知参数）</strong>；而稳态运行或单个阶跃在跳变结束后的海量数据点里变化率为零，连 2 阶 PE 都凑不齐，直接导致 <span class="arithmatex">\(\Phi\)</span> 列线性相关、<span class="arithmatex">\(\det(\Phi^T\Phi)\to 0\)</span>，测量噪声会被 <span class="arithmatex">\((\Phi^T\Phi)^{-1}\)</span> 放大千万倍！</li>
+</ul>
+<p><strong>工程上为何非用 PRBS / M 序列不可？</strong></p>
+<ol>
+<li><strong>满阶激励保良态</strong>：由 <span class="arithmatex">\(r\)</span> 级移位寄存器生成的 M 序列，周期 <span class="arithmatex">\(N_p = 2^r - 1\)</span>，自相关函数近似尖脉冲，在一个周期内平铺宽广频带，只要周期覆盖对象调节时间、且 <span class="arithmatex">\(N_p \ge n_a + n_b\)</span>，就能保证高达 <span class="arithmatex">\(N_p\)</span> 阶的持续激励，让 <span class="arithmatex">\(\Phi^T\Phi\)</span> 接近对角良态矩阵。</li>
+<li><strong>安全限幅不扰生产</strong>：与高斯白噪声可能冒出极端尖峰冲垮锅炉不同，PRBS 严格锁死在极小的两电平 <span class="arithmatex">\(\pm\Delta u\)</span>（如喷氨阀 <span class="arithmatex">\(\pm 3\%\)</span>、给煤 <span class="arithmatex">\(\pm 2\%\)</span>），既保住工况安全，又靠足够长的序列积累高信噪比。</li>
+</ol>
 </div>
 <h2 id="23-状态变量与状态空间表达式">2.3 状态变量与状态空间表达式<a class="headerlink" href="#23-状态变量与状态空间表达式" title="Permanent link">#</a></h2>
 <p>经典传递函数只看“外部输入和外部输出”，遇到内部耦合严重的多输入多输出（MIMO）系统、或者内部隐藏了不稳定模态（零极点对消）时就管不过来了。<strong>状态空间法</strong>把系统的“黑盒子”掀开，直接看清内部每个变量。</p>
@@ -6843,204 +7002,280 @@ y_{ss}(t) = A\bigl|G(\mathrm{j}\omega)\bigr|\sin\bigl(\omega t + \varphi(\omega)
 </div>
 <h4 id="例用状态变量描述-RLC-网络">例：用状态变量描述 RLC 网络<a class="headerlink" href="#例用状态变量描述-RLC-网络" title="Permanent link">#</a></h4>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-2-5.png" />
-<em>图 2.5 RLC 串联网络电路图（截自第二章课件第 26 页）</em></p>
+<em>图 2.6 RLC 串联网络电路图（据第二章课件第 26 页重绘）</em></p>
 <p>图中有电容 <span class="arithmatex">\(C\)</span> 和电感 <span class="arithmatex">\(L\)</span> 两个独立储能元件，选定状态变量 <span class="arithmatex">\(x_1 = u_c\)</span>，<span class="arithmatex">\(x_2 = i\)</span>，输出 <span class="arithmatex">\(y = u_c = x_1\)</span>：</p>
 <ol>
-<li>由 KCL（电容电流等于回路电流）和 KVL（输入电压等于电感、电阻、电容压降之和）：
-   [
-   \begin{cases}
-   C\dfrac{\mathrm{d}u_c}{\mathrm{d}t} = i \[8pt]
-   L\dfrac{\mathrm{d}i}{\mathrm{d}t} + Ri + u_c = u
-   \end{cases}
-   \quad \Longrightarrow \quad
-   \begin{cases}
-   \dot{u}_c = \dfrac{1}{C}i \[8pt]
-   \dot{i} = -\dfrac{1}{L}u_c - \dfrac{R}{L}i + \dfrac{1}{L}u
-   \end{cases}
-   ]</li>
-<li>写成矩阵形式 <span class="arithmatex">\(\dot{x} = Ax + bu\)</span>、<span class="arithmatex">\(y = C^T x\)</span>：
-   [
-   \begin{bmatrix} \dot{x}_1 \ \dot{x}_2 \end{bmatrix}
-   =
-   \begin{bmatrix} 0 &amp; \dfrac{1}{C} \[6pt] -\dfrac{1}{L} &amp; -\dfrac{R}{L} \end{bmatrix}
-   \begin{bmatrix} x_1 \ x_2 \end{bmatrix}
-   +
-   \begin{bmatrix} 0 \[6pt] \dfrac{1}{L} \end{bmatrix} u,
-   \qquad
-   y = \begin{bmatrix} 1 &amp; 0 \end{bmatrix} \begin{bmatrix} x_1 \ x_2 \end{bmatrix}
-   ]</li>
+<li>
+<p>由 KCL（电容电流等于回路电流）和 KVL（输入电压等于电感、电阻、电容压降之和）：</p>
+<div class="arithmatex">\[
+\begin{cases}
+C\dfrac{\mathrm{d}u_c}{\mathrm{d}t} = i \\[8pt]
+L\dfrac{\mathrm{d}i}{\mathrm{d}t} + Ri + u_c = u
+\end{cases}
+\quad \Longrightarrow \quad
+\begin{cases}
+\dot{u}_c = \dfrac{1}{C}i \\[8pt]
+\dot{i} = -\dfrac{1}{L}u_c - \dfrac{R}{L}i + \dfrac{1}{L}u
+\end{cases}
+\]</div>
+</li>
+<li>
+<p>写成矩阵形式 <span class="arithmatex">\(\dot{x} = Ax + bu\)</span>、<span class="arithmatex">\(y = C^T x\)</span>：</p>
+<div class="arithmatex">\[
+\begin{bmatrix} \dot{x}_1 \\ \dot{x}_2 \end{bmatrix}
+=
+\begin{bmatrix} 0 &amp; \dfrac{1}{C} \\[6pt] -\dfrac{1}{L} &amp; -\dfrac{R}{L} \end{bmatrix}
+\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}
++
+\begin{bmatrix} 0 \\[6pt] \dfrac{1}{L} \end{bmatrix} u,
+\qquad
+y = \begin{bmatrix} 1 &amp; 0 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}
+\]</div>
+</li>
 </ol>
 <h4 id="一般-SISO-与-MIMO-矢量矩阵形式">一般 SISO 与 MIMO 矢量矩阵形式<a class="headerlink" href="#一般-SISO-与-MIMO-矢量矩阵形式" title="Permanent link">#</a></h4>
 <ul>
-<li><strong>单输入单输出（SISO）</strong>：
-  [
-  \dot{x} = Ax + bu, \qquad y = C^T x \quad (\text{或带直接传递项 } + du)
-  ]
-  其中 <span class="arithmatex">\(x \in \mathbb{R}^n\)</span> 为状态矢量，<span class="arithmatex">\(A \in \mathbb{R}^{n\times n}\)</span> 为<strong>系统矩阵</strong>（决定内部自由运动模态），<span class="arithmatex">\(b \in \mathbb{R}^{n\times 1}\)</span> 为<strong>输入/控制矩阵</strong>，<span class="arithmatex">\(C^T \in \mathbb{R}^{1\times n}\)</span> 为<strong>输出矩阵</strong>。</li>
-<li><strong>多输入多输出（MIMO，<span class="arithmatex">\(r\)</span> 输入、<span class="arithmatex">\(m\)</span> 输出、<span class="arithmatex">\(n\)</span> 阶）</strong>：
-  [
-  \dot{x} = Ax + Bu, \qquad y = Cx + Du
-  ]
-  其中 <span class="arithmatex">\(B \in \mathbb{R}^{n\times r}\)</span>，<span class="arithmatex">\(C \in \mathbb{R}^{m\times n}\)</span>，<span class="arithmatex">\(D \in \mathbb{R}^{m\times r}\)</span> 为<strong>直接传递矩阵</strong>（当输入不经积分器直接窜到输出时 <span class="arithmatex">\(D \neq 0\)</span>）。</li>
+<li>
+<p><strong>单输入单输出（SISO）</strong>：</p>
+<div class="arithmatex">\[
+\dot{x} = Ax + bu, \qquad y = C^T x \quad (\text{或带直接传递项 } + du)
+\]</div>
+<p>其中 <span class="arithmatex">\(x \in \mathbb{R}^n\)</span> 为状态矢量，<span class="arithmatex">\(A \in \mathbb{R}^{n\times n}\)</span> 为<strong>系统矩阵</strong>（决定内部自由运动模态），<span class="arithmatex">\(b \in \mathbb{R}^{n\times 1}\)</span> 为<strong>输入/控制矩阵</strong>，<span class="arithmatex">\(C^T \in \mathbb{R}^{1\times n}\)</span> 为<strong>输出矩阵</strong>。
+- <strong>多输入多输出（MIMO，<span class="arithmatex">\(r\)</span> 输入、<span class="arithmatex">\(m\)</span> 输出、<span class="arithmatex">\(n\)</span> 阶）</strong>：</p>
+<div class="arithmatex">\[
+\dot{x} = Ax + Bu, \qquad y = Cx + Du
+\]</div>
+<p>其中 <span class="arithmatex">\(B \in \mathbb{R}^{n\times r}\)</span>，<span class="arithmatex">\(C \in \mathbb{R}^{m\times n}\)</span>，<span class="arithmatex">\(D \in \mathbb{R}^{m\times r}\)</span> 为<strong>直接传递矩阵</strong>（当输入不经积分器直接窜到输出时 <span class="arithmatex">\(D \neq 0\)</span>）。</p>
+</li>
 </ul>
 <div class="admonition warning">
-<p class="admonition-title">课件笔误提醒（第 30 页）</p>
-<p>课件第 30 页在 MIMO 公式标题里误写成了小写 <span class="arithmatex">\(\dot{x} = Ax + bu\)</span> 与 <span class="arithmatex">\(y = C^T x + Du\)</span>（直接复制了 SISO 页），但下面矩阵维度定义正确给出了 <span class="arithmatex">\(B_{n\times r}, C_{m\times n}, D_{m\times r}\)</span>，书写时务必用大写 <span class="arithmatex">\(B\)</span> 和 <span class="arithmatex">\(C\)</span>（无转置）。</p>
+<p class="admonition-title">课件笔误提醒（第 30～31 页）</p>
+<p>课件第 30 页在 MIMO 公式标题里误写成了小写 <span class="arithmatex">\(\dot{x} = Ax + bu\)</span> 与 <span class="arithmatex">\(y = C^T x + Du\)</span>（直接复制了 SISO 页），紧接着第 31 页方块图 <code>(b)</code> 中的输入矩阵块也误印成了小写 <code>b</code>；但下面矩阵维度定义正确给出了 <span class="arithmatex">\(B_{n\times r}, C_{m\times n}, D_{m\times r}\)</span>，书写与绘图时务必统一用大写 <span class="arithmatex">\(B\)</span> 和 <span class="arithmatex">\(C\)</span>（无转置）。</p>
 </div>
 <h3 id="二状态空间的系统方块图">二、状态空间的系统方块图<a class="headerlink" href="#二状态空间的系统方块图" title="Permanent link">#</a></h3>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-2-6.png" />
-<em>图 2.6 状态空间表达的系统方块图：(a) SISO；(b) MIMO（截自第二章课件第 31 页）</em></p>
-<p>图 2.6 规定了一个重要的画图惯例：<strong>单线箭头表示标量信号，双线箭头表示矢量信号</strong>（如 <span class="arithmatex">\(x, \dot{x}, u, y\)</span>）。积分器框 <span class="arithmatex">\(\int\)</span> 是多通道矢量积分器。</p>
+<em>图 2.7 状态空间表达的系统矢量方块图：(a) SISO；(b) MIMO（据第二章课件第 31 页重绘，并修正 MIMO 矩阵 <span class="arithmatex">\(B\)</span>）</em></p>
+<p>图 2.7 规定了一个重要的画图惯例：<strong>单线箭头表示标量信号，双线空心箭头表示矢量信号</strong>（如 <span class="arithmatex">\(x, \dot{x}, u, y\)</span>）。积分器框 <span class="arithmatex">\(\int\)</span> 是多通道矢量积分器。</p>
 <h3 id="三实现问题从微分方程传递函数反推状态空间">三、实现问题：从微分方程/传递函数反推状态空间<a class="headerlink" href="#三实现问题从微分方程传递函数反推状态空间" title="Permanent link">#</a></h3>
 <p>由外部传递函数求内部状态空间表达式叫<strong>实现问题（Realization）</strong>。因为内部结构可以千变万化，同一传递函数对应的状态空间实现有<strong>无穷多种</strong>，下面只构造最标准、最常用的<strong>能控标准型</strong>实现。</p>
 <h4 id="1-传递函数没有零点时m--0">1. 传递函数没有零点时（<span class="arithmatex">\(m = 0\)</span>）<a class="headerlink" href="#1-传递函数没有零点时m--0" title="Permanent link">#</a></h4>
-<p>给定 <span class="arithmatex">\(n\)</span> 阶系统 <span class="arithmatex">\(y^{(n)} + a_{n-1}y^{(n-1)} + \dots + a_1 \dot{y} + a_0 y = b_0 u(t)\)</span>，即：
-[
+<p>给定 <span class="arithmatex">\(n\)</span> 阶系统 <span class="arithmatex">\(y^{(n)} + a_{n-1}y^{(n-1)} + \dots + a_1 \dot{y} + a_0 y = b_0 u(t)\)</span>，即：</p>
+<div class="arithmatex">\[
 W(s) = \frac{Y(s)}{U(s)} = \frac{b_0}{s^n + a_{n-1}s^{n-1} + \dots + a_1 s + a_0}
-]
-令分子为 1 的中间输出为 <span class="arithmatex">\(x_1\)</span>，把高阶导数写成 <span class="arithmatex">\(n\)</span> 个积分器串联：令 <span class="arithmatex">\(x_2 = \dot{x}_1, x_3 = \dot{x}_2, \dots, x_n = \dot{x}_{n-1}\)</span>，由微分方程得最高阶 <span class="arithmatex">\(\dot{x}_n = -a_0 x_1 - a_1 x_2 - \dots - a_{n-1}x_n + u\)</span>，输出 <span class="arithmatex">\(y = b_0 x_1\)</span>。写成矩阵形式（标准友矩阵结构）：
-[
-\begin{bmatrix} \dot{x}<em n-1="n-1">1 \ \dot{x}<em n-1="n-1">2 \ \vdots \ \dot{x}</em>} \ \dot{x<em n-1="n-1">n \end{bmatrix}
+\]</div>
+<p>令分子为 1 的中间输出为 <span class="arithmatex">\(x_1\)</span>，把高阶导数写成 <span class="arithmatex">\(n\)</span> 个积分器串联：令 <span class="arithmatex">\(x_2 = \dot{x}_1, x_3 = \dot{x}_2, \dots, x_n = \dot{x}_{n-1}\)</span>，由微分方程得最高阶 <span class="arithmatex">\(\dot{x}_n = -a_0 x_1 - a_1 x_2 - \dots - a_{n-1}x_n + u\)</span>，输出 <span class="arithmatex">\(y = b_0 x_1\)</span>。写成矩阵形式（标准友矩阵结构）：</p>
+<div class="arithmatex">\[
+\begin{bmatrix} \dot{x}_1 \\ \dot{x}_2 \\ \vdots \\ \dot{x}_{n-1} \\ \dot{x}_n \end{bmatrix}
 =
 \begin{bmatrix}
-0 &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \
-0 &amp; 0 &amp; 1 &amp; \cdots &amp; 0 \
-\vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \
-0 &amp; 0 &amp; 0 &amp; \cdots &amp; 1 \
--a_0 &amp; -a_1 &amp; -a_2 &amp; \cdots &amp; -a</em>
+0 &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; 0 &amp; 1 &amp; \cdots &amp; 0 \\
+\vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+0 &amp; 0 &amp; 0 &amp; \cdots &amp; 1 \\
+-a_0 &amp; -a_1 &amp; -a_2 &amp; \cdots &amp; -a_{n-1}
 \end{bmatrix}
-\begin{bmatrix} x_1 \ x_2 \ \vdots \ x</em>
+\begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_{n-1} \\ x_n \end{bmatrix}
 +
-\begin{bmatrix} 0 \ 0 \ \vdots \ 0 \ 1 \end{bmatrix} u,
+\begin{bmatrix} 0 \\ 0 \\ \vdots \\ 0 \\ 1 \end{bmatrix} u,
 \qquad
 y = \begin{bmatrix} b_0 &amp; 0 &amp; \cdots &amp; 0 \end{bmatrix} x
-]} \ x_n \end{bmatrix</p>
+\]</div>
 <h4 id="2-传递函数有零点时m-le-n包含-mn-的情况">2. 传递函数有零点时（<span class="arithmatex">\(m \le n\)</span>，包含 <span class="arithmatex">\(m=n\)</span> 的情况）<a class="headerlink" href="#2-传递函数有零点时m-le-n包含-mn-的情况" title="Permanent link">#</a></h4>
-<p>以 3 阶传递函数 <span class="arithmatex">\(n=m=3\)</span> 为例展示核心拆解技巧——<strong>当 <span class="arithmatex">\(m=n\)</span> 时不能直接用输入导数去喂积分器，必须先做长除法把常数项 <span class="arithmatex">\(b_n\)</span> 拆进直接传递阵 <span class="arithmatex">\(D\)</span>！</strong>
-[
+<p>以 3 阶传递函数 <span class="arithmatex">\(n=m=3\)</span> 为例展示核心拆解技巧——<strong>当 <span class="arithmatex">\(m=n\)</span> 时不能直接用输入导数去喂积分器，必须先做长除法把常数项 <span class="arithmatex">\(b_n\)</span> 拆进直接传递阵 <span class="arithmatex">\(D\)</span>！</strong></p>
+<div class="arithmatex">\[
 W(s) = \frac{b_3 s^3 + b_2 s^2 + b_1 s + b_0}{s^3 + a_2 s^2 + a_1 s + a_0}
 = b_3 + \frac{(b_2 - a_2 b_3)s^2 + (b_1 - a_1 b_3)s + (b_0 - a_0 b_3)}{s^3 + a_2 s^2 + a_1 s + a_0}
-]
-引入辅助变量 <span class="arithmatex">\(Y_1(s) = \frac{1}{s^3 + a_2 s^2 + a_1 s + a_0} U(s)\)</span>（这恰好是上面的“无零点”系统！），于是 <span class="arithmatex">\(Y(s)\)</span> 可写为：
-[
+\]</div>
+<p>引入辅助变量 <span class="arithmatex">\(Y_1(s) = \frac{1}{s^3 + a_2 s^2 + a_1 s + a_0} U(s)\)</span>（这恰好是上面的“无零点”系统！），于是 <span class="arithmatex">\(Y(s)\)</span> 可写为：</p>
+<div class="arithmatex">\[
 Y(s) = b_3 U(s) + \bigl[(b_2 - a_2 b_3)s^2 + (b_1 - a_1 b_3)s + (b_0 - a_0 b_3)\bigr]Y_1(s)
-]
-拉氏反变换回时域（注意课件第 37 页的公式图片漏印了前两项 <span class="arithmatex">\(y_1\)</span> 头上的求导点号！完整写法应为）：
-[
+\]</div>
+<p>拉氏反变换回时域（注意课件第 37 页的公式图片漏印了前两项 <span class="arithmatex">\(y_1\)</span> 头上的求导点号！完整写法应为）：</p>
+<div class="arithmatex">\[
 y = b_3 u + (b_2 - a_2 b_3)\ddot{y}_1 + (b_1 - a_1 b_3)\dot{y}_1 + (b_0 - a_0 b_3)y_1
-]
-取积分器输出 <span class="arithmatex">\(x_1 = y_1, x_2 = \dot{y}_1, x_3 = \ddot{y}_1\)</span>，直接画成图 2.7 的模拟结构图并推广到 <span class="arithmatex">\(n\)</span> 阶：</p>
+\]</div>
+<p>取积分器输出 <span class="arithmatex">\(x_1 = y_1, x_2 = \dot{y}_1, x_3 = \ddot{y}_1\)</span>，直接画成图 2.8 的模拟结构图并推广到 <span class="arithmatex">\(n\)</span> 阶：</p>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-2-7.png" />
-<em>图 2.7 传递函数含零点时的系统模拟结构图（截自第二章课件第 38 页）</em></p>
-<p>[
-\begin{bmatrix} \dot{x}<em n-1="n-1">1 \ \dot{x}<em n-1="n-1">2 \ \vdots \ \dot{x}</em>} \ \dot{x<em n-1="n-1">n \end{bmatrix}
+<em>图 2.8 传递函数含零点（<span class="arithmatex">\(m=n=3\)</span>）的能控标准型模拟结构图（据第二章课件第 38 页重绘）</em></p>
+<div class="arithmatex">\[
+\begin{bmatrix} \dot{x}_1 \\ \dot{x}_2 \\ \vdots \\ \dot{x}_{n-1} \\ \dot{x}_n \end{bmatrix}
 =
 \begin{bmatrix}
-0 &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \
-0 &amp; 0 &amp; 1 &amp; \cdots &amp; 0 \
-\vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \
-0 &amp; 0 &amp; 0 &amp; \cdots &amp; 1 \
--a_0 &amp; -a_1 &amp; -a_2 &amp; \cdots &amp; -a</em>
+0 &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; 0 &amp; 1 &amp; \cdots &amp; 0 \\
+\vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+0 &amp; 0 &amp; 0 &amp; \cdots &amp; 1 \\
+-a_0 &amp; -a_1 &amp; -a_2 &amp; \cdots &amp; -a_{n-1}
 \end{bmatrix} x +
-\begin{bmatrix} 0 \ 0 \ \vdots \ 0 \ 1 \end{bmatrix} u,
+\begin{bmatrix} 0 \\ 0 \\ \vdots \\ 0 \\ 1 \end{bmatrix} u,
 \qquad
-y = \begin{bmatrix} b_0 - a_0 b_n &amp; b_1 - a_1 b_n &amp; \cdots &amp; b</em> x + b_n u
-]
-（当 } - a_{n-1}b_n \end{bmatrix<span class="arithmatex">\(m &lt; n\)</span> 时，只需让高阶系数 <span class="arithmatex">\(b_n = b_{n-1} = \dots = b_{m+1} = 0\)</span>，此时 <span class="arithmatex">\(D = b_n = 0\)</span>、输出矩阵退化为 <span class="arithmatex">\([b_0, b_1, \dots, b_m, 0, \dots, 0]\)</span>！）</p>
+y = \begin{bmatrix} b_0 - a_0 b_n &amp; b_1 - a_1 b_n &amp; \cdots &amp; b_{n-1} - a_{n-1}b_n \end{bmatrix} x + b_n u
+\]</div>
+<p>（当 <span class="arithmatex">\(m &lt; n\)</span> 时，只需让高阶系数 <span class="arithmatex">\(b_n = b_{n-1} = \dots = b_{m+1} = 0\)</span>，此时 <span class="arithmatex">\(D = b_n = 0\)</span>、输出矩阵退化为 <span class="arithmatex">\([b_0, b_1, \dots, b_m, 0, \dots, 0]\)</span>！）</p>
 <h4 id="3-MIMO-耦合微分方程的实现第-4042-页">3. MIMO 耦合微分方程的实现（第 40～42 页）<a class="headerlink" href="#3-MIMO-耦合微分方程的实现第-4042-页" title="Permanent link">#</a></h4>
 <p>遇到多个耦合微分方程且含输入导数（如 <span class="arithmatex">\(\dot{u}_1\)</span>）时，秘诀是<strong>把方程按最高阶整理后逐层积分“消去微分符号”，让导数项直接并进低一层积分器的求和点</strong>：</p>
 <div class="admonition warning">
 <p class="admonition-title">课件笔误修正（第 40～42 页符号前后不一致）</p>
-<p>课件第 40、41 页在第一个方程里把 <span class="arithmatex">\(y_2\)</span> 的系数写成了 <span class="arithmatex">\(a_0\)</span>（即 <span class="arithmatex">\(\ddot{y}_1 + a_1 \dot{y}_1 + a_0 y_2 = b_1 \dot{u}_1 + b_2 u_1 + b_3 u_2\)</span>），但第 41 页底部的结构图（图 1-17）和第 42 页的状态方程全都写成了 <span class="arithmatex">\(a_2\)</span>！按第 42 页状态方程与结构图反推，原方程应统一为：
-[
+<p>课件第 40、41 页在第一个方程里把 <span class="arithmatex">\(y_2\)</span> 的系数写成了 <span class="arithmatex">\(a_0\)</span>（即 <span class="arithmatex">\(\ddot{y}_1 + a_1 \dot{y}_1 + a_0 y_2 = b_1 \dot{u}_1 + b_2 u_1 + b_3 u_2\)</span>），但第 41 页底部的结构图（图 1-17）和第 42 页的状态方程全都写成了 <span class="arithmatex">\(a_2\)</span>！按第 42 页状态方程与结构图反推，原方程应统一为：</p>
+<div class="arithmatex">\[
 \begin{cases}
-\ddot{y}_1 + a_1 \dot{y}_1 + a_2 y_2 = b_1 \dot{u}_1 + b_2 u_1 + b_3 u_2 \
+\ddot{y}_1 + a_1 \dot{y}_1 + a_2 y_2 = b_1 \dot{u}_1 + b_2 u_1 + b_3 u_2 \\
 \dot{y}_2 + a_3 y_2 + a_4 y_1 = b_4 u_2
 \end{cases}
-]</p>
+\]</div>
 </div>
-<p>对两式做积分整理（假定零初始条件）：
-[
+<p>对两式做积分整理（假定零初始条件）：</p>
+<div class="arithmatex">\[
 \begin{cases}
-y_1 = \displaystyle\int\Bigl[ (-a_1 y_1 + b_1 u_1) + \int (-a_2 y_2 + b_2 u_1 + b_3 u_2)\,\mathrm{d}t \Bigr]\mathrm{d}t \[10pt]
+y_1 = \displaystyle\int\Bigl[ (-a_1 y_1 + b_1 u_1) + \int (-a_2 y_2 + b_2 u_1 + b_3 u_2)\,\mathrm{d}t \Bigr]\mathrm{d}t \\[10pt]
 y_2 = \displaystyle\int (-a_3 y_2 - a_4 y_1 + b_4 u_2)\,\mathrm{d}t
 \end{cases}
-]
-对应 3 个积分器画出图 2.8，取每个积分器输出为 <span class="arithmatex">\(x_1 = y_1\)</span>、<span class="arithmatex">\(x_2\)</span>（内层积分输出）、<span class="arithmatex">\(x_3 = y_2\)</span>：</p>
+\]</div>
+<p>对应 3 个积分器画出图 2.9，取每个积分器输出为 <span class="arithmatex">\(x_1 = y_1\)</span>、<span class="arithmatex">\(x_2\)</span>（内层积分输出）、<span class="arithmatex">\(x_3 = y_2\)</span>：</p>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-2-8.png" />
-<em>图 2.8 双输入双输出三阶系统模拟结构图（截自第二章课件第 41 页）</em></p>
-<p>读图即得状态空间实现：
-[
-\begin{bmatrix} \dot{x}_1 \ \dot{x}_2 \ \dot{x}_3 \end{bmatrix}
+<em>图 2.9 双输入双输出三阶系统模拟结构图（据第二章课件第 41 页重绘，耦合项已统一修正为 <span class="arithmatex">\(a_2\)</span>）</em></p>
+<p>读图即得状态空间实现：</p>
+<div class="arithmatex">\[
+\begin{bmatrix} \dot{x}_1 \\ \dot{x}_2 \\ \dot{x}_3 \end{bmatrix}
 =
 \begin{bmatrix}
--a_1 &amp; 1 &amp; 0 \
-0 &amp; 0 &amp; -a_2 \
+-a_1 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; -a_2 \\
 -a_4 &amp; 0 &amp; -a_3
 \end{bmatrix}
-\begin{bmatrix} x_1 \ x_2 \ x_3 \end{bmatrix}
+\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
 +
 \begin{bmatrix}
-b_1 &amp; 0 \
-b_2 &amp; b_3 \
+b_1 &amp; 0 \\
+b_2 &amp; b_3 \\
 0 &amp; b_4
 \end{bmatrix}
-\begin{bmatrix} u_1 \ u_2 \end{bmatrix},
+\begin{bmatrix} u_1 \\ u_2 \end{bmatrix},
 \qquad
-\begin{bmatrix} y_1 \ y_2 \end{bmatrix}
+\begin{bmatrix} y_1 \\ y_2 \end{bmatrix}
 =
 \begin{bmatrix}
-1 &amp; 0 &amp; 0 \
+1 &amp; 0 &amp; 0 \\
 0 &amp; 0 &amp; 1
 \end{bmatrix}
-\begin{bmatrix} x_1 \ x_2 \ x_3 \end{bmatrix}
-]</p>
+\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
+\]</div>
 <h3 id="四坐标变换线性变换与传递矩阵不变性证明">四、坐标变换（线性变换）与传递矩阵不变性证明<a class="headerlink" href="#四坐标变换线性变换与传递矩阵不变性证明" title="Permanent link">#</a></h3>
-<p>对同一个线性定常系统 <span class="arithmatex">\(\dot{x} = Ax + Bu,\ y = Cx + Du,\ x(0)=x_0\)</span>，找任意可逆（非奇异）矩阵 <span class="arithmatex">\(T \in \mathbb{R}^{n\times n}\)</span> 做状态坐标变换：
-[
+<p>对同一个线性定常系统 <span class="arithmatex">\(\dot{x} = Ax + Bu,\ y = Cx + Du,\ x(0)=x_0\)</span>，找任意可逆（非奇异）矩阵 <span class="arithmatex">\(T \in \mathbb{R}^{n\times n}\)</span> 做状态坐标变换：</p>
+<div class="arithmatex">\[
 x = Tz \quad \Longleftrightarrow \quad z = T^{-1}x
-]
-代入原状态空间方程，左乘 <span class="arithmatex">\(T^{-1}\)</span>：
-[
+\]</div>
+<p>代入原状态空间方程，左乘 <span class="arithmatex">\(T^{-1}\)</span>：</p>
+<div class="arithmatex">\[
 T\dot{z} = ATz + Bu \implies \dot{z} = (T^{-1}AT)z + (T^{-1}B)u, \qquad z(0) = T^{-1}x_0, \qquad y = (CT)z + Du
-]
-令 <span class="arithmatex">\(\bar{A} = T^{-1}AT,\ \bar{B} = T^{-1}B,\ \bar{C} = CT,\ \bar{D} = D\)</span>。由于可逆矩阵 <span class="arithmatex">\(T\)</span> 有无穷多个，系统的状态空间表达不是唯一的。</p>
-<p>再对 <span class="arithmatex">\(\dot{x}=Ax+Bu,\ y=Cx+Du\)</span> 在零初始条件下取拉氏变换：
-[
+\]</div>
+<p>令 <span class="arithmatex">\(\bar{A} = T^{-1}AT,\ \bar{B} = T^{-1}B,\ \bar{C} = CT,\ \bar{D} = D\)</span>。由于可逆矩阵 <span class="arithmatex">\(T\)</span> 有无穷多个，系统的状态空间表达不是唯一的。</p>
+<p>再对 <span class="arithmatex">\(\dot{x}=Ax+Bu,\ y=Cx+Du\)</span> 在零初始条件下取拉氏变换：</p>
+<div class="arithmatex">\[
 sX(s) = AX(s) + BU(s) \implies (sI - A)X(s) = BU(s) \implies X(s) = (sI - A)^{-1}BU(s)
-]
-[
+\]</div>
+<div class="arithmatex">\[
 Y(s) = CX(s) + DU(s) = \bigl[C(sI - A)^{-1}B + D\bigr]U(s)
-]
-于是 <span class="arithmatex">\(U \to X\)</span> 的传递阵为 <span class="arithmatex">\(W_{ux}(s) = (sI - A)^{-1}B\)</span>（<span class="arithmatex">\(n\times r\)</span>），<span class="arithmatex">\(U \to Y\)</span> 的<strong>传递函数阵</strong>为 <span class="arithmatex">\(m \times r\)</span> 矩阵：
-[
-W<strong>uy}(s) </strong>C(sI - A)^{-1}B + D = \begin{bmatrix}
-W_{11}(s) &amp; W_{12}(s) &amp; \cdots &amp; W_{1r}(s) \
-W_{21}(s) &amp; W_{22}(s) &amp; \cdots &amp; W_{2r}(s) \
-\vdots &amp; \vdots &amp; \ddots &amp; \vdots \
+\]</div>
+<p>于是 <span class="arithmatex">\(U \to X\)</span> 的传递阵为 <span class="arithmatex">\(W_{ux}(s) = (sI - A)^{-1}B\)</span>（<span class="arithmatex">\(n\times r\)</span>），<span class="arithmatex">\(U \to Y\)</span> 的<strong>传递函数阵</strong>为 <span class="arithmatex">\(m \times r\)</span> 矩阵：</p>
+<div class="arithmatex">\[
+W_{uy}(s) = C(sI - A)^{-1}B + D = \begin{bmatrix}
+W_{11}(s) &amp; W_{12}(s) &amp; \cdots &amp; W_{1r}(s) \\
+W_{21}(s) &amp; W_{22}(s) &amp; \cdots &amp; W_{2r}(s) \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
 W_{m1}(s) &amp; W_{m2}(s) &amp; \cdots &amp; W_{mr}(s)
 \end{bmatrix}
-]
-其中 <span class="arithmatex">\(W_{ij}(s)\)</span> 表示第 <span class="arithmatex">\(j\)</span> 个输入对第 <span class="arithmatex">\(i\)</span> 个输出的传递关系；当 <span class="arithmatex">\(i \neq j\)</span> 时 <span class="arithmatex">\(W_{ij}(s) \neq 0\)</span> 即表示<strong>通道间存在耦合</strong>。</p>
+\]</div>
+<p>其中 <span class="arithmatex">\(W_{ij}(s)\)</span> 表示第 <span class="arithmatex">\(j\)</span> 个输入对第 <span class="arithmatex">\(i\)</span> 个输出的传递关系；当 <span class="arithmatex">\(i \neq j\)</span> 时 <span class="arithmatex">\(W_{ij}(s) \neq 0\)</span> 即表示<strong>通道间存在耦合</strong>。</p>
 <div class="admonition note">
 <p class="admonition-title">补全证明：为什么同一系统做任意非奇异变换，传递函数阵绝对不变？</p>
-<p>把变换后的矩阵 <span class="arithmatex">\((\bar{A}, \bar{B}, \bar{C}, \bar{D})\)</span> 代入传递函数阵公式：
-[
+<p>把变换后的矩阵 <span class="arithmatex">\((\bar{A}, \bar{B}, \bar{C}, \bar{D})\)</span> 代入传递函数阵公式：</p>
+<div class="arithmatex">\[
 \begin{aligned}
-\bar{W}<em uy="uy">{uy}(s) &amp;= \bar{C}(sI - \bar{A})^{-1}\bar{B} + \bar{D} \
-&amp;= CT\bigl(s T^{-1}IT - T<sup -1="-1">{-1}AT\bigr)</sup>B + D \
-&amp;= CT\bigl[T^{-1}(sI - A)T\bigr]}T^{-1<sup -1="-1">{-1}T</sup>B + D
+\bar{W}_{uy}(s) &amp;= \bar{C}(sI - \bar{A})^{-1}\bar{B} + \bar{D} \\
+&amp;= CT\bigl(s T^{-1}IT - T^{-1}AT\bigr)^{-1}T^{-1}B + D \\
+&amp;= CT\bigl[T^{-1}(sI - A)T\bigr]^{-1}T^{-1}B + D
 \end{aligned}
-]
-利用矩阵乘积求逆的脱衣法则 <span class="arithmatex">\((XYZ)^{-1} = Z^{-1}Y^{-1}X^{-1}\)</span>：
-[
-\bigl[T^{-1}(sI - A)T\bigr]^{-1} = T^{-1}(sI - A)^{-1}(T<sup -1="-1">{-1})</sup>T
-]
-代回原式，前后两对 } = T^{-1}(sI - A)^{-1<span class="arithmatex">\(TT^{-1} = I\)</span> 全部消掉：
-[
-\bar{W}</em>}(s) = C \underbrace{(T T^{-1})<em I="I">{I}(sI - A)^{-1}\underbrace{(T T^{-1})}</em>(s)
-]
-} B + D = C(sI - A)^{-1}B + D = W_{uy<strong>证毕</strong>！这说明坐标变换只是“换个角度从内部看系统”，系统的外部输入-输出特性（传递函数阵）与矩阵特征值（极点）完全唯一。</p>
+\]</div>
+<p>利用矩阵乘积求逆的脱衣法则 <span class="arithmatex">\((XYZ)^{-1} = Z^{-1}Y^{-1}X^{-1}\)</span>：</p>
+<div class="arithmatex">\[
+\bigl[T^{-1}(sI - A)T\bigr]^{-1} = T^{-1}(sI - A)^{-1}(T^{-1})^{-1} = T^{-1}(sI - A)^{-1}T
+\]</div>
+<p>代回原式，前后两对 <span class="arithmatex">\(TT^{-1} = I\)</span> 全部消掉：</p>
+<div class="arithmatex">\[
+\bar{W}_{uy}(s) = C \underbrace{(T T^{-1})}_{I}(sI - A)^{-1}\underbrace{(T T^{-1})}_{I} B + D = C(sI - A)^{-1}B + D = W_{uy}(s)
+\]</div>
+<p><strong>证毕</strong>！这说明坐标变换只是“换个角度从内部看系统”，系统的外部输入-输出特性（传递函数阵）与矩阵特征值（极点）完全唯一。</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">大师进阶：Kalman 能控/能观性秩判据与最小实现（零极点对消隐藏不稳定模态反例）</p>
+<p>本节开头说过“遇到内部隐藏不稳定模态（零极点对消）时，传递函数就管不过来了”。胡寿松《自动控制原理》用 <strong>Kalman 能控性、能观性与最小实现定理</strong>把这层窗户纸彻底捅破。</p>
+<p><strong>1. Kalman 秩判据（判断输入/输出能否触达全部内部状态）</strong></p>
+<p>对于 <span class="arithmatex">\(n\)</span> 阶线性定常系统 <span class="arithmatex">\(\dot{x} = Ax + Bu,\; y = Cx + Du\)</span>（<span class="arithmatex">\(x\in\mathbb{R}^n,\; u\in\mathbb{R}^r,\; y\in\mathbb{R}^m\)</span>）：</p>
+<ul>
+<li>
+<p><strong>能控性秩判据</strong>：构造 <span class="arithmatex">\(n \times (nr)\)</span> 阶能控性矩阵 <span class="arithmatex">\(Q_c\)</span>，输入 <span class="arithmatex">\(u\)</span> 能支配全部 <span class="arithmatex">\(n\)</span> 个状态的充要条件是满行秩：</p>
+<div class="arithmatex">\[
+Q_c = \begin{bmatrix} B &amp; AB &amp; A^2 B &amp; \cdots &amp; A^{n-1}B \end{bmatrix}, \qquad
+\operatorname{rank}(Q_c) = n \iff \text{系统完全能控}
+\]</div>
+</li>
+<li>
+<p><strong>能观性秩判据</strong>：构造 <span class="arithmatex">\((nm) \times n\)</span> 阶能观性矩阵 <span class="arithmatex">\(Q_o\)</span>，通过观测输出 <span class="arithmatex">\(y\)</span> 能反推出全部初态 <span class="arithmatex">\(x(0)\)</span> 的充要条件是满列秩：</p>
+<div class="arithmatex">\[
+Q_o = \begin{bmatrix} C \\ CA \\ CA^2 \\ \vdots \\ CA^{n-1} \end{bmatrix}, \qquad
+\operatorname{rank}(Q_o) = n \iff \text{系统完全能观}
+\]</div>
+</li>
+</ul>
+<p><strong>2. 最小实现定理（Minimal Realization）</strong></p>
+<p>对同一传递函数阵 <span class="arithmatex">\(W(s)\)</span>，所有满足 <span class="arithmatex">\(C(sI-A)^{-1}B+D = W(s)\)</span> 的状态空间实现中，<strong>状态维数 <span class="arithmatex">\(n\)</span> 最低的称为最小实现</strong>。Kalman 与 Gilbert 证明了充要条件：</p>
+<blockquote>
+<p><strong>状态空间实现 <span class="arithmatex">\((A, B, C, D)\)</span> 是最小实现 <span class="arithmatex">\(\iff\)</span> 该系统既完全能控，又完全能观（<span class="arithmatex">\(\operatorname{rank}(Q_c) = \operatorname{rank}(Q_o) = n\)</span>）。</strong></p>
+</blockquote>
+<p>反之，只要传递函数在计算时发生了<strong>零极点对消</strong>，就说明至少有一个状态模态<strong>要么不可控、要么不可观</strong>，被从外部视角“藏”起来了！</p>
+<p><strong>3. 经典数值反例：内部发散爆炸，外部传递函数却“岁月静好”</strong></p>
+<p>设前级滤波器 <span class="arithmatex">\(G_1(s) = \dfrac{s - 1}{s + 2} = 1 - \dfrac{3}{s+2}\)</span> 串联一个<strong>本身不稳定</strong>的被控对象 <span class="arithmatex">\(G_2(s) = \dfrac{1}{s - 1}\)</span>。单看外部传递函数，很多人会直接约分：</p>
+<div class="arithmatex">\[
+G(s) = G_1(s)G_2(s) = \frac{s - 1}{s + 2}\cdot\frac{1}{s - 1} = \frac{1}{s + 2}
+\]</div>
+<p>表面上看，总传递函数只有左半平面稳定极点 <span class="arithmatex">\(s = -2\)</span>（1 阶稳定最小实现 <span class="arithmatex">\(\dot{z} = -2z + u,\; y = z\)</span>）。但写出真实的 2 阶串联状态空间（令 <span class="arithmatex">\(x_1\)</span> 为 <span class="arithmatex">\(G_1\)</span> 内部状态、<span class="arithmatex">\(x_2\)</span> 为 <span class="arithmatex">\(G_2\)</span> 输出，中间信号 <span class="arithmatex">\(u_2 = -3x_1 + u\)</span>）：</p>
+<div class="arithmatex">\[
+\begin{bmatrix} \dot{x}_1 \\ \dot{x}_2 \end{bmatrix}
+=
+\underbrace{\begin{bmatrix} -2 &amp; 0 \\ -3 &amp; 1 \end{bmatrix}}_{A}
+\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}
++
+\underbrace{\begin{bmatrix} 1 \\ 1 \end{bmatrix}}_{B} u,
+\qquad
+y = \underbrace{\begin{bmatrix} 0 &amp; 1 \end{bmatrix}}_{C} x
+\]</div>
+<p>用矩阵代数检验全部内部真相：</p>
+<ol>
+<li><strong>内部特征值（极点）</strong>：<span class="arithmatex">\(\det(sI - A) = (s+2)(s-1) = 0 \implies \lambda_1 = -2,\; \lambda_2 = +1\)</span>（存在正实部<strong>不稳定模态 <span class="arithmatex">\(\mathrm{e}^{+t}\)</span></strong>！）。</li>
+<li>
+<p><strong>反算传递函数验证</strong>：</p>
+<div class="arithmatex">\[
+C(sI-A)^{-1}B = \frac{1}{(s+2)(s-1)}\begin{bmatrix} 0 &amp; 1 \end{bmatrix}\begin{bmatrix} s-1 &amp; 0 \\ -3 &amp; s+2 \end{bmatrix}\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \frac{s - 1}{(s+2)(s-1)} = \frac{1}{s + 2}
+\]</div>
+<p>确实在代数上完美约分，把极点 <span class="arithmatex">\(s = +1\)</span> 消掉了！</p>
+</li>
+<li>
+<p><strong>用 Kalman 秩判据揪出病灶</strong>：</p>
+<div class="arithmatex">\[
+AB = \begin{bmatrix} -2 &amp; 0 \\ -3 &amp; 1 \end{bmatrix}\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} -2 \\ -2 \end{bmatrix}
+\implies
+Q_c = \begin{bmatrix} 1 &amp; -2 \\ 1 &amp; -2 \end{bmatrix}, \quad \operatorname{rank}(Q_c) = 1 &lt; 2\;\text{（不完全能控！）}
+\]</div>
+<div class="arithmatex">\[
+CA = \begin{bmatrix} -3 &amp; 1 \end{bmatrix}
+\implies
+Q_o = \begin{bmatrix} 0 &amp; 1 \\ -3 &amp; 1 \end{bmatrix}, \quad \det(Q_o) = 3 \neq 0 \implies \operatorname{rank}(Q_o) = 2\;\text{（完全能观）}
+\]</div>
+</li>
+</ol>
+<p><strong>物理后果</strong>：只要后级对象有哪怕一丝微小的初始扰动 <span class="arithmatex">\(x_2(0) = \epsilon \neq 0\)</span>，输出就会按 <span class="arithmatex">\(\epsilon\mathrm{e}^{+t} \to \infty\)</span> 指数发散，而你的控制器 <span class="arithmatex">\(u(t)\)</span> 对这个不稳定模态<strong>完全无能为力</strong>（它不可控！）；若把两者串联顺序反过来（<span class="arithmatex">\(G_2 \to G_1\)</span>），则会变成 <span class="arithmatex">\(\operatorname{rank}(Q_c)=2,\;\operatorname{rank}(Q_o)=1\)</span>——不稳定模态可被 <span class="arithmatex">\(u\)</span> 激励到爆炸，却在传感器 <span class="arithmatex">\(y\)</span> 上彻底隐身！</p>
+<p><strong>工程铁律</strong>：设计控制器或做模型简化时，<strong>严禁用右半平面零点去对消右半平面不稳定极点</strong>；这种系统“输入-输出（BIBO）看似稳定，内部却必发散”。只有确认被对消模态位于左半平面（渐近稳定）时，才能放心使用低阶最小实现。</p>
 </div>
 <h2 id="坑与陷阱">坑与陷阱<a class="headerlink" href="#坑与陷阱" title="Permanent link">#</a></h2>
 <div class="admonition danger">
@@ -7062,6 +7297,9 @@ W_{m1}(s) &amp; W_{m2}(s) &amp; \cdots &amp; W_{mr}(s)
 <li>试验测定法含<strong>阶跃法（切线法 / Smith 两点法）、频域正弦扫频、统计相关法（PRBS 抗噪辨识 <span class="arithmatex">\(g(\tau)\)</span>）</strong>。</li>
 <li>状态空间核心是用独立储能元件挑出最小状态变量集；状态实现不唯一（能控标准型最常用），可通过非奇异线性变换 <span class="arithmatex">\(x=Tz\)</span> 任意转换坐标。</li>
 <li><strong>无论内部状态怎么变换，同一个系统的传递函数阵 <span class="arithmatex">\(W(s) = C(sI-A)^{-1}B+D\)</span> 严格唯一不变。</strong></li>
+<li><strong>过程可控性比 <span class="arithmatex">\(\tau/T\)</span></strong> 超过 <span class="arithmatex">\(1.0\)</span> 后常规 PID 极难整定；<strong>Smith 预估器</strong>在模型精确匹配时能将 <span class="arithmatex">\(\mathrm{e}^{-\tau s}\)</span> 从闭环特征方程中彻底消去。</li>
+<li>离散 <strong>ARX 最小二乘</strong>解为 <span class="arithmatex">\(\hat{\theta} = (\Phi^T\Phi)^{-1}\Phi^T Y\)</span>，其存在良态解的充要前提是输入满足<strong>持续激励（PE）条件</strong>——这正是工业现场注入安全小幅 <strong>PRBS/M 序列</strong>的数学原因。</li>
+<li><strong>最小实现 <span class="arithmatex">\(\iff\)</span> 完全能控且完全能观</strong>（<span class="arithmatex">\(\operatorname{rank}(Q_c)=\operatorname{rank}(Q_o)=n\)</span>）；工程上绝不允许用右半平面零点对消不稳定极点。</li>
 </ol>
 <h2 id="术语速查">术语速查<a class="headerlink" href="#术语速查" title="Permanent link">#</a></h2>
 <table>
@@ -7094,9 +7332,19 @@ W_{m1}(s) &amp; W_{m2}(s) &amp; \cdots &amp; W_{mr}(s)
 <td style="text-align: left;">物料传输或检测滞后导致的纯时间平移环节 <span class="arithmatex">\(\mathrm{e}^{-\tau s}\)</span></td>
 </tr>
 <tr>
+<td style="text-align: left;">Smith Predictor</td>
+<td style="text-align: left;">Smith 预估器</td>
+<td style="text-align: left;">利用内部无迟延/带迟延模型合成补偿信号、消去特征方程迟延项的控制器</td>
+</tr>
+<tr>
 <td style="text-align: left;">System Identification</td>
 <td style="text-align: left;">系统辨识</td>
 <td style="text-align: left;">利用激励测试与实测输入输出数据反推黑箱数学模型的方法</td>
+</tr>
+<tr>
+<td style="text-align: left;">Persistent Excitation (PE)</td>
+<td style="text-align: left;">持续激励条件</td>
+<td style="text-align: left;">保证信息矩阵 <span class="arithmatex">\(\Phi^T\Phi\)</span> 严格正定、使最小二乘参数估计唯一收敛的输入丰富度要求</td>
 </tr>
 <tr>
 <td style="text-align: left;">PRBS (Pseudo-Random Binary Sequence)</td>
@@ -7109,6 +7357,11 @@ W_{m1}(s) &amp; W_{m2}(s) &amp; \cdots &amp; W_{mr}(s)
 <td style="text-align: left;">由外部传递函数或微分方程反推内部状态空间表达式的过程</td>
 </tr>
 <tr>
+<td style="text-align: left;">Minimal Realization</td>
+<td style="text-align: left;">最小实现</td>
+<td style="text-align: left;">状态维数最低的实现，等价于系统既完全能控又完全能观</td>
+</tr>
+<tr>
 <td style="text-align: left;">Similarity Transformation</td>
 <td style="text-align: left;">相似（坐标）变换</td>
 <td style="text-align: left;">通过可逆矩阵 <span class="arithmatex">\(x=Tz\)</span> 切换状态坐标系而不改变系统外部特征的变换</td>
@@ -7118,18 +7371,12 @@ W_{m1}(s) &amp; W_{m2}(s) &amp; \cdots &amp; W_{mr}(s)
 <details class="question">
 <summary>自测：合上书你能答出这几个问题吗？</summary>
 <ol>
-<li>为什么在二阶系统里，两级串联 RC 电路的传递函数分母是 <span class="arithmatex">\(R_1 C_1 R_2 C_2 s^2 + (R_1 C_1 + R_2 C_2 + R_1 C_2)s + 1\)</span>，而无反压的双容水箱没有中间多出来的 <span class="arithmatex">\(R_1 C_2 s\)</span> 项？<blockquote>
-<p><strong>参考</strong>：RC 电路第二级的电流 <span class="arithmatex">\(I_2\)</span> 直接从第一级电容节点流走，存在能量耦合（负载效应）；双容水箱中上水箱出水自由落入下水箱，下水箱液位不会反向顶托上水箱的出水压头。</p>
-</blockquote>
-</li>
-<li>某测试曲线在 28.3% 处时间为 <span class="arithmatex">\(t_1 = 20\,\text{s}\)</span>，63.2% 处时间为 <span class="arithmatex">\(t_2 = 40\,\text{s}\)</span>，它的 FOPDT 模型时间常数 <span class="arithmatex">\(T\)</span> 和纯迟延 <span class="arithmatex">\(\tau\)</span> 分别是多少？<blockquote>
-<p><strong>参考</strong>：由 Smith 两点法公式，<span class="arithmatex">\(T = 1.5(40 - 20) = 30\,\text{s}\)</span>，<span class="arithmatex">\(\tau = 40 - 30 = 10\,\text{s}\)</span>。</p>
-</blockquote>
-</li>
-<li>一阶系统 <span class="arithmatex">\(G(s) = \frac{s+2}{s+1}\)</span> 能否写成没有 <span class="arithmatex">\(D\)</span> 矩阵（即 <span class="arithmatex">\(D=0\)</span>）的状态空间表达式？为什么？<blockquote>
-<p><strong>参考</strong>：不能。因为分子分母阶次相等（<span class="arithmatex">\(m=n=1\)</span>），做长除法拆出 <span class="arithmatex">\(1 + \frac{1}{s+1}\)</span>，常数项 <span class="arithmatex">\(1\)</span> 必然进入直接传递项 <span class="arithmatex">\(D = 1\)</span>。</p>
-</blockquote>
-</li>
+<li>为什么在二阶系统里，两级串联 RC 电路的传递函数分母是 <span class="arithmatex">\(R_1 C_1 R_2 C_2 s^2 + (R_1 C_1 + R_2 C_2 + R_1 C_2)s + 1\)</span>，而无反压的双容水箱没有中间多出来的 <span class="arithmatex">\(R_1 C_2 s\)</span> 项？
+    &gt; <strong>参考</strong>：RC 电路第二级的电流 <span class="arithmatex">\(I_2\)</span> 直接从第一级电容节点流走，存在能量耦合（负载效应）；双容水箱中上水箱出水自由落入下水箱，下水箱液位不会反向顶托上水箱的出水压头。</li>
+<li>某测试曲线在 28.3% 处时间为 <span class="arithmatex">\(t_1 = 20\,\text{s}\)</span>，63.2% 处时间为 <span class="arithmatex">\(t_2 = 40\,\text{s}\)</span>，它的 FOPDT 模型时间常数 <span class="arithmatex">\(T\)</span> 和纯迟延 <span class="arithmatex">\(\tau\)</span> 分别是多少？
+    &gt; <strong>参考</strong>：由 Smith 两点法公式，<span class="arithmatex">\(T = 1.5(40 - 20) = 30\,\text{s}\)</span>，<span class="arithmatex">\(\tau = 40 - 30 = 10\,\text{s}\)</span>。</li>
+<li>一阶系统 <span class="arithmatex">\(G(s) = \frac{s+2}{s+1}\)</span> 能否写成没有 <span class="arithmatex">\(D\)</span> 矩阵（即 <span class="arithmatex">\(D=0\)</span>）的状态空间表达式？为什么？
+    &gt; <strong>参考</strong>：不能。因为分子分母阶次相等（<span class="arithmatex">\(m=n=1\)</span>），做长除法拆出 <span class="arithmatex">\(1 + \frac{1}{s+1}\)</span>，常数项 <span class="arithmatex">\(1\)</span> 必然进入直接传递项 <span class="arithmatex">\(D = 1\)</span>。</li>
 </ol>
 </details>
 

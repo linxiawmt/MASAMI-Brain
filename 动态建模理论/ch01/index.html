@@ -6302,6 +6302,7 @@
         <div class="brkids">
           <span class="brleaf">新能源消纳与火电灵活性改造</span>
           <span class="brleaf">DCS 化不等于真实自动化</span>
+          <span class="brleaf">频域视角：大迟延对相角裕度的吞噬</span>
           <span class="brleaf">先进控制与智能大数据趋势</span>
         </div>
       </div>
@@ -6333,33 +6334,41 @@
 <h3 id="经典例题RC-电路的动态与静态特性方程">经典例题：RC 电路的动态与静态特性方程<a class="headerlink" href="#经典例题RC-电路的动态与静态特性方程" title="Permanent link">#</a></h3>
 <p>已知一阶 RC 串联电路，电阻为 <span class="arithmatex">\(R\)</span>，电容为 <span class="arithmatex">\(C\)</span>，输入电压为 <span class="arithmatex">\(u_1(t)\)</span>，输出电容电压为 <span class="arithmatex">\(u_c(t)\)</span>，试写出该电路的动态和静态特性方程。</p>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-1-1.png" />
-<em>图 1.1 一阶 RC 串联电路示意图（截自第一章课件第 10 页）</em></p>
+<em>图 1.1 一阶 RC 串联电路原理图及静态/动态阶跃响应对比（据第一章课件第 10 页重绘并拓展）</em></p>
 <div class="admonition note">
 <p class="admonition-title">补全背景：为什么电容必须用积分或微分描述？</p>
 <p>电阻只消耗能量，满足代数关系（欧姆定律 <span class="arithmatex">\(i = \Delta u / R\)</span>）；而<strong>电容是储能元件</strong>，极板上的电荷量 <span class="arithmatex">\(q(t) = C u_c(t)\)</span> 不能突变。电流是电荷对时间的变化率 <span class="arithmatex">\(i(t) = \frac{\mathrm{d}q}{\mathrm{d}t} = C\frac{\mathrm{d}u_c}{\mathrm{d}t}\)</span>，反过来积分就得到电容电压对历史电流的累积。只要系统里存在<strong>储能或蓄质元件</strong>（电容、电感、弹簧、质量块、水箱容积、锅炉金属蓄热），输入变了，输出就不可能瞬间跳到新值，必然出现“动态过程”。</p>
 </div>
 <p><strong>推导步骤</strong>：</p>
 <ol>
-<li><strong>列写电阻支路电流方程</strong>（欧姆定律）：
-   [
-   i(t) = \frac{u_1(t) - u_c(t)}{R}
-   ]</li>
-<li><strong>列写电容元件方程</strong>（假定零初始条件 <span class="arithmatex">\(u_c(0)=0\)</span>）：
-   [
-   u_c(t) = \frac{1}{C}\int_0^t i(\tau)\,\mathrm{d}\tau \quad \Longleftrightarrow \quad i(t) = C\frac{\mathrm{d}u_c(t)}{\mathrm{d}t}
-   ]</li>
-<li><strong>消去中间变量 <span class="arithmatex">\(i(t)\)</span></strong>，两式联立得：
-   [
-   C\frac{\mathrm{d}u_c(t)}{\mathrm{d}t} = \frac{u_1(t) - u_c(t)}{R}
-   ]
-   两边同乘 <span class="arithmatex">\(R\)</span> 并整理，得到 RC 电路的<strong>动态特性方程</strong>：
-   [
-   RC\frac{\mathrm{d}u_c(t)}{\mathrm{d}t} + u_c(t) = u_1(t)
-   ]</li>
-<li><strong>令所有时间导数为零</strong>（<span class="arithmatex">\(\frac{\mathrm{d}u_c}{\mathrm{d}t} = 0\)</span>），即得到系统稳态平衡后的<strong>静态特性方程</strong>：
-   [
-   u_c = u_1
-   ]</li>
+<li>
+<p><strong>列写电阻支路电流方程</strong>（欧姆定律）：</p>
+<div class="arithmatex">\[
+i(t) = \frac{u_1(t) - u_c(t)}{R}
+\]</div>
+</li>
+<li>
+<p><strong>列写电容元件方程</strong>（假定零初始条件 <span class="arithmatex">\(u_c(0)=0\)</span>）：</p>
+<div class="arithmatex">\[
+u_c(t) = \frac{1}{C}\int_0^t i(\tau)\,\mathrm{d}\tau \quad \Longleftrightarrow \quad i(t) = C\frac{\mathrm{d}u_c(t)}{\mathrm{d}t}
+\]</div>
+</li>
+<li>
+<p><strong>消去中间变量 <span class="arithmatex">\(i(t)\)</span></strong>，两式联立得：</p>
+<div class="arithmatex">\[
+C\frac{\mathrm{d}u_c(t)}{\mathrm{d}t} = \frac{u_1(t) - u_c(t)}{R}
+\]</div>
+<p>两边同乘 <span class="arithmatex">\(R\)</span> 并整理，得到 RC 电路的<strong>动态特性方程</strong>：</p>
+<div class="arithmatex">\[
+RC\frac{\mathrm{d}u_c(t)}{\mathrm{d}t} + u_c(t) = u_1(t)
+\]</div>
+</li>
+<li>
+<p><strong>令所有时间导数为零</strong>（<span class="arithmatex">\(\frac{\mathrm{d}u_c}{\mathrm{d}t} = 0\)</span>），即得到系统稳态平衡后的<strong>静态特性方程</strong>：</p>
+<div class="arithmatex">\[
+u_c = u_1
+\]</div>
+</li>
 </ol>
 <p>从这个极简例子你可以看出：<strong>静态模型只是动态模型在 <span class="arithmatex">\(\mathrm{d}/\mathrm{d}t = 0\)</span> 时的特例</strong>。如果只知道静态模型 <span class="arithmatex">\(u_c = u_1\)</span>，你只知道“最终电压会相等”，但完全不知道要等多久（时间常数 <span class="arithmatex">\(T = RC\)</span> 决定响应快慢），更不知道加了反馈控制后会振荡还是发散。</p>
 <h2 id="13-控制理论里的七种动态数学模型">1.3 控制理论里的七种动态数学模型<a class="headerlink" href="#13-控制理论里的七种动态数学模型" title="Permanent link">#</a></h2>
@@ -6374,26 +6383,34 @@
     FR --&gt;|"取对数坐标 20lg|Φ|"| BODE["7. Bode 图&lt;br/&gt;(对数幅频+相频曲线)"]</div>
 <p>逐个把定义和课件里的式子钉牢：</p>
 <ol>
-<li><strong>微分方程（时域）</strong>：描述 <span class="arithmatex">\(n\)</span> 阶线性定常系统的输入 <span class="arithmatex">\(r(t)\)</span> 与输出 <span class="arithmatex">\(c(t)\)</span> 关系：
-   [
-   a_n\frac{\mathrm{d}^n c(t)}{\mathrm{d}t^n} + a_{n-1}\frac{\mathrm{d}<sup n-1="n-1">{n-1}c(t)}{\mathrm{d}t</sup> + b_0 r(t)
-   ]}} + \dots + a_1\frac{\mathrm{d}c(t)}{\mathrm{d}t} + a_0 c(t) = b_m\frac{\mathrm{d}^m r(t)}{\mathrm{d}t^m} + \dots + b_1\frac{\mathrm{d}r(t)}{\mathrm{d}t</li>
-<li><strong>传递函数（复数域）</strong>：在零初始条件下取拉普拉斯变换，输出象函数与输入象函数之比（课件此处记作 <span class="arithmatex">\(W(s) = Y(s)/U(s)\)</span>，工程热工与后续章节也常记作 <span class="arithmatex">\(G(s)\)</span>，实际物理系统须满足 <span class="arithmatex">\(m \le n\)</span>）：
-   [
-   W(s) = \frac{Y(s)}{U(s)} = \frac{b_m s^m + b_{m-1} s^{m-1} + \dots + b_1 s + b_0}{s^n + a_{n-1} s^{n-1} + \dots + a_1 s + a_0}, \qquad m \le n
-   ]</li>
-<li><strong>状态空间表达式（现代控制）</strong>：用内部状态向量 <span class="arithmatex">\(x\)</span> 的一阶微分方程描述多输入多输出与内部耦合（课件第 11 页示例）：
-   [
-   \dot{x} = \begin{bmatrix} 1 &amp; 2 &amp; 0 \ 3 &amp; -1 &amp; 1 \ 0 &amp; 2 &amp; 0 \end{bmatrix} x + \begin{bmatrix} 2 \ 1 \ 1 \end{bmatrix} u, \qquad y = \begin{bmatrix} 0 &amp; 0 &amp; 1 \end{bmatrix} x
-   ]</li>
-<li><strong>频率特性（频域）</strong>：将传递函数里的 <span class="arithmatex">\(s\)</span> 替换为 <span class="arithmatex">\(\mathrm{j}\omega\)</span>，描述系统对正弦输入信号的稳态放大倍数和相移（课件记作 <span class="arithmatex">\(\Phi(\mathrm{j}\omega)\)</span>）：
-   [
-   \Phi(\mathrm{j}\omega) = |\Phi(\mathrm{j}\omega)|\mathrm{e}^{\mathrm{j}\varphi(\omega)} = A(\omega)\mathrm{e}^{\mathrm{j}\varphi(\omega)} = U(\omega) + \mathrm{j}V(\omega)
-   ]
-   其中实频特性 <span class="arithmatex">\(U(\omega) = A(\omega)\cos\varphi(\omega)\)</span>、虚频特性 <span class="arithmatex">\(V(\omega) = A(\omega)\sin\varphi(\omega)\)</span>、幅频特性 <span class="arithmatex">\(A(\omega) = \sqrt{U^2(\omega) + V^2(\omega)}\)</span>、相频特性 <span class="arithmatex">\(\varphi(\omega) = \arctan\frac{V(\omega)}{U(\omega)}\)</span>。</li>
-<li><strong>方框图</strong>：把系统拆成若干典型环节，用带箭头的信号线和比较点表示因果流向（如课件第 12 页多回路反馈系统框图）。</li>
-<li><strong>响应曲线</strong>：给系统加典型激励（如单位阶跃 <span class="arithmatex">\(r(t)=1(t)\)</span>）后，输出 <span class="arithmatex">\(c(t)\)</span> 在时间轴上的直观波形（直接读出超调量、调节时间）。</li>
-<li><strong>Bode 图</strong>：以对数频率 <span class="arithmatex">\(\lg\omega\)</span> 为横轴，同时画对数幅频 <span class="arithmatex">\(L(\omega) = 20\lg A(\omega)\,\text{(dB)}\)</span> 和相频 <span class="arithmatex">\(\theta(\omega)\)</span>，乘除法变成加减法，一阶惯性环节在转折频率 <span class="arithmatex">\(\omega = 1/T\)</span> 后以 <span class="arithmatex">\(-20\,\text{dB/dec}\)</span> 斜率下降、相位滞后 <span class="arithmatex">\(-45^\circ\)</span>（高频趋近 <span class="arithmatex">\(-90^\circ\)</span>）。</li>
+<li>
+<p><strong>微分方程（时域）</strong>：描述 <span class="arithmatex">\(n\)</span> 阶线性定常系统的输入 <span class="arithmatex">\(r(t)\)</span> 与输出 <span class="arithmatex">\(c(t)\)</span> 关系：</p>
+<div class="arithmatex">\[
+a_n\frac{\mathrm{d}^n c(t)}{\mathrm{d}t^n} + a_{n-1}\frac{\mathrm{d}^{n-1}c(t)}{\mathrm{d}t^{n-1}} + \dots + a_1\frac{\mathrm{d}c(t)}{\mathrm{d}t} + a_0 c(t) = b_m\frac{\mathrm{d}^m r(t)}{\mathrm{d}t^m} + \dots + b_1\frac{\mathrm{d}r(t)}{\mathrm{d}t} + b_0 r(t)
+\]</div>
+</li>
+<li>
+<p><strong>传递函数（复数域）</strong>：在零初始条件下取拉普拉斯变换，输出象函数与输入象函数之比（课件此处记作 <span class="arithmatex">\(W(s) = Y(s)/U(s)\)</span>，工程热工与后续章节也常记作 <span class="arithmatex">\(G(s)\)</span>，实际物理系统须满足 <span class="arithmatex">\(m \le n\)</span>）：</p>
+<div class="arithmatex">\[
+W(s) = \frac{Y(s)}{U(s)} = \frac{b_m s^m + b_{m-1} s^{m-1} + \dots + b_1 s + b_0}{s^n + a_{n-1} s^{n-1} + \dots + a_1 s + a_0}, \qquad m \le n
+\]</div>
+</li>
+<li>
+<p><strong>状态空间表达式（现代控制）</strong>：用内部状态向量 <span class="arithmatex">\(x\)</span> 的一阶微分方程描述多输入多输出与内部耦合（课件第 11 页示例）：</p>
+<div class="arithmatex">\[
+\dot{x} = \begin{bmatrix} 1 &amp; 2 &amp; 0 \\ 3 &amp; -1 &amp; 1 \\ 0 &amp; 2 &amp; 0 \end{bmatrix} x + \begin{bmatrix} 2 \\ 1 \\ 1 \end{bmatrix} u, \qquad y = \begin{bmatrix} 0 &amp; 0 &amp; 1 \end{bmatrix} x
+\]</div>
+</li>
+<li>
+<p><strong>频率特性（频域）</strong>：将传递函数里的 <span class="arithmatex">\(s\)</span> 替换为 <span class="arithmatex">\(\mathrm{j}\omega\)</span>，描述系统对正弦输入信号的稳态放大倍数和相移（课件记作 <span class="arithmatex">\(\Phi(\mathrm{j}\omega)\)</span>）：</p>
+<div class="arithmatex">\[
+\Phi(\mathrm{j}\omega) = |\Phi(\mathrm{j}\omega)|\mathrm{e}^{\mathrm{j}\varphi(\omega)} = A(\omega)\mathrm{e}^{\mathrm{j}\varphi(\omega)} = U(\omega) + \mathrm{j}V(\omega)
+\]</div>
+<p>其中实频特性 <span class="arithmatex">\(U(\omega) = A(\omega)\cos\varphi(\omega)\)</span>、虚频特性 <span class="arithmatex">\(V(\omega) = A(\omega)\sin\varphi(\omega)\)</span>、幅频特性 <span class="arithmatex">\(A(\omega) = \sqrt{U^2(\omega) + V^2(\omega)}\)</span>、相频特性 <span class="arithmatex">\(\varphi(\omega) = \arctan\frac{V(\omega)}{U(\omega)}\)</span>。
+5. <strong>方框图</strong>：把系统拆成若干典型环节，用带箭头的信号线和比较点表示因果流向（如课件第 12 页多回路反馈系统框图）。
+6. <strong>响应曲线</strong>：给系统加典型激励（如单位阶跃 <span class="arithmatex">\(r(t)=1(t)\)</span>）后，输出 <span class="arithmatex">\(c(t)\)</span> 在时间轴上的直观波形（直接读出超调量、调节时间）。
+7. <strong>Bode 图</strong>：以对数频率 <span class="arithmatex">\(\lg\omega\)</span> 为横轴，同时画对数幅频 <span class="arithmatex">\(L(\omega) = 20\lg A(\omega)\,\text{(dB)}\)</span> 和相频 <span class="arithmatex">\(\theta(\omega)\)</span>，乘除法变成加减法，一阶惯性环节在转折频率 <span class="arithmatex">\(\omega = 1/T\)</span> 后以 <span class="arithmatex">\(-20\,\text{dB/dec}\)</span> 斜率下降、相位滞后 <span class="arithmatex">\(-45^\circ\)</span>（高频趋近 <span class="arithmatex">\(-90^\circ\)</span>）。</p>
+</li>
 </ol>
 <h2 id="14-为什么要学这门课火电灵活性与流程工业的真实痛点">1.4 为什么要学这门课：火电灵活性与流程工业的真实痛点<a class="headerlink" href="#14-为什么要学这门课火电灵活性与流程工业的真实痛点" title="Permanent link">#</a></h2>
 <p>把目光拉回到这门课面向的能源与电力工程现场（课件第 13～16 页），你会明白为什么“建模”比“背算法”更值钱：</p>
@@ -6442,6 +6459,27 @@
 <li><strong>中国流程工业的真实自动化率 &lt; 20%</strong>。</li>
 </ul>
 <p>原因不在硬件，而在<strong>对象特性没摸清、模型没建准、耦合与大迟延没有用先进控制解开</strong>。一旦通过动态建模掌握了对象的真实“脾气”，在可靠底层回路的基础上引入前馈、串级和<strong>模型预测控制（MPC）</strong>，才能把自动投入率拉上去，实现实打实的节能降耗与减排。</p>
+<div class="admonition tip">
+<p class="admonition-title">大师进阶：从频域相位滞后看为什么“大迟延”会让常规 PID 集体趴窝</p>
+<p>工业现场为什么一遇到长管道输送或煤粉制粉延迟，PID 回路就只能切“手动”？用本节刚学过的<strong>频率特性</strong>就能一眼算透。</p>
+<p>设无迟延对象与控制器组成的理想开环传函为 <span class="arithmatex">\(L_0(\mathrm{j}\omega) = G_c(\mathrm{j}\omega)G_0(\mathrm{j}\omega)\)</span>，其穿越频率（幅值降到 <span class="arithmatex">\(1\)</span>、即 <span class="arithmatex">\(0\,\text{dB}\)</span> 处的频率）为 <span class="arithmatex">\(\omega_c\)</span>，原相角裕度为 <span class="arithmatex">\(\gamma_0 = 180^\circ + \angle L_0(\mathrm{j}\omega_c)\)</span>。现在串入物理传输纯迟延 <span class="arithmatex">\(\tau\)</span>（拉氏域因子 <span class="arithmatex">\(\mathrm{e}^{-\tau s}\)</span>），令 <span class="arithmatex">\(s = \mathrm{j}\omega\)</span>：</p>
+<div class="arithmatex">\[
+\mathrm{e}^{-\mathrm{j}\omega\tau} = \cos(\omega\tau) - \mathrm{j}\sin(\omega\tau)
+\implies
+\bigl|\mathrm{e}^{-\mathrm{j}\omega\tau}\bigr| \equiv 1, \qquad
+\angle\,\mathrm{e}^{-\mathrm{j}\omega\tau} = -\omega\tau\;\text{(rad)} = -\frac{180^\circ}{\pi}\omega\tau
+\]</div>
+<p>你看这里藏着一个致命的非最小相位特性：</p>
+<ol>
+<li><strong>幅频纹丝不动</strong>：纯迟延不提供任何高频衰减（增益恒为 <span class="arithmatex">\(1\)</span>），所以开环穿越频率 <span class="arithmatex">\(\omega_c\)</span> 根本压不下来；</li>
+<li><strong>相频线性暴跌</strong>：滞后角 <span class="arithmatex">\(-\omega\tau\)</span> 随着频率线性往下掉（不是一阶惯性那样最多掉到 <span class="arithmatex">\(-90^\circ\)</span>，而是可以掉到 <span class="arithmatex">\(-180^\circ\)</span>、<span class="arithmatex">\(-360^\circ\)</span> 甚至无穷负！）。</li>
+</ol>
+<p>于是闭环真实相角裕度直接被啃掉一大块：</p>
+<div class="arithmatex">\[
+\gamma = \gamma_0 - \frac{180^\circ}{\pi}\omega_c \tau
+\]</div>
+<p>举个具体数字：一般常规整定希望 <span class="arithmatex">\(\gamma_0 \approx 45^\circ\)</span>（<span class="arithmatex">\(\pi/4\,\text{rad}\)</span>），这意味着只要<strong>无量纲延迟 <span class="arithmatex">\(\omega_c \tau \ge \pi/4 \approx 0.785\)</span></strong>，相角裕度立刻跌穿零线（<span class="arithmatex">\(\gamma \le 0\)</span>），闭环就会剧烈振荡乃至发散！为了把回路稳住，现场热工只能被迫大幅调低 PID 比例增益 <span class="arithmatex">\(K_p\)</span>、人为压低 <span class="arithmatex">\(\omega_c\)</span>，结果是调节慢如蜗牛；一旦负荷快爬坡或煤质突跳，操作员嫌自动太慢直接拍成“手动”。这就是第 2 章即将引入 <strong><span class="arithmatex">\(\tau/T\)</span> 可控性判据与 Smith 预估器</strong>的物理根源。</p>
+</div>
 <h2 id="坑与陷阱">坑与陷阱<a class="headerlink" href="#坑与陷阱" title="Permanent link">#</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">避坑指南：第 1 章最容易混淆的 5 个概念</p>
@@ -6512,14 +6550,10 @@
 <details class="question">
 <summary>自测：合上书你能答出这几个问题吗？</summary>
 <ol>
-<li>为什么在 RC 电路中“消去中间变量 <span class="arithmatex">\(i\)</span>”后会出现一阶导数项，如果把电阻换成一根超导导线（<span class="arithmatex">\(R \to 0\)</span>）会发生什么物理现象？<blockquote>
-<p><strong>参考</strong>：因为电容电流与电压变化率成正比 <span class="arithmatex">\(i = C\dot{u}_c\)</span>，而电阻压降取决于 <span class="arithmatex">\(i\)</span>；当 <span class="arithmatex">\(R \to 0\)</span> 时时间常数 <span class="arithmatex">\(T=RC \to 0\)</span>，理论上电流瞬间无穷大、电容电压瞬时跟随输入（模型退化为静态比例环节，物理上是不允许的冲击）。</p>
-</blockquote>
-</li>
-<li>某电厂已经用上了最先进的 DCS，画面全数字显示、鼠标就能开关所有阀门，为什么专家仍说它的“真实自动化率不到 20%”？<blockquote>
-<p><strong>参考</strong>：因为大量 PID 回路因参数失配、强耦合或大迟延而长期处于“手动”状态由人工盯盘操作，或虽投自动但剧烈振荡；DCS 只实现了监控和远程手操，并未实现基于模型的稳定自动闭环控制。</p>
-</blockquote>
-</li>
+<li>为什么在 RC 电路中“消去中间变量 <span class="arithmatex">\(i\)</span>”后会出现一阶导数项，如果把电阻换成一根超导导线（<span class="arithmatex">\(R \to 0\)</span>）会发生什么物理现象？
+    &gt; <strong>参考</strong>：因为电容电流与电压变化率成正比 <span class="arithmatex">\(i = C\dot{u}_c\)</span>，而电阻压降取决于 <span class="arithmatex">\(i\)</span>；当 <span class="arithmatex">\(R \to 0\)</span> 时时间常数 <span class="arithmatex">\(T=RC \to 0\)</span>，理论上电流瞬间无穷大、电容电压瞬时跟随输入（模型退化为静态比例环节，物理上是不允许的冲击）。</li>
+<li>某电厂已经用上了最先进的 DCS，画面全数字显示、鼠标就能开关所有阀门，为什么专家仍说它的“真实自动化率不到 20%”？
+    &gt; <strong>参考</strong>：因为大量 PID 回路因参数失配、强耦合或大迟延而长期处于“手动”状态由人工盯盘操作，或虽投自动但剧烈振荡；DCS 只实现了监控和远程手操，并未实现基于模型的稳定自动闭环控制。</li>
 </ol>
 </details>
 
