@@ -4884,10 +4884,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-保命神技交叉限幅Cross-Limiting逻辑" class="md-nav__link">
+  <a href="#2-安全控制逻辑交叉限幅Cross-Limiting" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 保命神技：交叉限幅（Cross-Limiting）逻辑
+        2. 安全控制逻辑：交叉限幅（Cross-Limiting）
       
     </span>
   </a>
@@ -6335,10 +6335,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-保命神技交叉限幅Cross-Limiting逻辑" class="md-nav__link">
+  <a href="#2-安全控制逻辑交叉限幅Cross-Limiting" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 保命神技：交叉限幅（Cross-Limiting）逻辑
+        2. 安全控制逻辑：交叉限幅（Cross-Limiting）
       
     </span>
   </a>
@@ -6405,7 +6405,7 @@
 
 <h1 id="第-6-章-火电机组燃烧自动控制系统">第 6 章 火电机组燃烧自动控制系统<a class="headerlink" href="#第-6-章-火电机组燃烧自动控制系统" title="Permanent link">#</a></h1>
 <blockquote>
-<p><strong>本章解决</strong>：第四章课件里推导最密集、也是最多同学被一连串 <span class="arithmatex">\(C_K, C_m, R_{sh}, R_T\)</span> 符号绕晕的一节——<strong>锅炉燃烧与主蒸汽压力对象建模及控制</strong>。先把燃烧系统的 <span class="arithmatex">\(3\times 3\)</span> 强耦合全局摆清楚；接着沿着“燃料→蒸发→过热器与管道→汽轮机”把汽压对象的四环节方框图彻底打通，并<strong>逐行重推三大扰动工况下的全部传递函数</strong>（顺手揪出课件第 56 页和第 62 页两处隐蔽笔误）；最后补齐课件略过的氧量、炉膛负压机理以及保命用的**“交叉限幅（加燃料先加风、减燃料先减油）”**燃烧控制逻辑。</p>
+<p><strong>本章解决</strong>：第四章课件里推导比较密集、也容易被一连串 <span class="arithmatex">\(C_K, C_m, R_{sh}, R_T\)</span> 符号绕晕的一节——<strong>锅炉燃烧与主蒸汽压力对象建模及控制</strong>。先把燃烧系统的 <span class="arithmatex">\(3\times 3\)</span> 强耦合关系梳理清楚，再沿着“燃料→蒸发→过热器与管道→汽轮机”把汽压对象的四环节方框图接起来，<strong>逐行推导出三大扰动工况下的全部传递函数</strong>（同时修正课件第 56 页和第 62 页两处笔误），最后补齐课件略过的氧量、炉膛负压动态特性以及工程里保证风煤配比安全的**“交叉限幅（加燃料先加风、减燃料先减油）”**燃烧控制逻辑。</p>
 </blockquote>
 <h2 id="60-本章导图">6.0 本章导图<a class="headerlink" href="#60-本章导图" title="Permanent link">#</a></h2>
 <div class="brtree">
@@ -6419,7 +6419,7 @@
         <div class="brkids">
           <span class="brleaf">调节量：燃料 B / 送风 V / 引风 G</span>
           <span class="brleaf">被调量：汽压 pT / 过剩空气 α(O2) / 负压 Sl</span>
-          <span class="brleaf">大师进阶：3×3 燃烧系统静态解耦矩阵</span>
+          <span class="brleaf">拓展：3×3 燃烧系统静态解耦矩阵</span>
         </div>
       </div>
       <div class="brrow">
@@ -6430,7 +6430,7 @@
           <span class="brleaf">蒸发部分：蓄热系数 CK 与纯积分</span>
           <span class="brleaf">蒸汽输出：过热器阻力 Rsh + 管道容积 Cm</span>
           <span class="brleaf">汽轮机部分：流通阻力 RT + 调门 KT</span>
-          <span class="brleaf">大师进阶：直吹式 vs 储仓式 / 热量信号 Qr</span>
+          <span class="brleaf">拓展：直吹式 vs 储仓式 / 热量信号 Qr</span>
         </div>
       </div>
       <div class="brrow">
@@ -6465,9 +6465,9 @@
 <li><strong>送风量 <span class="arithmatex">\(V\)</span> <span class="arithmatex">\(\longleftrightarrow\)</span> 烟气含氧量 <span class="arithmatex">\(\text{O}_2\)</span>（或过剩空气系数 <span class="arithmatex">\(\alpha\)</span>）</strong>：衡量风煤比是否合适（风太少燃料未燃尽冒黑烟甚至爆燃，风太多排烟热损失与 <span class="arithmatex">\(\text{NO}_x\)</span> 生成飙升）；</li>
 <li><strong>引风量 <span class="arithmatex">\(G\)</span> <span class="arithmatex">\(\longleftrightarrow\)</span> 炉膛负压 <span class="arithmatex">\(S_l\)</span></strong>：衡量送入风量与引出烟气量是否平衡（维持微负压 <span class="arithmatex">\(-20\sim -50\,\text{Pa}\)</span>，防止正压喷火伤人或过负压漏冷风降效率）。</li>
 </ol>
-<p>看图 6.1 中间密集交叉的连线——改一下燃料量 <span class="arithmatex">\(B\)</span>，不仅汽压 <span class="arithmatex">\(p_T\)</span> 变，烧掉的氧气变了（<span class="arithmatex">\(\alpha\)</span> 变），生成的烟气量也变了（<span class="arithmatex">\(S_l\)</span> 变）；改一下送风量 <span class="arithmatex">\(V\)</span>，不仅改变氧量和炉膛负压，甚至会改变火焰高度和辐射换热从而影响汽压！这是一个标准的 <strong>3 输入 3 输出强耦合 MIMO 对象</strong>。</p>
+<p>看图 6.1 中间密集交叉的连线——改变燃料量 <span class="arithmatex">\(B\)</span>，不仅汽压 <span class="arithmatex">\(p_T\)</span> 变，消耗的氧气（<span class="arithmatex">\(\alpha\)</span>）和生成的烟气量（<span class="arithmatex">\(S_l\)</span>）都会变；改变送风量 <span class="arithmatex">\(V\)</span>，除了影响氧量和炉膛负压，也会改变火焰位置和辐射换热从而影响汽压。这是一个典型的 <strong>3 输入 3 输出强耦合 MIMO 对象</strong>。</p>
 <div class="admonition tip">
-<p class="admonition-title">大师进阶：<span class="arithmatex">\(3\times 3\)</span> 燃烧系统的静态解耦矩阵思路（为什么前馈比值本质上就是三角解耦？）</p>
+<p class="admonition-title">拓展思考：<span class="arithmatex">\(3\times 3\)</span> 燃烧系统的静态解耦矩阵思路（为什么前馈比值本质上就是三角解耦？）</p>
 <p>把稳态工作点附近线性化的燃烧对象写成 <span class="arithmatex">\(3\times 3\)</span> 传递矩阵 <span class="arithmatex">\(\mathbf{y}(s) = \mathbf{G}(s)\mathbf{u}(s)\)</span>：</p>
 <div class="arithmatex">\[
 \begin{bmatrix} \Delta p_T(s) \\ \Delta \mathrm{O}_2(s) \\ \Delta S_l(s) \end{bmatrix}
@@ -6479,11 +6479,11 @@ G_{31}(s) &amp; G_{32}(s) &amp; G_{33}(s)
 \end{bmatrix}
 \begin{bmatrix} \Delta B(s) \\ \Delta V(s) \\ \Delta G(s) \end{bmatrix}
 \]</div>
-<p>抓住三个物理结构特征，这个满阵其实天然带**近似下三角（Lower-Triangular）**稀疏结构：
-- <strong>引风 <span class="arithmatex">\(G\)</span> 几乎不反向干扰汽压和氧量</strong>：在微负压工况下，引风机主要决定烟道抽吸压头，故稳态增益 <span class="arithmatex">\(K_{13} \approx 0,\; K_{23} \approx 0\)</span>；
-- <strong>送风 <span class="arithmatex">\(V\)</span> 对汽压 <span class="arithmatex">\(p_T\)</span> 的静态耦合远弱于燃料 <span class="arithmatex">\(B\)</span></strong>：合理过剩空气区间内 <span class="arithmatex">\(|K_{12}| \ll |K_{11}|\)</span>；
-- <strong>两对强烈单向耦合</strong>：多烧煤耗氧（<span class="arithmatex">\(K_{21} &lt; 0\)</span>）必须靠送风（<span class="arithmatex">\(K_{22} &gt; 0\)</span>）补足；多送风推高炉膛压力（<span class="arithmatex">\(K_{32} &gt; 0\)</span>）必须靠引风（<span class="arithmatex">\(K_{33} &lt; 0\)</span>）抽走。</p>
-<p>在稳态增益矩阵 <span class="arithmatex">\(\mathbf{K} = \mathbf{G}(0)\)</span> 前串入<strong>静态前馈解耦矩阵</strong> <span class="arithmatex">\(\mathbf{D}_0\)</span>（满足 <span class="arithmatex">\(\mathbf{K}\mathbf{D}_0 = \text{diag}(\lambda_1,\lambda_2,\lambda_3)\)</span> 或仅消去主强耦合非对角元）：</p>
+<p>结合燃烧过程的物理特征来看，这个矩阵具有**近似下三角（Lower-Triangular）**的稀疏结构：
+- <strong>引风 <span class="arithmatex">\(G\)</span> 几乎不反向干扰汽压和氧量</strong>：在微负压工况下，引风机主要决定烟道抽吸压头，因此稳态增益 <span class="arithmatex">\(K_{13} \approx 0,\; K_{23} \approx 0\)</span>；
+- <strong>送风 <span class="arithmatex">\(V\)</span> 对汽压 <span class="arithmatex">\(p_T\)</span> 的静态耦合明显弱于燃料 <span class="arithmatex">\(B\)</span></strong>：在合理过剩空气区间内，<span class="arithmatex">\(|K_{12}| \ll |K_{11}|\)</span>；
+- <strong>两对主要的单向耦合</strong>：多烧煤耗氧（<span class="arithmatex">\(K_{21} &lt; 0\)</span>）需要靠送风（<span class="arithmatex">\(K_{22} &gt; 0\)</span>）补足；多送风推高炉膛压力（<span class="arithmatex">\(K_{32} &gt; 0\)</span>）需要靠引风（<span class="arithmatex">\(K_{33} &lt; 0\)</span>）抽走。</p>
+<p>如果在稳态增益矩阵 <span class="arithmatex">\(\mathbf{K} = \mathbf{G}(0)\)</span> 前串入<strong>静态前馈解耦矩阵</strong> <span class="arithmatex">\(\mathbf{D}_0\)</span>（令 <span class="arithmatex">\(\mathbf{K}\mathbf{D}_0 = \text{diag}(\lambda_1,\lambda_2,\lambda_3)\)</span> 或消去主耦合非对角元）：</p>
 <div class="arithmatex">\[
 \mathbf{u} = \mathbf{D}_0 \mathbf{v}, \qquad
 \mathbf{D}_0 = \begin{bmatrix}
@@ -6492,7 +6492,7 @@ G_{31}(s) &amp; G_{32}(s) &amp; G_{33}(s)
 -\frac{K_{31}K_{22} - K_{32}K_{21}}{K_{33}K_{22}} &amp; -\frac{K_{32}}{K_{33}} &amp; 1
 \end{bmatrix}
 \]</div>
-<p>仔细对照 6.4 节即将出场的两套基本控制方案：<strong>燃料对送风的比值系数 <span class="arithmatex">\(K = -K_{21}/K_{22}\)</span></strong> 与 <strong>送风对引风的前馈函数 <span class="arithmatex">\(f(x) \approx -K_{32}/K_{33}\)</span></strong>，本质上正是这枚下三角静态解耦矩阵 <span class="arithmatex">\(\mathbf{D}_0\)</span> 的非对角元素！工程老前辈用“风煤比 + 送引风前馈”把一个 <span class="arithmatex">\(3\times 3\)</span> 强耦合网络生生砍成了三个近乎独立的单回路 PID。</p>
+<p>对照 6.4 节的两套基本控制方案就能看出来：<strong>燃料对送风的比值系数 <span class="arithmatex">\(K = -K_{21}/K_{22}\)</span></strong> 与 <strong>送风对引风的前馈函数 <span class="arithmatex">\(f(x) \approx -K_{32}/K_{33}\)</span></strong>，对应的正是这枚下三角静态解耦矩阵 <span class="arithmatex">\(\mathbf{D}_0\)</span> 的非对角元素。传统热工方案用“风煤比 + 送引风前馈”，实际上把一个 <span class="arithmatex">\(3\times 3\)</span> 强耦合对象拆成了三个近似独立的单回路 PID。</p>
 </div>
 <h2 id="62-汽压控制对象的四环节机理分解">6.2 汽压控制对象的四环节机理分解<a class="headerlink" href="#62-汽压控制对象的四环节机理分解" title="Permanent link">#</a></h2>
 <p>为了看清主蒸汽压力 <span class="arithmatex">\(p_T\)</span> 和汽包压力 <span class="arithmatex">\(p_d\)</span> 到底怎么随燃料和负荷变化，课件第 36～44 页把锅炉-汽机主通道拆成四段串联模型（所有变量均为相对稳态工作点的增量）：</p>
@@ -6504,8 +6504,8 @@ G_{31}(s) &amp; G_{32}(s) &amp; G_{33}(s)
 Q_B = B Q_d^y \mathrm{e}^{-\tau_B s} \quad \Longrightarrow \quad G_r(s) = \frac{Q_B(s)}{\mu_B(s)} = K_B Q_d^y \mathrm{e}^{-\tau_B s}
 \]</div>
 <div class="admonition tip">
-<p class="admonition-title">大师进阶：直吹式 vs 中间储仓式制粉系统的动态特性对比</p>
-<p>《热工控制系统》（边立秀等）和《热工自动控制系统》（李遵基）都特别强调：燃料通道里的 <span class="arithmatex">\(\tau_B\)</span> 与制粉惰性完全取决于电厂用哪种制粉系统，不能拿同一个时间常数硬套：</p>
+<p class="admonition-title">教材补充：直吹式 vs 中间储仓式制粉系统的动态特性对比</p>
+<p>《热工控制系统》（边立秀等）和《热工自动控制系统》（李遵基）都指出：燃料通道里的 <span class="arithmatex">\(\tau_B\)</span> 与制粉惰性取决于电厂采用的制粉系统类型，参数差别较大：</p>
 <table>
 <thead>
 <tr>
@@ -6555,28 +6555,28 @@ D_Q - D = D_z = C_K\frac{\mathrm{d}p_d}{\mathrm{d}t} \quad \Longrightarrow \quad
 \]</div>
 <p>其中 <span class="arithmatex">\(C_K\)</span> 称为<strong>锅炉蓄热系数（容量系数）</strong>——<span class="arithmatex">\(C_K\)</span> 越大，汽包和金属壁越“耐憋压”，是第 7 章协调控制借用锅炉蓄热的物理底座。</p>
 <div class="admonition tip">
-<p class="admonition-title">大师进阶：锅炉热量信号 <span class="arithmatex">\(Q_r = D + C_K\frac{\mathrm{d}p_d}{\mathrm{d}t}\)</span> 消除制粉大迟延与煤质波动的物理推导</p>
-<p>盯着上面刚写出的蒸发区物质与能量守恒方程：</p>
+<p class="admonition-title">延伸推导：锅炉热量信号 <span class="arithmatex">\(Q_r = D + C_K\frac{\mathrm{d}p_d}{\mathrm{d}t}\)</span> 消除制粉大迟延与煤质波动的物理推导</p>
+<p>从上面刚写出的蒸发区物质与能量守恒方程出发：</p>
 <div class="arithmatex">\[
 D_Q - D = C_K\frac{\mathrm{d}p_d}{\mathrm{d}t}
 \]</div>
-<p>只要把右边的 <span class="arithmatex">\(D\)</span> 移到等号右侧，你就立刻得到了国内《热工控制系统》教材里最核心的虚构传感器——<strong>锅炉热量信号（Heat Signal，记为 <span class="arithmatex">\(Q_r\)</span>）</strong>：</p>
+<p>把右边的 <span class="arithmatex">\(D\)</span> 移到等号右侧，就能得到国内《热工控制系统》教材里常用的软测量信号——<strong>锅炉热量信号（Heat Signal，记为 <span class="arithmatex">\(Q_r\)</span>）</strong>：</p>
 <div class="arithmatex">\[
 Q_r \triangleq D + C_K\frac{\mathrm{d}p_d}{\mathrm{d}t} = D_Q = K_Q Q_B
 \]</div>
-<p>**为什么这行移项代数堪称神来之笔？**对比三种燃料内环反馈信号：</p>
+<p>**为什么这一步移项能直接派上用场？**把三种常见的燃料内环反馈信号放在一起对比就清楚了：</p>
 <ol>
-<li><strong>如果只测给煤机转速（燃料量 <span class="arithmatex">\(B\)</span>）</strong>：煤的发热量 <span class="arithmatex">\(Q_d^y\)</span> 突然降了 15%（湿煤、劣质煤）或给煤机打滑断煤，<span class="arithmatex">\(B\)</span> 表计纹丝不动，燃料内环<strong>根本不知情</strong>，直到几十秒后主汽压暴跌才被动反应！</li>
-<li><strong>如果只测主蒸汽流量 <span class="arithmatex">\(D\)</span></strong>：汽轮机开大调门抢负荷时，<span class="arithmatex">\(D\)</span> 猛增，但这增加的是掏空锅筒蓄热的“假产汽”，炉膛火焰其实一点没旺。</li>
+<li><strong>只测给煤机转速（燃料量 <span class="arithmatex">\(B\)</span>）</strong>：煤的发热量 <span class="arithmatex">\(Q_d^y\)</span> 突然降低 15%（如湿煤、劣质煤）或给煤机打滑断煤时，<span class="arithmatex">\(B\)</span> 的测量值依然正常，燃料内环察觉不到变化，要等到主汽压明显下降后才会响应。</li>
+<li><strong>只测主蒸汽流量 <span class="arithmatex">\(D\)</span></strong>：汽轮机开大调门抢负荷时，<span class="arithmatex">\(D\)</span> 会增大，但这部分增加来自锅炉蓄热释放，并不代表炉膛放热量真的增加了。</li>
 <li>
-<p><strong>引入 <span class="arithmatex">\(Q_r = D + C_K\frac{\mathrm{d}p_d}{\mathrm{d}t}\)</span> 后发生了什么？</strong></p>
+<p><strong>引入 <span class="arithmatex">\(Q_r = D + C_K\frac{\mathrm{d}p_d}{\mathrm{d}t}\)</span> 后的作用</strong>：</p>
 <ul>
-<li><strong>对汽机侧扰动免疫</strong>：调门突开引起 <span class="arithmatex">\(D\)</span> 上升的同时，汽包压急剧下跌使 <span class="arithmatex">\(C_K\frac{\mathrm{d}p_d}{\mathrm{d}t}\)</span> 产生一个大小相等、符号相反的负向脉冲，<strong>两项动态抵消</strong>，<span class="arithmatex">\(Q_r \equiv D_Q\)</span> 只忠实反映<strong>炉膛实际有效放热量</strong>；</li>
-<li><strong>绕开蒸发容积大积分</strong>：直接用 <span class="arithmatex">\(Q_r\)</span> 作为燃料串级内环的被调量，等效于用微分环节 <span class="arithmatex">\(C_K s\)</span> <strong>抵消了蒸发环节的纯积分 <span class="arithmatex">\(\frac{1}{C_K s}\)</span></strong>——一旦煤质发热量波动或磨煤机堵煤导致 <span class="arithmatex">\(Q_B\)</span> 下降，<span class="arithmatex">\(Q_r\)</span> 无需等 <span class="arithmatex">\(p_T\)</span> 跌出大偏差就立刻检出，使燃料内环迅速把“烧进去的真实热量”稳住，大幅压缩制粉大迟延对主汽压的冲击！</li>
+<li><strong>对汽机侧扰动不敏感</strong>：调门突开引起 <span class="arithmatex">\(D\)</span> 上升的同时，汽包压力迅速下降使 <span class="arithmatex">\(C_K\frac{\mathrm{d}p_d}{\mathrm{d}t}\)</span> 产生一个大小相等、符号相反的负向变化，两项在动态上相互抵消，<span class="arithmatex">\(Q_r \equiv D_Q\)</span> 只反映炉膛的实际有效放热量；</li>
+<li><strong>抵消蒸发容积的纯积分</strong>：用 <span class="arithmatex">\(Q_r\)</span> 作为燃料串级内环的被调量，相当于用微分项 <span class="arithmatex">\(C_K s\)</span> 抵消了蒸发环节的积分环节 <span class="arithmatex">\(\frac{1}{C_K s}\)</span>。一旦煤质发热量波动或磨煤机堵煤导致 <span class="arithmatex">\(Q_B\)</span> 下降，<span class="arithmatex">\(Q_r\)</span> 不必等主汽压 <span class="arithmatex">\(p_T\)</span> 跌出较大偏差就能先一步检出，使燃料内环更快稳住入炉实际热量，减轻制粉迟延对主汽压的影响。</li>
 </ul>
 </li>
 <li>
-<p><strong>工程实现微调</strong>：纯微分 <span class="arithmatex">\(\frac{\mathrm{d}p_d}{\mathrm{d}t}\)</span> 会放大压力表白噪声，现场 DCS 统一改用实际微分环节 <span class="arithmatex">\(C_K \frac{s}{T_d s + 1} p_d\)</span>（典型滤波惯性 <span class="arithmatex">\(T_d \approx 10\sim 20\,\text{s}\)</span>），并在无法直测蒸发量 <span class="arithmatex">\(D\)</span> 时用<strong>汽轮机调节级压力 <span class="arithmatex">\(p_1\)</span></strong> 代替（这正是第 7 章 DEB 直接能量平衡的出发点！）。</p>
+<p><strong>工程实现微调</strong>：纯微分 <span class="arithmatex">\(\frac{\mathrm{d}p_d}{\mathrm{d}t}\)</span> 会放大压力测量噪声，现场 DCS 通常改用带滤波的实际微分环节 <span class="arithmatex">\(C_K \frac{s}{T_d s + 1} p_d\)</span>（典型滤波惯性 <span class="arithmatex">\(T_d \approx 10\sim 20\,\text{s}\)</span>），在无法直接测量蒸发量 <span class="arithmatex">\(D\)</span> 时常以<strong>汽轮机调节级压力 <span class="arithmatex">\(p_1\)</span></strong> 替代（这正是第 7 章 DEB 直接能量平衡的出发点）。</p>
 </li>
 </ol>
 </div>
@@ -6606,10 +6606,10 @@ D_T = \frac{1}{R_T}(p_T - p_c) + K_T \mu_T
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-6-3.png" />
 <em>图 6.3 锅炉-汽轮机汽压调节对象完整动态方框图（对应第四章课件第 44 页重绘）</em></p>
 <h2 id="63-三种核心扰动下的汽压传递函数全推导">6.3 三种核心扰动下的汽压传递函数全推导<a class="headerlink" href="#63-三种核心扰动下的汽压传递函数全推导" title="Permanent link">#</a></h2>
-<p>用图 6.3 的“总地图”分别考察三类边界条件，所有“有自平衡/无自平衡”“纯积分/一阶惯性/比例并联”结论全部自己从代数里长出来！</p>
+<p>用图 6.3 的整体框图分别给定三类边界条件，哪些情况有自平衡、哪些情况会出现积分或比例突跳，都可以直接从传递函数代数化简中推出来。</p>
 <hr />
 <h3 id="工况-1燃烧率-mu_B-扰动且汽轮机耗汽量-D_T-保持不变">工况 1：燃烧率 <span class="arithmatex">\(\mu_B\)</span> 扰动，且汽轮机耗汽量 <span class="arithmatex">\(D_T\)</span> 保持不变<a class="headerlink" href="#工况-1燃烧率-mu_B-扰动且汽轮机耗汽量-D_T-保持不变" title="Permanent link">#</a></h3>
-<p>把图 6.3 末尾的 <span class="arithmatex">\(D_T\)</span> 看成常数（<span class="arithmatex">\(\Delta D_T = 0\)</span>），此时汽轮机侧的 <span class="arithmatex">\(1/R_T\)</span> 与 <span class="arithmatex">\(\mu_T\)</span> 分支相当于彻底断开，变成一条带两重回环的纯前向链（记住 <span class="arithmatex">\(R_{gr} = R_{sh}\)</span>）。</p>
+<p>把图 6.3 末尾的 <span class="arithmatex">\(D_T\)</span> 看成常数（<span class="arithmatex">\(\Delta D_T = 0\)</span>），此时汽轮机侧的 <span class="arithmatex">\(1/R_T\)</span> 与 <span class="arithmatex">\(\mu_T\)</span> 分支相当于断开，系统简化为带两重回环的纯前向链（记住 <span class="arithmatex">\(R_{gr} = R_{sh}\)</span>）。</p>
 <ol>
 <li>
 <p><strong>主蒸汽压力 <span class="arithmatex">\(p_T(s)/\mu_B(s)\)</span></strong>：在 <span class="arithmatex">\(D_Q \to p_d \to D \to p_T\)</span> 中，反馈支路形成两级闭环化简，合并分子分母直接可得：</p>
@@ -6634,7 +6634,7 @@ G_{II}(s) = \frac{1/(C_K s)}{1 + G_I(s)\frac{1}{C_K s}} = \frac{1 + R_{sh}C_m s}
 </ol>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-6-4.png" />
 <em>图 6.4 燃烧率 <span class="arithmatex">\(\mu_B\)</span> 扰动且 <span class="arithmatex">\(D_T\)</span> 不变时汽压阶跃响应（基于机理传函计算，对应课件第 51 页）</em></p>
-<p><strong>物理结论</strong>：只要汽轮机耗汽量死死盯住不变，多烧的煤产生多余蒸汽无处可去，<strong>主汽压与汽包压都是带纯迟延 <span class="arithmatex">\(\tau_B\)</span> 的无自平衡积分对象</strong>（<span class="arithmatex">\(p_d\)</span> 始终比 <span class="arithmatex">\(p_T\)</span> 领前一个压差 <span class="arithmatex">\(\Delta p_1 = \Delta p_2\)</span>）。</p>
+<p><strong>物理结论</strong>：只要汽轮机耗汽量保持不变，多烧煤产生的多余蒸汽没有额外出路，<strong>主汽压与汽包压都是带纯迟延 <span class="arithmatex">\(\tau_B\)</span> 的无自平衡积分对象</strong>（<span class="arithmatex">\(p_d\)</span> 始终比 <span class="arithmatex">\(p_T\)</span> 领前一个压差 <span class="arithmatex">\(\Delta p_1 = \Delta p_2\)</span>）。</p>
 <hr />
 <h3 id="工况-2燃烧率-mu_B-扰动但汽轮机调门开度-mu_T-不变D_T-随气压自变">工况 2：燃烧率 <span class="arithmatex">\(\mu_B\)</span> 扰动，但汽轮机调门开度 <span class="arithmatex">\(\mu_T\)</span> 不变（<span class="arithmatex">\(D_T\)</span> 随气压自变）<a class="headerlink" href="#工况-2燃烧率-mu_B-扰动但汽轮机调门开度-mu_T-不变D_T-随气压自变" title="Permanent link">#</a></h3>
 <p>当 <span class="arithmatex">\(\Delta \mu_T = 0\)</span> 时，图 6.3 末尾通过 <span class="arithmatex">\(D_T = p_T / R_T\)</span> 多出一条到主蒸汽管节点的天然负反馈（<strong>气压升高会自动把更多蒸汽压进汽轮机泄压</strong>！）：</p>
@@ -6728,9 +6728,9 @@ G_3(s) = \frac{1/(C_K s)}{1 + G_2(s)\frac{1}{C_K s}} = \frac{R_{sh}R_T C_m s + R
 <h2 id="64-燃烧过程控制方案与交叉限幅逻辑">6.4 燃烧过程控制方案与“交叉限幅”逻辑<a class="headerlink" href="#64-燃烧过程控制方案与交叉限幅逻辑" title="Permanent link">#</a></h2>
 <div class="admonition note">
 <p class="admonition-title">补全背景：课件跳过的“氧量对象”和“炉膛负压对象”长什么样？</p>
-<p>第 70 页课件写了一句“氧量对象和炉膛负压对象特性简单，暂不做介绍”。为了后续做燃烧 Simulink 仿真不抓瞎，补全两者的物理规律：
-- <strong>烟气含氧量 <span class="arithmatex">\(\text{O}_2\)</span></strong>：主要由送风-燃料比 <span class="arithmatex">\(V/B\)</span> 决定，从风门/给煤变化到尾部烟道氧化锆测出氧量变化，具有典型<strong>带纯迟延的一阶惯性</strong>（时间常数通常 10～30 s）；氧量变送器在低负荷漏风大时偏高，工程上常配随负荷修正的氧量给定曲线。
-- <strong>炉膛负压 <span class="arithmatex">\(S_l\)</span></strong>：由送风量 <span class="arithmatex">\(V\)</span> 和引风量 <span class="arithmatex">\(G\)</span> 流量差在巨大炉膛容积内的气体蓄存决定，属于<strong>极快的一阶惯性环节</strong>（时间常数仅 <strong>1～3 s</strong>！几乎无延迟），引风量一增负压瞬间加深；所以通常在引风调节器前顺带加一条**“送风量前馈 <span class="arithmatex">\(f(x)\)</span>”**（送风刚动、引风同步跟进），防止炉膛爆燃或灭火！</p>
+<p>第 70 页课件提到“氧量对象和炉膛负压对象特性简单，暂不做介绍”。为了后续搭建燃烧仿真模型时参数有据可依，这里补全两者的基本特性：
+- <strong>烟气含氧量 <span class="arithmatex">\(\text{O}_2\)</span></strong>：主要由送风-燃料比 <span class="arithmatex">\(V/B\)</span> 决定，从风门或给煤变化到尾部烟道氧化锆测出氧量变化，具有典型<strong>带纯迟延的一阶惯性</strong>（时间常数通常为 10～30 s）；氧量变送器在低负荷漏风较大时测量值会偏高，工程上常配随负荷修正的氧量给定曲线。
+- <strong>炉膛负压 <span class="arithmatex">\(S_l\)</span></strong>：由送风量 <span class="arithmatex">\(V\)</span> 和引风量 <span class="arithmatex">\(G\)</span> 流量差在炉膛容积内的气体蓄存决定，属于<strong>极快的一阶惯性环节</strong>（时间常数通常仅 <strong>1～3 s</strong>，几乎无延迟），引风量一增负压就迅速加深；所以通常在引风调节器前加一条**“送风量前馈 <span class="arithmatex">\(f(x)\)</span>”**（送风刚动、引风同步跟进），防止炉膛压力大幅波动引发爆燃或灭火。</p>
 </div>
 <h3 id="1-两套燃烧系统基本控制方案">1. 两套燃烧系统基本控制方案<a class="headerlink" href="#1-两套燃烧系统基本控制方案" title="Permanent link">#</a></h3>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;">
@@ -6738,22 +6738,22 @@ G_3(s) = \frac{1/(C_K s)}{1 + G_2(s)\frac{1}{C_K s}} = \frac{R_{sh}R_T C_m s + R
   <div><img src="../../images/动态建模理论/fig-6-8b.png" alt="燃烧方案二" style="width:100%"><p style="text-align:center;font-size:0.85em"><em>(b) 基本方案二：热量/燃料串级 + 风量比值联动</em></p></div>
 </div>
 <p><em>图 6.8 锅炉燃烧过程两套基本控制方案（对应第四章课件第 73～74 页重绘）</em></p>
-<p>图 6.8 清晰地把三层控制搭在了一起：
-- <strong>汽压主调（PI）<strong>发出总热量/燃料需求指令 <span class="arithmatex">\(\sigma_p\)</span>，一方面走燃料副调（<span class="arithmatex">\(K\)</span> + 燃料调节器）控实测燃料量 <span class="arithmatex">\(B\)</span>（提前消除磨煤机给煤机自发扰动），另一方面直接前馈送往</strong>送风调节器</strong>，让送风和燃料按固定比值联动；
-- <strong>氧量调节器</strong>输出慢速微调信号 <span class="arithmatex">\(\sigma_{\text{O}_2}\)</span>，叠在送风调节器入口去修风煤比误差（煤质发热量变了、风门漏风了，靠氧量闭环拽回来）；
-- <strong>引风调节器</strong>盯着炉膛负压 <span class="arithmatex">\(S_l\)</span>，同时吃进<strong>送风量 <span class="arithmatex">\(V\)</span> 经 <span class="arithmatex">\(f(x)\)</span> 的前馈</strong>，保证送引风动态平衡。</p>
-<h3 id="2-保命神技交叉限幅Cross-Limiting逻辑">2. 保命神技：交叉限幅（Cross-Limiting）逻辑<a class="headerlink" href="#2-保命神技交叉限幅Cross-Limiting逻辑" title="Permanent link">#</a></h3>
+<p>图 6.8 把三层控制回路清晰地串联在了一起：
+- <strong>汽压主调（PI）<strong>发出总热量/燃料需求指令 <span class="arithmatex">\(\sigma_p\)</span>，一方面走燃料副调（<span class="arithmatex">\(K\)</span> + 燃料调节器）控实测燃料量 <span class="arithmatex">\(B\)</span>（提前消除磨煤机与给煤机自发扰动），另一方面直接前馈送往</strong>送风调节器</strong>，让送风和燃料按固定比值联动；
+- <strong>氧量调节器</strong>输出慢速微调信号 <span class="arithmatex">\(\sigma_{\text{O}_2}\)</span>，叠在送风调节器入口去修正风煤比误差（煤质发热量变了、风门漏风了，就靠氧量闭环把风量拉回设定范围）；
+- <strong>引风调节器</strong>维持炉膛负压 <span class="arithmatex">\(S_l\)</span>，同时引入<strong>送风量 <span class="arithmatex">\(V\)</span> 经 <span class="arithmatex">\(f(x)\)</span> 的前馈</strong>，保证送引风动态平衡。</p>
+<h3 id="2-安全控制逻辑交叉限幅Cross-Limiting">2. 安全控制逻辑：交叉限幅（Cross-Limiting）<a class="headerlink" href="#2-安全控制逻辑交叉限幅Cross-Limiting" title="Permanent link">#</a></h3>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-6-9.png" />
 <em>图 6.9 保证燃烧全程风量富裕的交叉限幅操作逻辑（对应第四章课件第 75 页重绘，原图标注为图 9-24）</em></p>
-<p>无论烧油还是烧煤粉，最恐怖的事故叫**“富燃料熄火/炉膛爆燃”**（燃料进去了氧气不够，未燃尽的可燃气体在高温炉膛积聚，一旦遇到火星或补风瞬间爆炸！）。所以工业界立下铁律：<strong>加负荷时先加风、后加燃料；减负荷时先减燃料、后减风</strong>。</p>
-<p>怎么用两个极其简单的选择器实现这条铁律？盯紧图 6.9 里的 <strong><code>&lt;</code>（低选器）</strong> 和 <strong><code>&gt;</code>（高选器）</strong>：</p>
+<p>无论燃油还是燃煤锅炉，燃烧控制最需要防范的事故叫**“富燃料熄火/炉膛爆燃”**（燃料进去了但氧气不够，未燃尽的可燃气体在高温炉膛内积聚，一旦遇到明火或突然补风极易爆燃）。因此工程上确立了一条安全准则：<strong>加负荷时先加风、后加燃料；减负荷时先减燃料、后减风</strong>。</p>
+<p>图 6.9 用两个结构简单的选择器实现了这条准则——<strong><code>&lt;</code>（低选器）</strong> 和 <strong><code>&gt;</code>（高选器）</strong>：</p>
 <ul>
-<li><strong>燃料调节器前放低选器 <code>&lt;</code></strong>：输入端一是主汽压指令 <span class="arithmatex">\(\sigma_p\)</span>，二是折算成等效可烧燃料的当前实测风量 <span class="arithmatex">\(V\)</span>。选两者较小值：<span class="arithmatex">\(\mu_{B,\text{sp}} = \min(\sigma_p, V)\)</span>。</li>
-<li><strong>升负荷时（<span class="arithmatex">\(\sigma_p\)</span> 猛增）</strong>：此时实际风量 <span class="arithmatex">\(V\)</span> 还没涨上去，低选器 <code>&lt;</code> 卡死在 <span class="arithmatex">\(V\)</span> 上——<strong>风门不开大、燃料指令绝对上不去（被迫等风先加）</strong>！</li>
-<li><strong>降负荷时（<span class="arithmatex">\(\sigma_p\)</span> 猛跌）</strong>：<span class="arithmatex">\(\sigma_p\)</span> 立刻比 <span class="arithmatex">\(V\)</span> 小，低选器立刻放行 <span class="arithmatex">\(\sigma_p\)</span>——<strong>燃料毫秒级先减下来</strong>！</li>
-<li><strong>送风调节器前放高选器 <code>&gt;</code></strong>：输入端一是主汽压指令 <span class="arithmatex">\(\sigma_p\)</span>，二是当前实测燃料量 <span class="arithmatex">\(B\)</span>。选两者较大值：<span class="arithmatex">\(\mu_{V,\text{sp}} = \max(\sigma_p, B)\)</span>。</li>
-<li><strong>升负荷时（<span class="arithmatex">\(\sigma_p\)</span> 猛增）</strong>：<span class="arithmatex">\(\sigma_p\)</span> 立刻比 <span class="arithmatex">\(B\)</span> 大，高选器放行 <span class="arithmatex">\(\sigma_p\)</span>——<strong>送风立刻抢跑先行</strong>！</li>
-<li><strong>降负荷时（<span class="arithmatex">\(\sigma_p\)</span> 猛跌）</strong>：此时实际燃料 <span class="arithmatex">\(B\)</span> 还没完全退完，高选器死死卡在 <span class="arithmatex">\(B\)</span> 上——<strong>燃料没真降下来之前，风量绝对不许减（被迫等燃料先减）</strong>！</li>
+<li><strong>燃料调节器前放低选器 <code>&lt;</code></strong>：输入端一是主汽压指令 <span class="arithmatex">\(\sigma_p\)</span>，二是折算成等效可烧燃料的当前实测风量 <span class="arithmatex">\(V\)</span>。取两者较小值：<span class="arithmatex">\(\mu_{B,\text{sp}} = \min(\sigma_p, V)\)</span>。</li>
+<li><strong>升负荷时（<span class="arithmatex">\(\sigma_p\)</span> 增大）</strong>：此时实际风量 <span class="arithmatex">\(V\)</span> 还没涨上去，低选器 <code>&lt;</code> 选出的是 <span class="arithmatex">\(V\)</span>——在风门开大之前，燃料指令不会提前往上走（先加风，后加燃料）；</li>
+<li><strong>降负荷时（<span class="arithmatex">\(\sigma_p\)</span> 减小）</strong>：<span class="arithmatex">\(\sigma_p\)</span> 立刻比 <span class="arithmatex">\(V\)</span> 小，低选器立刻放行 <span class="arithmatex">\(\sigma_p\)</span>——燃料指令先降下来。</li>
+<li><strong>送风调节器前放高选器 <code>&gt;</code></strong>：输入端一是主汽压指令 <span class="arithmatex">\(\sigma_p\)</span>，二是当前实测燃料量 <span class="arithmatex">\(B\)</span>。取两者较大值：<span class="arithmatex">\(\mu_{V,\text{sp}} = \max(\sigma_p, B)\)</span>。</li>
+<li><strong>升负荷时（<span class="arithmatex">\(\sigma_p\)</span> 增大）</strong>：<span class="arithmatex">\(\sigma_p\)</span> 立刻比 <span class="arithmatex">\(B\)</span> 大，高选器放行 <span class="arithmatex">\(\sigma_p\)</span>——送风立刻先行增加；</li>
+<li><strong>降负荷时（<span class="arithmatex">\(\sigma_p\)</span> 减小）</strong>：此时实际燃料 <span class="arithmatex">\(B\)</span> 还没降下来，高选器输出锁定在 <span class="arithmatex">\(B\)</span> 上——在燃料真正减小之前，风量不会提前下调（先减燃料，后减风）。</li>
 </ul>
 <h2 id="坑与陷阱">坑与陷阱<a class="headerlink" href="#坑与陷阱" title="Permanent link">#</a></h2>
 <div class="admonition danger">
@@ -6763,7 +6763,7 @@ G_3(s) = \frac{1/(C_K s)}{1 + G_2(s)\frac{1}{C_K s}} = \frac{R_{sh}R_T C_m s + R
 <li><strong>搞混工况 1（<span class="arithmatex">\(D_T\)</span> 不变）与工况 2（<span class="arithmatex">\(\mu_T\)</span> 不变）的物理边界</strong>：<span class="arithmatex">\(D_T\)</span> 不变意味着汽机流量卡死，锅炉无自平衡能力（纯积分）；<span class="arithmatex">\(\mu_T\)</span> 不变意味着高调门开度固定，气压高了能往汽轮机多送汽，系统变成<strong>有自平衡的一阶惯性</strong>！</li>
 <li><strong>直接套用课件第 56 页错行公式</strong>：推导 <span class="arithmatex">\(\frac{p_d(s)}{\mu_B(s)}\)</span> 时请以第 56 页第一行等式（或本章修正版）为准，别抄第二个带错误 <span class="arithmatex">\(C_K s\)</span> 因子的式子。</li>
 <li><strong>混淆 <span class="arithmatex">\(p_T\)</span> 与 <span class="arithmatex">\(p_d\)</span> 在 <span class="arithmatex">\(\mu_T\)</span> 扰动下的初瞬特征</strong>：开大汽机调门 <span class="arithmatex">\(\mu_T\)</span>，<strong>主汽压 <span class="arithmatex">\(p_T\)</span> 瞬间比例跳降</strong>，而汽包压 <span class="arithmatex">\(p_d\)</span> 因为被 <span class="arithmatex">\(R_{sh}\)</span> 隔开，平滑一阶下跌，没有突跳。</li>
-<li><strong>把交叉限幅的高选器 <code>&gt;</code> 和低选器 <code>&lt;</code> 装反</strong>：装反了就会变成“加燃料先闷炉、减负荷先抽风”，正好把安全逻辑反过来，极度危险！</li>
+<li><strong>把交叉限幅的高选器 <code>&gt;</code> 和低选器 <code>&lt;</code> 装反</strong>：装反了就会变成“加燃料先缺风、减负荷先抽风”，正好把安全逻辑颠倒，会带来严重安全隐患。</li>
 <li><strong>忽略炉膛负压的“送风前馈”</strong>：炉膛负压时间常数才 1～3 s，纯反馈根本来不及等风压憋起来再拉引风机，必须加送风前馈联动引风。</li>
 </ol>
 </div>
@@ -6773,7 +6773,7 @@ G_3(s) = \frac{1/(C_K s)}{1 + G_2(s)\frac{1}{C_K s}} = \frac{R_{sh}R_T C_m s + R
 <li>汽压对象可拆为<strong>燃烧纯迟延 + 蒸发蓄热 <span class="arithmatex">\(C_K\)</span> + 过热器流阻 <span class="arithmatex">\(R_{sh}\)</span>（与管道 <span class="arithmatex">\(C_m\approx 0\)</span>）+ 汽机流通阻 <span class="arithmatex">\(R_T\)</span></strong> 四环节。</li>
 <li>燃烧率扰动下：<span class="arithmatex">\(D_T\)</span> 恒定为<strong>带纯迟延的无自平衡积分对象</strong>，<span class="arithmatex">\(\mu_T\)</span> 恒定为<strong>带纯迟延的一阶惯性对象</strong>。</li>
 <li>汽机侧扰动下（忽略 <span class="arithmatex">\(C_m\)</span>）：<span class="arithmatex">\(\mu_T\)</span> 扰动使 <span class="arithmatex">\(p_T\)</span> 为<strong>比例+一阶惯性并联</strong>（<span class="arithmatex">\(p_d\)</span> 为一阶惯性）；<span class="arithmatex">\(D_T\)</span> 扰动使 <span class="arithmatex">\(p_T\)</span> 为<strong>比例+积分并联</strong>（<span class="arithmatex">\(p_d\)</span> 为纯积分）。</li>
-<li>燃烧控制通过<strong>氧量闭环修正风煤比</strong>、<strong>送风前馈稳负压</strong>，并用<strong>低选燃料 <code>&lt;</code> + 高选送风 <code>&gt;</code> 的交叉限幅</strong>硬性保证“加燃料先加风、减燃料先减油”。</li>
+<li>燃烧控制通过<strong>氧量闭环修正风煤比</strong>、<strong>送风前馈稳负压</strong>，并用<strong>低选燃料 <code>&lt;</code> + 高选送风 <code>&gt;</code> 的交叉限幅</strong>可靠保证“加燃料先加风、减燃料先减油”。</li>
 </ol>
 <h2 id="术语速查">术语速查<a class="headerlink" href="#术语速查" title="Permanent link">#</a></h2>
 <table>
@@ -6820,12 +6820,12 @@ G_3(s) = \frac{1/(C_K s)}{1 + G_2(s)\frac{1}{C_K s}} = \frac{R_{sh}R_T C_m s + R
 <details class="question">
 <summary>自测：合上书你能答出这几个问题吗？</summary>
 <ol>
-<li>在工况 3 中，为什么汽轮机调门 <span class="arithmatex">\(\mu_T\)</span> 突然开大时，机前主汽压 <span class="arithmatex">\(p_T\)</span> 会立刻瞬间跌落一个台阶 <span class="arithmatex">\(\Delta p_0\)</span>，而汽包压力 <span class="arithmatex">\(p_d\)</span> 在 <span class="arithmatex">\(t=0^+\)</span> 时还稳稳待在原地？<blockquote>
+<li>在工况 3 中，为什么汽轮机调门 <span class="arithmatex">\(\mu_T\)</span> 突然开大时，机前主汽压 <span class="arithmatex">\(p_T\)</span> 会立刻瞬间跌落一个台阶 <span class="arithmatex">\(\Delta p_0\)</span>，而汽包压力 <span class="arithmatex">\(p_d\)</span> 在 <span class="arithmatex">\(t=0^+\)</span> 时还保持在原位附近？<blockquote>
 <p><strong>参考</strong>：因为汽包和主汽管之间隔着过热器阻力 <span class="arithmatex">\(R_{sh}\)</span>，主汽压 <span class="arithmatex">\(p_T\)</span> 掉下的一瞬，压差靠 <span class="arithmatex">\(1/R_{sh}\)</span> 先从管道蓄容和汽包里拉流量，汽包自身存在蓄热积分惯性 <span class="arithmatex">\(1/(C_K s)\)</span>，压力不可能阶跃突跳。</p>
 </blockquote>
 </li>
-<li>某煤粉炉交叉限幅回路里，当负荷指令 <span class="arithmatex">\(\sigma_p\)</span> 突然下砸 20% 时，请问燃料调节器和送风调节器此刻各自的给定值分别由谁决定？<blockquote>
-<p><strong>参考</strong>：燃料侧低选器 <code>&lt;</code> 选 <span class="arithmatex">\(\min(\sigma_p, V) = \sigma_p\)</span>，燃料立即先行下调；送风侧高选器 <code>&gt;</code> 选 <span class="arithmatex">\(\max(\sigma_p, B) = B\)</span>，在实测燃料 <span class="arithmatex">\(B\)</span> 没真跌下去之前死锁风量不许猛减，实现“减燃料先减风”。</p>
+<li>某煤粉炉交叉限幅回路里，当负荷指令 <span class="arithmatex">\(\sigma_p\)</span> 突然骤降 20% 时，燃料调节器和送风调节器此刻各自的给定值分别由谁决定？<blockquote>
+<p><strong>参考</strong>：燃料侧低选器 <code>&lt;</code> 选 <span class="arithmatex">\(\min(\sigma_p, V) = \sigma_p\)</span>，燃料立即先行下调；送风侧高选器 <code>&gt;</code> 选 <span class="arithmatex">\(\max(\sigma_p, B) = B\)</span>，在实测燃料 <span class="arithmatex">\(B\)</span> 真正降下来之前保持风量不急剧下降，实现“先减燃料、后减风”。</p>
 </blockquote>
 </li>
 </ol>

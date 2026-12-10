@@ -6373,7 +6373,7 @@
 
 <h1 id="第-7-章-单元机组负荷自动控制系统AGC-协调控制">第 7 章 单元机组负荷自动控制系统（AGC 协调控制）<a class="headerlink" href="#第-7-章-单元机组负荷自动控制系统AGC-协调控制" title="Permanent link">#</a></h1>
 <blockquote>
-<p><strong>本章解决</strong>：前面几章锅炉自己管汽温、汽包水位和燃烧，汽轮机管调门——但在实际电网里，调度中心（AGC）只给电厂发一条指令：“现在要你多发 50 MW 电！”这就暴露出电厂最本质的物理矛盾：<strong>汽轮机开调门秒级就能多发电，锅炉加煤产汽却要慢腾腾等一两分钟</strong>。本章从单元机组的层级控制架构出发，理清 <span class="arithmatex">\(2\times 2\)</span> 强耦合传递函数矩阵（顺手揭开课件大小写 <span class="arithmatex">\(P/p\)</span> 与 <span class="arithmatex">\(N_e/P_t\)</span> 混用的记号坑），把**锅炉跟随（BF）、汽机跟随（TF）和三种协调控制（BFCC / TFCC / 综合型）**的信号流路和性能权衡彻底讲透。</p>
+<p><strong>本章解决</strong>：前面几章锅炉各自管汽温、汽包水位和燃烧，汽轮机管调门；但在实际电网运行中，调度中心（AGC）只给电厂发一条负荷指令：“现在要你多发 50 MW 电。”这就引出了火电机组运行中最核心的物理矛盾：<strong>汽轮机开调门秒级就能多发电，锅炉加煤产汽却要滞后一两分钟</strong>。本章从单元机组的层级控制架构出发，理清 <span class="arithmatex">\(2\times 2\)</span> 强耦合传递函数矩阵（同时厘清课件大小写 <span class="arithmatex">\(P/p\)</span> 与 <span class="arithmatex">\(N_e/P_t\)</span> 混用的记号坑），把**锅炉跟随（BF）、汽机跟随（TF）和三种协调控制（BFCC / TFCC / 综合型）**的信号流路和动态权衡逐一梳理清楚。</p>
 </blockquote>
 <h2 id="70-本章导图">7.0 本章导图<a class="headerlink" href="#70-本章导图" title="Permanent link">#</a></h2>
 <div class="brtree">
@@ -6397,7 +6397,7 @@
           <span class="brleaf">输入 μB, μT 与输出 PE, pT</span>
           <span class="brleaf">课件两套符号记法对照表</span>
           <span class="brleaf">某机组实测四通道传递函数</span>
-          <span class="brleaf">大师进阶：Bristol RGA 精确配对判据</span>
+          <span class="brleaf">拓展：Bristol RGA 精确配对判据</span>
         </div>
       </div>
       <div class="brrow">
@@ -6408,7 +6408,7 @@
           <span class="brleaf">半协调控制：BFCC 与 TFCC</span>
           <span class="brleaf">综合型协调控制：双通道双向耦合</span>
           <span class="brleaf">响应曲线权衡与 Simulink 建模指南</span>
-          <span class="brleaf">大师进阶：DEB 直接能量平衡与定/滑压权衡</span>
+          <span class="brleaf">拓展：DEB 直接能量平衡与定/滑压权衡</span>
         </div>
       </div>
     </div>
@@ -6422,7 +6422,7 @@
 把锅炉和汽轮发电机合在一起叫</strong>单元机组（Unit）</strong>。电网要功率 <span class="arithmatex">\(P_E\)</span> 瞬间涨上去，摆在面前的有两道物理门槛：
 - <strong>汽轮机是“急性子”</strong>：开大高调门 <span class="arithmatex">\(\mu_T\)</span>，主蒸汽管网和汽缸里的蒸汽几秒钟内就冲进去多做功，电功率 <span class="arithmatex">\(P_E\)</span> 立刻窜上来。
 - <strong>锅炉是“慢性子”</strong>：开大给煤/燃料指令 <span class="arithmatex">\(\mu_B\)</span>，煤要磨粉、吹进炉膛、烧热金属和水冷壁再产汽，大迟延大惯性动辄几十秒到上百秒。
-好在锅炉不是空的——高温高压的汽包、水冷壁和金属里憋着海量<strong>蓄热量（<span class="arithmatex">\(C_K\)</span>）</strong>！开大汽机调门不靠等煤烧热，直接“白借”锅里现成的蒸汽来瞬间顶起电网负荷，代价是<strong>汽压 <span class="arithmatex">\(p_T\)</span> 会掉下来</strong>；等后面锅炉加煤的火烧旺了，再把“借走”的压力还回去。<strong>借多少蓄热、能忍受多大汽压跌落，就是整个协调控制的全部灵魂！</strong></p>
+好在锅炉不是空的——高温高压的汽包、水冷壁和金属里存储着可观的<strong>蓄热量（<span class="arithmatex">\(C_K\)</span>）</strong>。开大汽机调门不必等煤烧热，可以直接“借用”锅炉里现成的蒸汽来迅速顶起电网负荷，代价是<strong>汽压 <span class="arithmatex">\(p_T\)</span> 会掉下来</strong>；等后面锅炉加煤产汽跟上，再把“借走”的压力补回去。<strong>借多少蓄热、能允许主汽压波动多大，就是机炉协调控制的核心权衡所在。</strong></p>
 </div>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-7-1.png" />
 <em>图 7.1 单元机组负荷（AGC 协调）控制系统三级分层结构（对应第四章课件第 79 页重绘）</em></p>
@@ -6465,8 +6465,8 @@ G_{PT}(s) = -2.184\left(\frac{0.064}{3s+1} + \frac{0.936}{124s+1}\right), \qquad
 - <strong>汽机调门对功率 <span class="arithmatex">\(G_{NT}(s)\)</span></strong>：有一个 <span class="arithmatex">\(12\,\text{s}\)</span> 的快速主极点，因此开调门发电来得极快；
 - <strong>锅炉燃料对功率和汽压 <span class="arithmatex">\(G_{NB}(s), G_{PB}(s)\)</span></strong>：都是 <span class="arithmatex">\((80\text{s})^2\)</span> 量级的二阶大惯性，慢吞吞跟在后面。</p>
 <div class="admonition tip">
-<p class="admonition-title">大师进阶：用 Bristol 相对增益阵（RGA）对第 91 页模型做精确配对分析</p>
-<p>工程上不能凭感觉决定“谁控 <span class="arithmatex">\(N_e\)</span>、谁控 <span class="arithmatex">\(P_t\)</span>”，必须用 **Bristol 相对增益阵（Relative Gain Array, RGA）**定量计算通道耦合强度。把第 91 页四个传递函数在稳态 <span class="arithmatex">\(s=0\)</span> 处求值，得到稳态增益矩阵 <span class="arithmatex">\(\mathbf{K} = \mathbf{G}(0)\)</span>：</p>
+<p class="admonition-title">延伸推导：用 Bristol 相对增益阵（RGA）对第 91 页模型做精确配对分析</p>
+<p>工程上不能凭感觉决定“谁控 <span class="arithmatex">\(N_e\)</span>、谁控 <span class="arithmatex">\(P_t\)</span>”，需要用 **Bristol 相对增益阵（Relative Gain Array, RGA）**定量衡量通道耦合强度。把第 91 页四个传递函数在稳态 <span class="arithmatex">\(s=0\)</span> 处求值，得到稳态增益矩阵 <span class="arithmatex">\(\mathbf{K} = \mathbf{G}(0)\)</span>：</p>
 <div class="arithmatex">\[
 \mathbf{K} =
 \begin{bmatrix} G_{NT}(0) &amp; G_{NB}(0) \\ G_{PT}(0) &amp; G_{PB}(0) \end{bmatrix}
@@ -6496,9 +6496,9 @@ G_{PT}(s) = -2.184\left(\frac{0.064}{3s+1} + \frac{0.936}{124s+1}\right), \qquad
 <li>
 <p><strong>控制回路配对判据（Pairing Rules）与物理启示</strong>：</p>
 <ul>
-<li><strong>优先配对在 <span class="arithmatex">\(\lambda_{ij} \approx 1\)</span>（推荐 <span class="arithmatex">\(0.7 \sim 1.3\)</span>）的正通道上，绝对避开 <span class="arithmatex">\(\lambda_{ij} &lt; 0\)</span> 或远小于 <span class="arithmatex">\(0.5\)</span> 的通道</strong>：主对角元素 <span class="arithmatex">\(\lambda_{11} = \lambda_{22} = 0.9857\)</span> 极度接近 <span class="arithmatex">\(1\)</span>（同时跨频段动态 RGA 验证在 <span class="arithmatex">\(\omega \in [0, 0.2]\,\text{rad/s}\)</span> 内 <span class="arithmatex">\(|\lambda_{11}(j\omega)| \in [0.9857, 1.0072]\)</span> 始终紧贴 <span class="arithmatex">\(1\)</span>），说明在<strong>其余回路闭合时，本通道等效稳态增益几乎不变</strong>（仅变 <span class="arithmatex">\(1/0.9857 \approx 1.014\)</span> 倍），且满足 Niederlinski 稳定性条件。因此，<strong>对该辨识模型而言，<span class="arithmatex">\(\mu_T \leftrightarrow N_e,\; \mu_B \leftrightarrow P_t\)</span>（即锅炉跟随 BF 配对）是压倒性优选</strong>！</li>
-<li><strong>为什么 TF 配对（<span class="arithmatex">\(\lambda_{12} = 0.0143\)</span>）如此难整定？</strong> <span class="arithmatex">\(\lambda_{12} = 0.0143 \ll 0.5\)</span> 意味着一旦汽机侧强力闭环稳住主汽压 <span class="arithmatex">\(P_t\)</span>，锅炉燃料到功率的表观静态增益会从开环的 <span class="arithmatex">\(1\)</span> 暴涨到闭环的 <span class="arithmatex">\(1/\lambda_{12} \approx 70.1\)</span> 倍（因为燃料加进来压力要升，汽机调门为了稳压必须同步开大把多出来的蒸汽全放进汽轮机发电！）。如果在 TF 仿真里直接按 <span class="arithmatex">\(G_{NB}(0)=1\)</span> 整定燃料 PID，回路瞬间发散震荡；必须把锅炉侧增益压低约 70 倍才能平稳收敛。</li>
-<li><strong>补充辨识尺度视角</strong>：RGA 天生具有<strong>输入输出单位缩放不变性</strong>（任意给列或行乘常数系数，<span class="arithmatex">\(\mathbf{\Lambda}\)</span> 纹丝不动）。需注意第 91 页线性辨识模型对应中高频试验窗口，而在理想“固定燃料下久态功率守恒”的极低频极限（<span class="arithmatex">\(G_{NT}(0) \to 0\)</span>）下，<span class="arithmatex">\(\lambda_{11}(0)\)</span> 会跌向 <span class="arithmatex">\(0\)</span> 而高频仍趋近 <span class="arithmatex">\(1\)</span>，出现跨频段配对冲突——这也正是工业上既不能纯用 BF、也不能纯用 TF，必须用协调控制动态折中的理论根源。</li>
+<li><strong>优先配对在 <span class="arithmatex">\(\lambda_{ij} \approx 1\)</span>（通常要求 <span class="arithmatex">\(0.7 \sim 1.3\)</span>）的正通道上，避开 <span class="arithmatex">\(\lambda_{ij} &lt; 0\)</span> 或远小于 <span class="arithmatex">\(0.5\)</span> 的通道</strong>：主对角元素 <span class="arithmatex">\(\lambda_{11} = \lambda_{22} = 0.9857\)</span> 非常接近 <span class="arithmatex">\(1\)</span>（同时频域动态 RGA 验证在 <span class="arithmatex">\(\omega \in [0, 0.2]\,\text{rad/s}\)</span> 内 <span class="arithmatex">\(|\lambda_{11}(j\omega)| \in [0.9857, 1.0072]\)</span> 也始终靠近 <span class="arithmatex">\(1\)</span>），说明在<strong>其余回路闭合时，本通道等效稳态增益几乎不变</strong>（仅变化 <span class="arithmatex">\(1/0.9857 \approx 1.014\)</span> 倍），且满足 Niederlinski 稳定性条件。因此，<strong>就第 91 页这组辨识模型而言，<span class="arithmatex">\(\mu_T \leftrightarrow N_e,\; \mu_B \leftrightarrow P_t\)</span>（即锅炉跟随 BF 配对）是更合理的选择</strong>。</li>
+<li><strong>为什么 TF 配对（<span class="arithmatex">\(\lambda_{12} = 0.0143\)</span>）如此难整定？</strong> <span class="arithmatex">\(\lambda_{12} = 0.0143 \ll 0.5\)</span> 意味着一旦汽机侧闭环稳住主汽压 <span class="arithmatex">\(P_t\)</span>，锅炉燃料到功率的表观静态增益会从开环的 <span class="arithmatex">\(1\)</span> 放大到闭环的 <span class="arithmatex">\(1/\lambda_{12} \approx 70.1\)</span> 倍（因为燃料增加使压力趋于上升，汽机调门为了稳压会同步开大，把新增蒸汽全部送入汽轮机做功）。如果在 TF 仿真里按 <span class="arithmatex">\(G_{NB}(0)=1\)</span> 直接整定燃料 PID，回路很容易震荡发散；必须把锅炉侧增益压低约 70 倍才能平稳收敛。</li>
+<li><strong>补充辨识尺度视角</strong>：RGA 具有<strong>输入输出单位缩放不变性</strong>（给列或行同乘常数系数，<span class="arithmatex">\(\mathbf{\Lambda}\)</span> 保持不变）。还需注意，第 91 页线性辨识模型对应中高频试验窗口；在理想“固定燃料下稳态功率几乎不变”的极低频极限（<span class="arithmatex">\(G_{NT}(0) \to 0\)</span>）下，<span class="arithmatex">\(\lambda_{11}(0)\)</span> 会偏小而高频仍趋近 <span class="arithmatex">\(1\)</span>，出现跨频段配对冲突——这正是单纯单回路 PID 配对受限、工程上采用机炉协调控制的理论原因。</li>
 </ul>
 </li>
 </ol>
@@ -6511,45 +6511,45 @@ G_{PT}(s) = -2.184\left(\frac{0.064}{3s+1} + \frac{0.936}{124s+1}\right), \qquad
 <p><em>图 7.4 锅炉跟随（BF）方式原理与控制框图（对应第四章课件第 84 页重绘）</em></p>
 <ul>
 <li><strong>分工</strong>：<strong>汽机控制电功率 <span class="arithmatex">\(P_E\)</span></strong>（<span class="arithmatex">\(P_0 - P_E \to G_{T1} \to \mu_T\)</span>），<strong>锅炉控制主汽压 <span class="arithmatex">\(p_T\)</span></strong>（<span class="arithmatex">\(p_0 - p_T \to G_{T2} \to \mu_B\)</span>）。</li>
-<li><strong>动态过程</strong>：电网负荷 <span class="arithmatex">\(P_0\)</span> 一变，汽机主控 <span class="arithmatex">\(G_{T1}\)</span> 秒开高调门，直接把锅炉蓄热掏出来猛发电！等汽压 <span class="arithmatex">\(p_T\)</span> 掉下来了，锅炉主控 <span class="arithmatex">\(G_{T2}\)</span> 才慌慌张张多加煤去追压力。</li>
-<li><strong>优缺点</strong>：<strong>功率响应极快、负荷适应性好</strong>，对电网调频极有利；缺点是<strong>主汽压剧烈波动</strong>（严重时压降过大还会诱发虚假水位和汽温骤变）。</li>
+<li><strong>动态过程</strong>：电网负荷 <span class="arithmatex">\(P_0\)</span> 一变，汽机主控 <span class="arithmatex">\(G_{T1}\)</span> 迅速开大高调门，利用锅炉蓄热把功率顶上去；等汽压 <span class="arithmatex">\(p_T\)</span> 掉下来后，锅炉主控 <span class="arithmatex">\(G_{T2}\)</span> 才滞后跟进多加煤去追压力。</li>
+<li><strong>优缺点</strong>：<strong>功率响应快、负荷适应性好</strong>，对电网调频有利；缺点是<strong>主汽压波动大</strong>（压降过大时容易诱发虚假水位和汽温大幅变化）。</li>
 </ul>
 <h4 id="2-汽轮机跟随方式TF-Turbine-Follow">2. 汽轮机跟随方式（TF, Turbine Follow）<a class="headerlink" href="#2-汽轮机跟随方式TF-Turbine-Follow" title="Permanent link">#</a></h4>
 <div style="text-align:center"><img src="../../images/动态建模理论/fig-7-5.png" alt="汽机跟随TF" style="max-width:95%"></div>
 <p><em>图 7.5 汽轮机跟随（TF）方式原理与控制框图（对应第四章课件第 85 页重绘）</em></p>
 <ul>
-<li><strong>分工</strong>：正好反过来！<strong>锅炉控制电功率 <span class="arithmatex">\(P_E\)</span></strong>（<span class="arithmatex">\(P_0 - P_E \to G_{T2} \to \mu_B\)</span>），<strong>汽机控制主汽压 <span class="arithmatex">\(p_T\)</span></strong>（<span class="arithmatex">\(p_0 - p_T \to G_{T1} \to \mu_T\)</span>，注意压力越高开大调门泄压）。</li>
-<li><strong>动态过程</strong>：负荷指令 <span class="arithmatex">\(P_0\)</span> 升高，直接去加锅炉燃料 <span class="arithmatex">\(\mu_B\)</span>；汽机调门死死盯着汽压不放——锅炉没烧旺之前蒸汽没多出来、压力不涨，汽机调门就纹丝不动，完全<strong>不动用锅炉蓄热</strong>。</li>
-<li><strong>优缺点</strong>：<strong>主汽压稳如老狗、波动极小</strong>；缺点是电功率完全被锅炉 80 s 惯性拖死，<strong>负荷响应极慢</strong>，电网调度完全不答应。</li>
+<li><strong>分工</strong>：与 BF 相反，<strong>锅炉控制电功率 <span class="arithmatex">\(P_E\)</span></strong>（<span class="arithmatex">\(P_0 - P_E \to G_{T2} \to \mu_B\)</span>），<strong>汽机控制主汽压 <span class="arithmatex">\(p_T\)</span></strong>（<span class="arithmatex">\(p_0 - p_T \to G_{T1} \to \mu_T\)</span>，压力越高越要开大调门泄压）。</li>
+<li><strong>动态过程</strong>：负荷指令 <span class="arithmatex">\(P_0\)</span> 升高后先去加锅炉燃料 <span class="arithmatex">\(\mu_B\)</span>；汽机调门主要盯着汽压，在锅炉产汽增加、压力抬升之前，汽机调门基本不动作，几乎<strong>不动用锅炉蓄热</strong>。</li>
+<li><strong>优缺点</strong>：<strong>主汽压稳定、波动很小</strong>；缺点是电功率受限于锅炉 80 s 量级大惯性，<strong>负荷响应慢</strong>，难以满足电网 AGC 考核要求。</li>
 </ul>
 <h3 id="二机炉协调控制方式有节制地动用锅炉蓄热">二、机炉协调控制方式（有节制地动用锅炉蓄热）<a class="headerlink" href="#二机炉协调控制方式有节制地动用锅炉蓄热" title="Permanent link">#</a></h3>
-<p>既然 BF 太野（稳功率毁汽压）、TF 太怂（稳汽压毁功率），**协调控制（Coordinated Control）**的核心策略就一句话：<strong>允许主汽压在安全偏差范围内适当波动，借一点锅炉蓄热来加快负荷响应，同时把压力偏离锁死在限度内</strong>。</p>
+<p>BF 偏激进（功率快但汽压波动大），TF 偏保守（汽压稳但功率响应慢），因此**协调控制（Coordinated Control）**的思路很明确：<strong>允许主汽压在安全偏差范围内适当波动，借用一部分锅炉蓄热来加快负荷响应，同时把压力偏离限制在安全区间内</strong>。</p>
 <h4 id="3-以锅炉跟随为基础的协调控制BFCC">3. 以锅炉跟随为基础的协调控制（BFCC）<a class="headerlink" href="#3-以锅炉跟随为基础的协调控制BFCC" title="Permanent link">#</a></h4>
 <div style="text-align:center"><img src="../../images/动态建模理论/fig-7-6.png" alt="BFCC" style="max-width:95%"></div>
 <p><em>图 7.6 以锅炉跟随为基础的协调控制（BFCC）框图（对应第四章课件第 87 页重绘）</em></p>
 <ul>
-<li><strong>在 BF 基础上加了两手改动</strong>：</li>
-<li><strong>给锅炉加负荷前馈</strong>：把 <span class="arithmatex">\(P_0\)</span> 直接前馈送到锅炉控制器 <span class="arithmatex">\(G_{T2}\)</span> 入口——电网一喊加负荷，锅炉不等汽压掉下来就提前加煤！</li>
-<li><strong>给汽机加“汽压偏差限幅修正”</strong>：把汽压偏差 <span class="arithmatex">\((p_0 - p_T)\)</span> 经过一个死区/限幅非线性环节叠在汽机功率偏差上。汽压掉得还不大时，汽机放心借蓄热冲负荷；一旦汽压跌破安全死区，这个信号立刻按住汽机调门不许再猛开。</li>
-<li><strong>实质</strong>：<strong>主动牺牲一点电功率响应速度，换取主汽压控制品质的大幅改善</strong>。</li>
+<li><strong>在 BF 基础上加了两处改进</strong>：</li>
+<li><strong>给锅炉加负荷前馈</strong>：把 <span class="arithmatex">\(P_0\)</span> 直接前馈送到锅炉控制器 <span class="arithmatex">\(G_{T2}\)</span> 入口——负荷指令一变，锅炉不必等汽压跌出偏差就提前调整燃料量；</li>
+<li><strong>给汽机加“汽压偏差限幅修正”</strong>：把汽压偏差 <span class="arithmatex">\((p_0 - p_T)\)</span> 经过死区/限幅非线性环节叠在汽机功率偏差上。汽压跌落还不大时，汽机可以借蓄热快速跟负荷；一旦汽压跌破安全死区，这个通道就会拉住汽机调门，防止汽压继续下掉。</li>
+<li><strong>实质</strong>：<strong>适当放缓一点电功率响应速度，换取主汽压控制品质的明显改善</strong>。</li>
 </ul>
 <h4 id="4-以汽轮机跟随为基础的协调控制TFCC">4. 以汽轮机跟随为基础的协调控制（TFCC）<a class="headerlink" href="#4-以汽轮机跟随为基础的协调控制TFCC" title="Permanent link">#</a></h4>
 <div style="text-align:center"><img src="../../images/动态建模理论/fig-7-7.png" alt="TFCC" style="max-width:95%"></div>
 <p><em>图 7.7 以汽轮机跟随为基础的协调控制（TFCC）框图（对应第四章课件第 88 页重绘）</em></p>
 <ul>
-<li><strong>在 TF 基础上加了两手改动</strong>：</li>
-<li><strong>给汽机加负荷动态修正</strong>：把功率偏差 <span class="arithmatex">\((P_0 - P_E)\)</span> 经过比例/微分块 <span class="arithmatex">\(\Delta p\)</span> 送进汽机控压回路——刚升负荷时，暂时欺骗汽机调门“允许汽压设定值短暂降一点”，逼着汽机提前开大调门放出锅炉蓄热先顶一轮；</li>
+<li><strong>在 TF 基础上加了两处改进</strong>：</li>
+<li><strong>给汽机加负荷动态修正</strong>：把功率偏差 <span class="arithmatex">\((P_0 - P_E)\)</span> 经过比例/微分块 <span class="arithmatex">\(\Delta p\)</span> 送进汽机控压回路——刚升负荷时，在汽压设定值上施加短暂的负向动态偏置，促使汽机提前开大调门放出部分锅炉蓄热；</li>
 <li>锅炉仍然受 <span class="arithmatex">\(P_0\)</span> 和功率/压力指令驱动快速跟进燃料。</li>
-<li><strong>实质</strong>：<strong>以允许加大一点汽压动态偏差为代价，显著拯救 TF 慢如蜗牛的功率响应速度</strong>。</li>
+<li><strong>实质</strong>：<strong>以允许一定范围的汽压动态偏差为代价，显著改善 TF 偏慢的功率响应速度</strong>。</li>
 </ul>
 <h4 id="5-综合型协调控制方式">5. 综合型协调控制方式<a class="headerlink" href="#5-综合型协调控制方式" title="Permanent link">#</a></h4>
 <div style="text-align:center"><img src="../../images/动态建模理论/fig-7-8.png" alt="综合型协调控制" style="max-width:95%"></div>
 <p><em>图 7.8 综合型协调控制方式框图（对应第四章课件第 89 页重绘）</em></p>
-<p>仔细对比图 7.6、7.7 和 7.8：前两种协调控制（BFCC/TFCC）本质上还是“不对称修改”（只有一方跨界协作）；而<strong>综合型协调控制</strong>把功率偏差通道、汽压偏差限幅通道和负荷前馈通道全部交叉互联——<strong>电功率 <span class="arithmatex">\(P_E\)</span> 和主汽压 <span class="arithmatex">\(p_T\)</span> 两个被调量同时由锅炉 <span class="arithmatex">\(\mu_B\)</span> 和汽机 <span class="arithmatex">\(\mu_T\)</span> 两个调节量协同操作</strong>，在电网要求“快”和锅炉要求“稳”之间拿到最优帕累托折中。</p>
+<p>对比图 7.6、7.7 和 7.8 可以看出：BFCC 和 TFCC 还是单向修补（只有一方跨界协作）；而<strong>综合型协调控制</strong>把功率偏差通道、汽压偏差限幅通道和负荷前馈通道交叉互联起来——<strong>电功率 <span class="arithmatex">\(P_E\)</span> 和主汽压 <span class="arithmatex">\(p_T\)</span> 两个被调量同时由锅炉 <span class="arithmatex">\(\mu_B\)</span> 和汽机 <span class="arithmatex">\(\mu_T\)</span> 两个调节量协同控制</strong>，在电网要求的响应速度与锅炉要求的汽压稳定之间取得更好折中。</p>
 <h3 id="三五种控制方式动态响应对比课件第-90-页">三、五种控制方式动态响应对比（课件第 90 页）<a class="headerlink" href="#三五种控制方式动态响应对比课件第-90-页" title="Permanent link">#</a></h3>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-7-9.png" />
 <em>图 7.9 基于第 91 页传递函数矩阵的三种方式（1-BF、2-TF、3-协调控制）动态响应数值仿真对比（对应课件第 90 页）</em></p>
-<p>看着图 7.9 总结成一张一辈子不会忘的对照表：</p>
+<p>对照图 7.9，把五种控制方式的特性整理成表：</p>
 <table>
 <thead>
 <tr>
@@ -6618,19 +6618,19 @@ G_{PT}(s) = -2.184\left(\frac{0.064}{3s+1} + \frac{0.936}{124s+1}\right), \qquad
 - 而锅炉控制汽压（<span class="arithmatex">\(G_{PB} &gt; 0\)</span>）和汽机控制功率（<span class="arithmatex">\(G_{NT} &gt; 0\)</span>）均为<strong>正作用</strong>。</p>
 </div>
 <div class="admonition tip">
-<p class="admonition-title">大师进阶：直接能量平衡（DEB）控制架构与定压 / 滑压运行的经济性权衡</p>
+<p class="admonition-title">工程补充：直接能量平衡（DEB）控制架构与定压 / 滑压运行的经济性权衡</p>
 <p><strong>1. 直接能量平衡（Direct Energy Balance, DEB）架构与公式</strong>
-现代大型机组 DCS 往往不直接拿“冷冰冰的压力 PID + 功率前馈”凑协调，而是沿用边立秀《热工控制系统》重点剖析的 <strong>DEB 协调架构</strong>，把第 6 章的锅炉热量信号与汽轮机毫秒级负荷需求直接对齐：</p>
+现代大型机组 DCS 通常不直接拿单一的压力 PID 加功率前馈来搭协调，而是广泛采用边立秀《热工控制系统》中重点讲解的 <strong>DEB 协调架构</strong>，把第 6 章的锅炉热量信号与汽轮机负荷需求直接对齐：</p>
 <ul>
 <li>
-<p><strong>汽轮机能量需求信号 <span class="arithmatex">\(Q_{\text{req}}\)</span></strong>：汽轮机调节级后压力 <span class="arithmatex">\(p_1\)</span> 几乎无滞后地正比于实时进汽质量流量 <span class="arithmatex">\(D_T\)</span>。用设定主汽压 <span class="arithmatex">\(p_{tr}\)</span> 与实测主汽压 <span class="arithmatex">\(p_t\)</span> 之比对 <span class="arithmatex">\(p_1\)</span> 做压力修正，得到汽机此刻真实索取的锅炉能量目标：</p>
+<p><strong>汽轮机能量需求信号 <span class="arithmatex">\(Q_{\text{req}}\)</span></strong>：汽轮机调节级后压力 <span class="arithmatex">\(p_1\)</span> 几乎无滞后地正比于实时进汽质量流量 <span class="arithmatex">\(D_T\)</span>。用设定主汽压 <span class="arithmatex">\(p_{tr}\)</span> 与实测主汽压 <span class="arithmatex">\(p_t\)</span> 之比对 <span class="arithmatex">\(p_1\)</span> 做压力修正，就得到汽机此刻对应的锅炉能量需求目标：</p>
 <div class="arithmatex">\[
 Q_{\text{req}} = p_1 \cdot \frac{p_{tr}}{p_t}
 \]</div>
-<p>（开大调门抢负荷时，<span class="arithmatex">\(p_1\uparrow\)</span> 且 <span class="arithmatex">\(p_t\)</span> 短暂掉到 <span class="arithmatex">\(p_{tr}\)</span> 以下使 <span class="arithmatex">\(p_{tr}/p_t &gt; 1\)</span>，两项相乘倍增，立刻催促锅炉猛加煤并在随后把借走的汽压还回去。）</p>
+<p>（开大调门抢负荷时，<span class="arithmatex">\(p_1\uparrow\)</span> 且 <span class="arithmatex">\(p_t\)</span> 短暂掉到 <span class="arithmatex">\(p_{tr}\)</span> 以下使 <span class="arithmatex">\(p_{tr}/p_t &gt; 1\)</span>，两项相乘后需求信号显著增大，立刻驱动锅炉加煤并在随后把借用的汽压补回来。）</p>
 </li>
 <li>
-<p><strong>锅炉实发热量信号 <span class="arithmatex">\(Q_b\)</span></strong>：直接沿用第 6 章导出的热量信号（以 <span class="arithmatex">\(p_1\)</span> 替代蒸汽流量传感器 <span class="arithmatex">\(D\)</span>）：</p>
+<p><strong>锅炉实发热量信号 <span class="arithmatex">\(Q_b\)</span></strong>：沿用第 6 章导出的热量信号（以 <span class="arithmatex">\(p_1\)</span> 替代蒸汽流量传感器 <span class="arithmatex">\(D\)</span>）：</p>
 <div class="arithmatex">\[
 Q_b = p_1 + C_K \frac{\mathrm{d}p_d}{\mathrm{d}t}
 \]</div>
@@ -6640,7 +6640,7 @@ Q_b = p_1 + C_K \frac{\mathrm{d}p_d}{\mathrm{d}t}
 <div class="arithmatex">\[
 e_{\text{DEB}} = Q_{\text{req}} - Q_b = p_1\left(\frac{p_{tr} - p_t}{p_t}\right) - C_K \frac{\mathrm{d}p_d}{\mathrm{d}t}
 \]</div>
-<p>一旦调门开大借用蓄热，不仅压差项 <span class="arithmatex">\(\frac{p_1}{p_t}(p_{tr}-p_t) &gt; 0\)</span>，压降速率项 <span class="arithmatex">\(-C_K \frac{\mathrm{d}p_d}{\mathrm{d}t} &gt; 0\)</span> 也同向发力提前驱动锅炉加煤；而如果遭遇<strong>煤质发热量突降</strong>（调门未动），<span class="arithmatex">\(p_d\)</span> 刚往下溜、主汽压还没大跌前 <span class="arithmatex">\(-C_K\frac{\mathrm{d}p_d}{\mathrm{d}t} &gt; 0\)</span> 已经率先把煤加足，完美兼顾内外扰动！</p>
+<p>一旦调门开大借用蓄热，压差项 <span class="arithmatex">\(\frac{p_1}{p_t}(p_{tr}-p_t) &gt; 0\)</span> 与压降速率项 <span class="arithmatex">\(-C_K \frac{\mathrm{d}p_d}{\mathrm{d}t} &gt; 0\)</span> 会同向发力提前驱动锅炉加煤；而遇到<strong>煤质发热量突降</strong>（调门未动）时，<span class="arithmatex">\(p_d\)</span> 刚往下掉、主汽压还没大幅跌落前，<span class="arithmatex">\(-C_K\frac{\mathrm{d}p_d}{\mathrm{d}t} &gt; 0\)</span> 就已经先一步把燃料量补上去，同时兼顾内外两类扰动。</p>
 </li>
 </ul>
 <p><strong>2. 滑压运行 vs 定压运行的汽机热经济性与蓄热权衡</strong></p>
@@ -6657,24 +6657,24 @@ e_{\text{DEB}} = Q_{\text{req}} - Q_b = p_1\left(\frac{p_{tr} - p_t}{p_t}\right)
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>定压运行</strong></td>
-<td style="text-align: left;">全程锁死在额定高压力</td>
+<td style="text-align: left;">全程保持在额定高压力</td>
 <td style="text-align: left;">低负荷必须关小调门节流降压，<strong>节流熵增损失大、调节级热应力交变剧烈、给水泵功耗高</strong></td>
-<td style="text-align: left;">调门前憋满高压蒸汽，<strong>蓄热量最大、一次调频秒级抢负荷能力最强</strong></td>
+<td style="text-align: left;">调门前保持高压蒸汽，<strong>蓄热量大、一次调频快速响应能力强</strong></td>
 <td style="text-align: left;">启停/极低负荷稳燃段 &amp; 额定满负荷段</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>纯滑压运行</strong></td>
-<td style="text-align: left;">随目标负荷 <span class="arithmatex">\(P_0\)</span> 线性/分段下降</td>
-<td style="text-align: left;">高调门保持全开或经济阀位，<strong>彻底消除节流损失、显著降煤耗与泵功、延长转子寿命</strong></td>
+<td style="text-align: left;">随目标负荷 <span class="arithmatex">\(P_0\)</span> 线性或分段下降</td>
+<td style="text-align: left;">高调门保持全开或经济阀位，<strong>大幅减少节流损失、降低煤耗与泵功、延长转子寿命</strong></td>
 <td style="text-align: left;">调门已全开无多余开度可抢，且低压下水冷壁蓄热减少，<strong>快速响应能力退化（接近 TF）</strong></td>
 <td style="text-align: left;">电网负荷变化平缓的中低经济运行区</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>复合滑压（定-滑-定）</strong></td>
 <td style="text-align: left;">最小压力定压 <span class="arithmatex">\(\to\)</span> 中段滑压 <span class="arithmatex">\(\to\)</span> 额定定压</td>
-<td style="text-align: left;">综合最优：在滑压段故意<strong>预留 5%～10% 调门节流裕度</strong></td>
-<td style="text-align: left;">平时享受滑压低煤耗，遇电网频率跌落瞬间靠预留的 5%～10% 阀位释放蓄热顶住一次调频</td>
-<td style="text-align: left;"><strong>现代 300～1000 MW 机组 AGC 标配</strong></td>
+<td style="text-align: left;">在滑压段<strong>预留 5%～10% 调门节流裕度</strong></td>
+<td style="text-align: left;">平时保持滑压低煤耗，遇电网频率跌落时靠预留的 5%～10% 阀位释放蓄热响应一次调频</td>
+<td style="text-align: left;"><strong>现代 300～1000 MW 机组 AGC 常用方案</strong></td>
 </tr>
 </tbody>
 </table>
@@ -6720,7 +6720,7 @@ e_{\text{DEB}} = Q_{\text{req}} - Q_b = p_1\left(\frac{p_{tr} - p_t}{p_t}\right)
 <tr>
 <td style="text-align: left;">Turbine Follow (TF)</td>
 <td style="text-align: left;">汽轮机跟随方式</td>
-<td style="text-align: left;">锅炉燃料控电功率、汽机调门死守主汽压的机炉分别控制方式</td>
+<td style="text-align: left;">锅炉燃料控电功率、汽机调门优先维持主汽压稳定的机炉分别控制方式</td>
 </tr>
 <tr>
 <td style="text-align: left;">Coordinated Control System (CCS)</td>
@@ -6747,7 +6747,7 @@ e_{\text{DEB}} = Q_{\text{req}} - Q_b = p_1\left(\frac{p_{tr} - p_t}{p_t}\right)
 </blockquote>
 </li>
 <li>看着图 7.6 的 BFCC 框图，为什么中间连接锅炉侧与汽机侧的那条 <span class="arithmatex">\((p_0 - p_T)\)</span> 支路上画了一个带斜坡和上下平台（死区/限幅）的非线性模块？<blockquote>
-<p><strong>参考</strong>：平台/死区就是“蓄热借用允许区”：汽压偏差在安全死区内时，不干扰汽机猛冲负荷；一旦汽压跌穿安全红线，非线性环节立刻输出压制指令拉住汽机调门，保护锅炉不失压。</p>
+<p><strong>参考</strong>：平台/死区就是“蓄热借用允许区”：汽压偏差在安全死区内时，不干扰汽机快速响应负荷；一旦汽压跌穿安全红线，非线性环节立刻输出压制指令拉住汽机调门，防止锅炉失压。</p>
 </blockquote>
 </li>
 </ol>

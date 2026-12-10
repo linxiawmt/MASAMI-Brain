@@ -6261,7 +6261,7 @@
 
 <h1 id="第-5-章-火电机组汽包水位自动控制系统">第 5 章 火电机组汽包水位自动控制系统<a class="headerlink" href="#第-5-章-火电机组汽包水位自动控制系统" title="Permanent link">#</a></h1>
 <blockquote>
-<p><strong>本章解决</strong>：电厂热工里最反直觉的物理现象——<strong>“虚假水位（Level Swell / Shrink）”</strong>。为什么汽轮机突然要多用蒸汽、锅炉水明明在变少，汽包里的水位计却先往上窜再往下掉？如果控制器按直觉“见水位涨就关给水阀”，直接就把锅炉烧干了！本章先补全自然循环汽包锅炉的水循环物理结构，然后从<strong>物质平衡</strong>与<strong>热量平衡</strong>两条独立主线推导给水量 <span class="arithmatex">\(W\)</span> 和蒸汽量 <span class="arithmatex">\(D\)</span> 扰动下的传递函数，用<strong>右半平面零点（非最小相位系统）<strong>和 <strong>Åström–Bell 四阶非线性物理模型</strong>彻底揭示反向响应的本质，最后打通</strong>单级三冲量</strong>、<strong>串级三冲量</strong>、<strong>全程给水无扰切换</strong>与<strong>差压水位计压力/密度补偿</strong>的全套工程链条。</p>
+<p><strong>本章解决</strong>：电厂热工里一个很反直觉的现象——<strong>“虚假水位（Level Swell / Shrink）”</strong>。为什么汽轮机突然多用蒸汽、锅炉存水明明在减少，汽包里的水位计却先往上升再往下掉？如果控制器按直觉“见水位涨就关给水阀”，反而会把锅炉烧干。本章先补齐自然循环汽包锅炉的水循环物理结构，然后从<strong>物质平衡</strong>与<strong>热量平衡</strong>两条独立主线推导给水量 <span class="arithmatex">\(W\)</span> 和蒸汽量 <span class="arithmatex">\(D\)</span> 扰动下的传递函数，用<strong>右半平面零点（非最小相位系统）<strong>和 <strong>Åström–Bell 四阶非线性物理模型</strong>说明反向响应的来源，最后梳理</strong>单级三冲量</strong>、<strong>串级三冲量</strong>、<strong>全程给水无扰切换</strong>与<strong>差压水位计压力/密度补偿</strong>的工程做法。</p>
 </blockquote>
 <h2 id="50-本章导图">5.0 本章导图<a class="headerlink" href="#50-本章导图" title="Permanent link">#</a></h2>
 <div class="brtree">
@@ -6309,27 +6309,27 @@
 <p>看图 5.1 底部那个封闭的 U 型环：左边是不受热的<strong>下降管（Downcomer）</strong>，里面全是纯液体炉水，密度大（<span class="arithmatex">\(\rho_w\)</span>）；右边是贴着炉膛火焰吸热的<strong>水冷壁上升管（Riser）</strong>，水在里面受热沸腾成“汽水混合物”，含大量气泡，平均密度 <span class="arithmatex">\(\rho_{\text{mix}}\)</span> 远小于下降管！正是靠这股<strong>密度梯度</strong>产生自然循环驱动压差 <span class="arithmatex">\(\Delta p_{\text{drive}} = (\rho_w - \rho_{\text{mix}}) g H_{\text{loop}}\)</span>，不需要任何机械循环泵，炉水就会自动完成“下降管 <span class="arithmatex">\(\to\)</span> 下联箱 <span class="arithmatex">\(\to\)</span> 水冷壁吸热汽化 <span class="arithmatex">\(\to\)</span> 回到汽包汽水分离”。
 **汽包（Drum）**就是顶部这个大圆筒——上半部存饱和蒸汽送去过热器（流量 <span class="arithmatex">\(D\)</span>），下半部存饱和水接纳省煤器来的给水（流量 <span class="arithmatex">\(W\)</span>）。
 - <strong>水位过高</strong>：汽包上方汽水分离空间被挤扁，蒸汽把大量液态炉水带进过热器（<strong>汽水共腾/带水</strong>），导致主汽温暴跌、盐分在过热器结垢爆管，甚至水击打断汽轮机叶片；
-- <strong>水位过低</strong>：下降管入口抽进蒸汽破坏自然循环，水冷壁局部干烧过热，几分钟内就能爆管停炉！</p>
+- <strong>水位过低</strong>：下降管入口抽进蒸汽破坏自然循环，水冷壁局部干烧过热，短时间内就可能引起超温爆管。</p>
 </div>
 <p>因此，影响汽包水位（<strong>Drum Level</strong>）<span class="arithmatex">\(H\)</span> 的主要输入共有三个：
 1. <strong>给水量 <span class="arithmatex">\(W\)</span></strong>：唯一的控制变量（MV），同时也会因给水泵或母管压力变动成为扰动；
 2. <strong>蒸汽流量 <span class="arithmatex">\(D\)</span></strong>：来自汽轮机用汽需求的不可控但<strong>可测</strong>外部扰动；
 3. <strong>锅炉燃烧率 <span class="arithmatex">\(Q\)</span></strong>：进入炉膛的热量（与 <span class="arithmatex">\(D\)</span> 对气泡体积的影响高度类似）。</p>
 <h2 id="52-物质平衡--热量平衡拆解虚假水位">5.2 物质平衡 + 热量平衡：拆解“虚假水位”<a class="headerlink" href="#52-物质平衡--热量平衡拆解虚假水位" title="Permanent link">#</a></h2>
-<p>为什么汽包水位曲线长得那么怪？诀窍是把它拆成**“水的总质量有多少（物质平衡）”<strong>和</strong>“水里气泡占多大体积（热量平衡）”**两条独立效应，最后做线性叠加。</p>
+<p>为什么汽包水位阶跃曲线会出现反常波动？诀窍是把它拆成**“水的总质量有多少（物质平衡）”<strong>和</strong>“水里气泡占多大体积（热量平衡）”**两条独立效应，最后做线性叠加。</p>
 <h3 id="1-给水量-W-阶跃增大时的动态特性">1. 给水量 <span class="arithmatex">\(W\)</span> 阶跃增大时的动态特性<a class="headerlink" href="#1-给水量-W-阶跃增大时的动态特性" title="Permanent link">#</a></h3>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-5-2.png" />
 <em>图 5.2 给水量阶跃增大时汽包水位的分项与叠加响应曲线（据第四章课件第 23 页机制与第 31 页参数精确计算重绘）</em></p>
 <p>假设本来 <span class="arithmatex">\(W = D\)</span> 平衡，<span class="arithmatex">\(t_0\)</span> 时刻给水量突然阶跃增加 <span class="arithmatex">\(W_0\)</span>，而蒸汽输出 <span class="arithmatex">\(D\)</span> 不变：</p>
 <ul>
 <li><strong>视角 ① · 仅从物质平衡角度（曲线 1）</strong>：进水一直比出水多 <span class="arithmatex">\(W_0\)</span>，且蒸汽流出量并不因水位涨高而自动变大（<strong>无自平衡能力</strong>），因此液位以恒定飞升速度 <span class="arithmatex">\(\varepsilon\)</span> 线性往上涨——是个<strong>纯积分环节</strong> <span class="arithmatex">\(\frac{\varepsilon}{s}\)</span>。</li>
-<li><strong>视角 ② · 仅从热量平衡角度（曲线 2）</strong>：送进来的给水温度<strong>明显低于</strong>汽包里的饱和水温（过冷水）。大量冷水一进汽包和下降管，瞬间吸收热量、把原本沸腾着的水冷壁蒸汽泡冷凝湮灭掉！气泡体积骤缩导致水面下陷——先是<strong>一阶惯性下降</strong> <span class="arithmatex">\(-\frac{\varepsilon\tau}{\tau s + 1}\)</span>，然后随锅炉热量恢复而稳定在较低的体积偏置上。</li>
+<li><strong>视角 ② · 仅从热量平衡角度（曲线 2）</strong>：送进来的给水温度<strong>明显低于</strong>汽包里的饱和水温（过冷水）。大量冷水进入汽包和下降管后吸收热量，把原本沸腾的部分水冷壁蒸汽泡冷凝收缩，导致水面下陷——先是<strong>一阶惯性下降</strong> <span class="arithmatex">\(-\frac{\varepsilon\tau}{\tau s + 1}\)</span>，然后随锅炉热量恢复而稳定在较低的体积偏置上。</li>
 <li>
 <p><strong>叠加结果（曲线 3）</strong>：把向上倾斜的直线 1 和先弯向下方的曲线 2 叠在一起：</p>
 <div class="arithmatex">\[
 G_{01}(s) = \frac{H(s)}{W(s)} = \frac{\varepsilon}{s} - \frac{\varepsilon\tau}{\tau s + 1} = \frac{\varepsilon}{s(\tau s + 1)}
 \]</div>
-<p>注意初始斜率 <span class="arithmatex">\(\dot{h}_3(t_0^+) = \varepsilon - \varepsilon = 0\)</span>！这就出现图 5.2 中那条极具欺骗性的<strong>曲线 3</strong>：刚开大给水阀的那段时间，水面居然几乎不动（看似有“迟延”），随后才越涨越快！其中 <span class="arithmatex">\(\varepsilon\)</span> 为飞升速度，<span class="arithmatex">\(\tau\)</span> 为表征热平衡气泡收缩过程的时间常数。</p>
+<p>注意初始斜率 <span class="arithmatex">\(\dot{h}_3(t_0^+) = \varepsilon - \varepsilon = 0\)</span>。这就是图 5.2 中的<strong>曲线 3</strong>：刚开大给水阀的那段时间，水面几乎不动（看似有“迟延”），随后才越涨越快。其中 <span class="arithmatex">\(\varepsilon\)</span> 为飞升速度，<span class="arithmatex">\(\tau\)</span> 为表征热平衡气泡收缩过程的时间常数。</p>
 </li>
 </ul>
 <div class="admonition warning">
@@ -6342,8 +6342,8 @@ G_{01}(s) = \frac{H(s)}{W(s)} = \frac{\varepsilon}{s} - \frac{\varepsilon\tau}{\
 <p>这回保持给水量 <span class="arithmatex">\(W\)</span> 不变，<span class="arithmatex">\(t_0\)</span> 时刻汽轮机调门开大、蒸汽流量突然阶跃增加 <span class="arithmatex">\(D_0\)</span>：</p>
 <ul>
 <li><strong>视角 ① · 仅从物质平衡角度（曲线 1）</strong>：出水比进水多出 <span class="arithmatex">\(D_0\)</span>，存水不断净减少，水位按固定斜率一直向下跌落，即<strong>负向纯积分</strong> <span class="arithmatex">\(-\frac{\varepsilon}{s}\)</span>。</li>
-<li><strong>视角 ② · 仅从热量平衡角度（曲线 2）</strong>：蒸汽突然猛抽走，汽包上方蒸汽空间压力 <span class="arithmatex">\(p\)</span> 骤降，对应饱和沸点温度跟着下降！整锅饱和炉水瞬间处于“过热”状态发生<strong>体沸腾（闪蒸）</strong>，水冷壁和汽包液面下原本的小气泡急剧膨胀、大量新气泡冒出，把水面整整往上顶起一大截——这是一个<strong>正向一阶惯性环节</strong> <span class="arithmatex">\(+\frac{k}{Ts + 1}\)</span>（其中系数 <span class="arithmatex">\(k\)</span> 与汽水密度差及饱和焓斜率密切相关）。</li>
-<li><strong>叠加结果（曲线 3）</strong>：以课件第 31 页文献模型 <span class="arithmatex">\(G_D(s) = \frac{5}{25s+1} - \frac{0.08}{s}\)</span> 为例（如图 5.3）：在扰动初期，气泡膨胀压倒净亏水，水位不降反升，在 <span class="arithmatex">\(\Delta t = 25\ln(2.5) \approx 22.91\,\text{s}\)</span> 处鼓起高达 <strong><code>+1.167</code></strong> 的正向虚假峰值；直到 <span class="arithmatex">\(\Delta t \approx 55.79\,\text{s}\)</span> 才跌回零位，随后受物质净亏空斜坡主导一路狂跌！</li>
+<li><strong>视角 ② · 仅从热量平衡角度（曲线 2）</strong>：蒸汽流量突然增大，汽包上方蒸汽空间压力 <span class="arithmatex">\(p\)</span> 骤降，对应饱和沸点温度跟着下降。整锅饱和炉水暂时处于“过热”状态发生<strong>体沸腾（闪蒸）</strong>，水冷壁和汽包液面下原本的小气泡膨胀、大量新气泡冒出，把水面往上顶高一段——这是一个<strong>正向一阶惯性环节</strong> <span class="arithmatex">\(+\frac{k}{Ts + 1}\)</span>（其中系数 <span class="arithmatex">\(k\)</span> 与汽水密度差及饱和焓斜率密切相关）。</li>
+<li><strong>叠加结果（曲线 3）</strong>：以课件第 31 页文献模型 <span class="arithmatex">\(G_D(s) = \frac{5}{25s+1} - \frac{0.08}{s}\)</span> 为例（如图 5.3）：在扰动初期，气泡膨胀压倒净亏水，水位不降反升，在 <span class="arithmatex">\(\Delta t = 25\ln(2.5) \approx 22.91\,\text{s}\)</span> 处升高到 <strong><code>+1.167</code></strong> 的正向虚假峰值；直到 <span class="arithmatex">\(\Delta t \approx 55.79\,\text{s}\)</span> 才跌回零位，随后受物质净亏空斜坡主导持续下降。</li>
 </ul>
 <p>这就是著名的**“虚假水位（Level Swell / Shrink）”**（反过来，当用汽量骤减时，压力骤升压扁气泡，水位先反常暴跌再暴涨）。它的传递函数就是两项的代数差：</p>
 <div class="arithmatex">\[
@@ -6359,12 +6359,12 @@ G_{02}(s) = \frac{k}{Ts + 1} - \frac{\varepsilon}{s} = \frac{ks - \varepsilon(Ts
 <div class="arithmatex">\[
 s_z = +\frac{\varepsilon}{k - \varepsilon T} &gt; 0
 \]</div>
-<p>这个零点稳稳落在复平面的<strong>右半平面（RHP Zero）</strong>！凡是具有奇数个右半平面实零点的<strong>非最小相位系统（Non-Minimum Phase System）</strong>，阶跃响应在 <span class="arithmatex">\(t=0^+\)</span> 时的初始导数与稳态趋势符号<strong>完全相反</strong>（利用初值定理检验：<span class="arithmatex">\(\lim_{t\to 0^+}\dot{h}(t) = \lim_{s\to\infty} s^2 G_{02}(s)\frac{1}{s} = \frac{k-\varepsilon T}{T} &gt; 0\)</span>，而长期趋势受 <span class="arithmatex">\(-\varepsilon/s\)</span> 控制一路向下）。
-<strong>对控制系统的致命冲击</strong>：如果只拿水位 <span class="arithmatex">\(H\)</span> 做单冲量闭环控制，蒸汽用量突然增大时，控制器看到水位先往上窜，就会<strong>误判水太多而关小给水阀</strong>，等真实亏空暴跌时已经无水可救！</p>
+<p>这个零点落在复平面的<strong>右半平面（RHP Zero）</strong>。凡是具有奇数个右半平面实零点的<strong>非最小相位系统（Non-Minimum Phase System）</strong>，阶跃响应在 <span class="arithmatex">\(t=0^+\)</span> 时的初始导数与稳态趋势符号<strong>完全相反</strong>（利用初值定理检验：<span class="arithmatex">\(\lim_{t\to 0^+}\dot{h}(t) = \lim_{s\to\infty} s^2 G_{02}(s)\frac{1}{s} = \frac{k-\varepsilon T}{T} &gt; 0\)</span>，而长期趋势受 <span class="arithmatex">\(-\varepsilon/s\)</span> 控制一路向下）。
+<strong>对控制系统的直接影响</strong>：如果只拿水位 <span class="arithmatex">\(H\)</span> 做单冲量闭环控制，蒸汽用量突然增大时，控制器看到水位先往上升，就会<strong>误判水太多而关小给水阀</strong>，等真实亏空下跌时就容易造成缺水事故。</p>
 </div>
 <div class="admonition tip">
-<p class="admonition-title">大师进阶：Åström–Bell (2000) 汽包物理动态模型核心机制</p>
-<p>刚才的 <span class="arithmatex">\(G_{01}(s), G_{02}(s)\)</span> 是单点线性化后的传递函数，想真正理解跨工况非线性和多变量耦合，必须看过程控制领域的里程碑论文——K. J. Åström 与 R. D. Bell 于 2000 年发表在 <em>Automatica</em> 的《Drum-boiler dynamics》。他们仅用<strong>4 个物理状态变量</strong>就精准复现了全工况下的汽包压力与收缩/膨胀（Shrink &amp; Swell）动态：</p>
+<p class="admonition-title">延伸推导：Åström–Bell (2000) 汽包物理动态模型</p>
+<p>刚才的 <span class="arithmatex">\(G_{01}(s), G_{02}(s)\)</span> 是单点线性化后的传递函数；如果要分析变工况非线性和多变量耦合，可以参考 K. J. Åström 与 R. D. Bell 于 2000 年发表在 <em>Automatica</em> 的论文《Drum-boiler dynamics》。他们仅用 <strong>4 个物理状态变量</strong>就较好地复现了全工况下的汽包压力与收缩/膨胀（Shrink &amp; Swell）动态：</p>
 <div class="arithmatex">\[
 x = \bigl[\,p,\;\; V_{wt},\;\; \alpha_r,\;\; V_{sd}\,\bigr]^T
 \]</div>
@@ -6393,15 +6393,15 @@ x = \bigl[\,p,\;\; V_{wt},\;\; \alpha_r,\;\; V_{sd}\,\bigr]^T
 <div class="arithmatex">\[
 l = \frac{V_{wd} + V_{sd}}{A_d}
 \]</div>
-<p>（<span class="arithmatex">\(V_{wd}\)</span> 为汽包液态水体积，<span class="arithmatex">\(A_d\)</span> 为汽包横截面积）。看最后一式就豁然开朗：<strong>液位计看到的永远是“真实液态水 <span class="arithmatex">\(V_{wd}\)</span> + 水下气泡 <span class="arithmatex">\(V_{sd}\)</span>”的合体积</strong>！当汽机突然猛拉蒸汽 <span class="arithmatex">\(q_s\)</span>，压力骤降 <span class="arithmatex">\(\dot{p} &lt; 0\)</span> 使水冷壁闪蒸出大量蒸汽把液态水排挤进汽包，同时汽包水空间闪蒸令 <span class="arithmatex">\(V_{sd}\)</span> 暴涨，<span class="arithmatex">\(V_{wd} + V_{sd}\)</span> 瞬间抬升——这就是第一性原理层面的 Swell 机制。</p>
+<p>（<span class="arithmatex">\(V_{wd}\)</span> 为汽包液态水体积，<span class="arithmatex">\(A_d\)</span> 为汽包横截面积）。从最后一式可以看出：<strong>液位计看到的始终是“真实液态水 <span class="arithmatex">\(V_{wd}\)</span> + 水下气泡 <span class="arithmatex">\(V_{sd}\)</span>”的合体积</strong>。当汽机突然多抽蒸汽 <span class="arithmatex">\(q_s\)</span>，压力下降 <span class="arithmatex">\(\dot{p} &lt; 0\)</span> 使水冷壁闪蒸出大量蒸汽把液态水排挤进汽包，同时汽包水空间闪蒸令 <span class="arithmatex">\(V_{sd}\)</span> 迅速增大，<span class="arithmatex">\(V_{wd} + V_{sd}\)</span> 随之抬升——这就是第一性原理层面的 Swell 机制。</p>
 </li>
 </ol>
 </div>
 <h2 id="53-从单冲量到三冲量与全程给水控制系统">5.3 从单冲量到三冲量与全程给水控制系统<a class="headerlink" href="#53-从单冲量到三冲量与全程给水控制系统" title="Permanent link">#</a></h2>
 <p>为什么叫“三冲量”？因为在过程控制仪表里，把引入控制器的<strong>给水流量 <span class="arithmatex">\(W\)</span>、蒸汽流量 <span class="arithmatex">\(D\)</span>、汽包水位 <span class="arithmatex">\(H\)</span></strong> 三个测量信号习惯称为“三个冲量”：</p>
 <ol>
-<li><strong>单冲量（只测 <span class="arithmatex">\(H\)</span>）</strong>：彻底败给负荷大幅突变下的虚假水位，正常高负荷不能单独使用，但却是低负荷启动段的必备手段；</li>
-<li><strong>双冲量（测 <span class="arithmatex">\(H + D\)</span>）</strong>：把蒸汽流量 <span class="arithmatex">\(D\)</span> 作为前馈加进控制器——用汽一增多，不用等水位掉（甚至趁着虚假水位还没骗过人），前馈直接提前开大给水阀！缺陷是：万一给水泵压头自己波动，<span class="arithmatex">\(H\)</span> 和 <span class="arithmatex">\(D\)</span> 都没发觉，必须等水位受影响变了才纠正；</li>
+<li><strong>单冲量（只测 <span class="arithmatex">\(H\)</span>）</strong>：难以应对负荷大幅突变下的虚假水位，正常高负荷不能单独使用，但却是低负荷启动段的必备手段；</li>
+<li><strong>双冲量（测 <span class="arithmatex">\(H + D\)</span>）</strong>：把蒸汽流量 <span class="arithmatex">\(D\)</span> 作为前馈加进控制器——用汽一增多，不用等水位掉（甚至在虚假水位引发误动作前），前馈直接提前开大给水阀；缺陷是：万一给水泵压头自己波动，<span class="arithmatex">\(H\)</span> 和 <span class="arithmatex">\(D\)</span> 都没发觉，必须等水位受影响变了才纠正；</li>
 <li><strong>三冲量（Three-Element Control，测 <span class="arithmatex">\(H + D + W\)</span>）</strong>：再把实际进来的给水量 <span class="arithmatex">\(W\)</span> 测回来，构成“进水 = 出水”的实时流量平衡！</li>
 </ol>
 <h3 id="1-单级三冲量给水自动调节系统">1. 单级三冲量给水自动调节系统<a class="headerlink" href="#1-单级三冲量给水自动调节系统" title="Permanent link">#</a></h3>
@@ -6423,12 +6423,12 @@ I_D = I_W \quad \Longrightarrow \quad D\,\gamma_D\,\alpha_D = W\,\gamma_w\,\alph
 <em>图 5.5 串级三冲量给水调节系统方框图（据第四章课件第 30 页重绘并统一正反作用方向）</em></p>
 <div class="admonition warning">
 <p class="admonition-title">原书笔误：单级/串级三冲量方框图信号极性修正</p>
-<p>原课件第 28、30 页扫描自早期教材，在外环比较点把给定 <span class="arithmatex">\(I_{H0}\)</span> 标成了负号（<code>−</code>）、水位反馈 <span class="arithmatex">\(I_H\)</span> 标成了正号（<code>+</code>）。在串级结构（图 5.5）里那样画要求主 PI 必须取反作用；而在单级结构（图 5.4）里直接把 <code>+(I_H - I_{H0})</code> 与 <code>+I_D - I_W</code> 相加实际上漏掉了一个负号反转（正作用 PI 会让水位正反馈发散）。重绘后的图 5.4 与图 5.5 均统一采用标准负反馈偏差 <span class="arithmatex">\(I_{H0}(+) - I_H(-)\)</span>，配正作用主 PI 与正作用副 P，既与正文静态平衡式 <span class="arithmatex">\(I_{H0} - I_H = 0\)</span> 严丝合缝，也保证全部闭环通道符号自洽。</p>
+<p>原课件第 28、30 页扫描自早期教材，在外环比较点把给定 <span class="arithmatex">\(I_{H0}\)</span> 标成了负号（<code>−</code>）、水位反馈 <span class="arithmatex">\(I_H\)</span> 标成了正号（<code>+</code>）。在串级结构（图 5.5）里那样画要求主 PI 必须取反作用；而在单级结构（图 5.4）里直接把 <code>+(I_H - I_{H0})</code> 与 <code>+I_D - I_W</code> 相加实际上漏掉了一个负号反转（正作用 PI 会让水位正反馈发散）。重绘后的图 5.4 与图 5.5 均统一采用标准负反馈偏差 <span class="arithmatex">\(I_{H0}(+) - I_H(-)\)</span>，配正作用主 PI 与正作用副 P，与正文静态平衡式 <span class="arithmatex">\(I_{H0} - I_H = 0\)</span> 保持一致，全部闭环通道符号也自洽。</p>
 </div>
 <p>把单级三冲量改成<strong>串级结构</strong>：
 - <strong>主回路</strong>：主调节器（PI）只管看水位偏差 <span class="arithmatex">\(I_{H0} - I_H\)</span>，输出一个修正信号；
-- <strong>副回路</strong>：把主调节器输出与蒸汽流量前馈 <span class="arithmatex">\(I_D\)</span> 相加作为“所需给水量给定”，再与实测给水量 <span class="arithmatex">\(I_W\)</span> 比较，交给<strong>快速 P 副调节器</strong>直接控制给水阀开度！
-- <strong>优势</strong>：不仅同样完美克服虚假水位，还通过独立的高速 P 副回路，把<strong>给水母管压力波动、给水阀门非线性</strong>隔离在副环内部秒速吞掉，水位响应比单级稳得多，是 300 MW 及以上大容量汽包炉的绝对主力方案。</p>
+- <strong>副回路</strong>：把主调节器输出与蒸汽流量前馈 <span class="arithmatex">\(I_D\)</span> 相加作为“所需给水量给定”，再与实测给水量 <span class="arithmatex">\(I_W\)</span> 比较，交给<strong>快速 P 副调节器</strong>直接控制给水阀开度；
+- <strong>优势</strong>：不仅同样能克服虚假水位，还通过独立的高速 P 副回路，把<strong>给水母管压力波动、给水阀门非线性</strong>在内环及时消化，水位响应比单级稳得多，是 300 MW 及以上大容量汽包炉的常用方案。</p>
 <h3 id="3-文献算例模型校验课件第-31-页">3. 文献算例模型校验（课件第 31 页）<a class="headerlink" href="#3-文献算例模型校验课件第-31-页" title="Permanent link">#</a></h3>
 <p>课件第 31 页给出了可用于 Simulink 仿真练手的某文献实测模型：</p>
 <div class="arithmatex">\[
@@ -6436,20 +6436,20 @@ G_w(s) = \frac{0.08}{s(25s + 1)}, \qquad G_D(s) = \frac{5}{25s + 1} - \frac{0.08
 \]</div>
 <p>用刚学的 RHP 零点公式当场验算一下：<span class="arithmatex">\(k = 5,\ T = 25\,\text{s},\ \varepsilon = 0.08\)</span>，则 <span class="arithmatex">\(k - \varepsilon T = 5 - 0.08\times 25 = 3 &gt; 0\)</span>，右半平面零点精确位于 <span class="arithmatex">\(s_z = +\frac{0.08}{3} \approx +0.0267\,\text{s}^{-1}\)</span>——图 5.2 与图 5.3 已将该模型的开环给水响应与蒸汽阶跃虚假水位曲线完整复现出来！</p>
 <div class="admonition tip">
-<p class="admonition-title">大师进阶：全程给水控制系统（低负荷单冲量 ↔ 高负荷串级三冲量无扰切换）</p>
-<p>三冲量这么强，为什么电厂从点火启动到 100% 满负荷运行却不能“一开到底”全用三冲量？因为<strong>低负荷下流量测量会彻底失真</strong>！</p>
+<p class="admonition-title">工程拓展：全程给水控制（低负荷单冲量 ↔ 高负荷串级三冲量切换）</p>
+<p>三冲量这么有效，为什么电厂从点火启动到 100% 满负荷运行却不能一直用三冲量？因为<strong>低负荷下流量测量的误差会明显增大</strong>。</p>
 <ol>
 <li><strong>为什么低负荷（<span class="arithmatex">\(&lt; 25\%\sim 30\%\)</span> MCR）必须切回单冲量？</strong>
-   电厂主蒸汽流量 <span class="arithmatex">\(D\)</span> 与给水流量 <span class="arithmatex">\(W\)</span> 普遍采用差压式孔板/喷嘴流量计，遵循流体力学平方根律 <span class="arithmatex">\(\Delta p \propto q^2\)</span>（<span class="arithmatex">\(q \propto \sqrt{\Delta p}\)</span>）。在 30% 额定流量时，孔板差压只有满负荷的 <span class="arithmatex">\(0.30^2 = 9\%\)</span>；到了 15% 点火负荷，差压更跌到惨不忍睹的 <strong><code>2.25%</code></strong>！此时传感器零点漂移、导压管气泡和开方放大会产生巨大的相对测量误差。如果强行把失真的 <span class="arithmatex">\(D, W\)</span> 灌进三冲量加法器，就等于给给水系统持续注入“假干扰”，水位反而被调乱。</li>
+   电厂主蒸汽流量 <span class="arithmatex">\(D\)</span> 与给水流量 <span class="arithmatex">\(W\)</span> 普遍采用差压式孔板/喷嘴流量计，遵循流体力学平方根律 <span class="arithmatex">\(\Delta p \propto q^2\)</span>（<span class="arithmatex">\(q \propto \sqrt{\Delta p}\)</span>）。在 30% 额定流量时，孔板差压只有满负荷的 <span class="arithmatex">\(0.30^2 = 9\%\)</span>；到了 15% 点火负荷，差压更降到 <strong><code>2.25%</code></strong>。此时传感器零点漂移、导压管气泡和开方放大会带来较大的相对测量误差。如果强行把失真的 <span class="arithmatex">\(D, W\)</span> 送入三冲量加法器，就等于给给水系统持续注入虚假扰动，水位反而被调乱。</li>
 <li><strong>全程给水控制系统（Full-Range Feedwater Control）架构</strong>：</li>
 <li><strong>低负荷段（<span class="arithmatex">\(&lt; 25\%\sim 30\%\)</span> 负荷）</strong>：切除 <span class="arithmatex">\(D, W\)</span> 信号，投入<strong>单冲量调节</strong>（仅靠经压力补偿的汽包水位反馈），并控制小口径<strong>启动旁路调节阀</strong>精细给水（此时蒸汽流量变化平缓，虚假水位不严重）；</li>
 <li><strong>高负荷段（<span class="arithmatex">\(&gt; 30\%\)</span> 负荷）</strong>：当蒸汽/给水流量计进入高信噪比线性工作区且流量品质正常时，自动切入<strong>串级三冲量模式</strong>，改由<strong>主给水调节阀</strong>或<strong>变速汽动给水泵勺管/转速</strong>接管主流量控制。</li>
-<li><strong>无扰切换（Bumpless Transfer）关键逻辑</strong>：DCS 内部同时运行或相互跟踪两条支路——在单冲量工作时，三冲量支路的积分器实时<strong>跟踪</strong>当前在运指令；切换条件满足（负荷过阈值 + 流量无坏点 + 偏差进死区）后，通过斜坡偏置平滑交接使 <span class="arithmatex">\(\Delta u_{\text{switch}} = 0\)</span>，严防切换瞬间阀门突跳触发 MFT（主燃料跳闸）！</li>
+<li><strong>无扰切换（Bumpless Transfer）关键逻辑</strong>：DCS 内部同时运行或相互跟踪两条支路——在单冲量工作时，三冲量支路的积分器实时<strong>跟踪</strong>当前在运指令；切换条件满足（负荷过阈值 + 流量无坏点 + 偏差进死区）后，通过斜坡偏置平滑交接使 <span class="arithmatex">\(\Delta u_{\text{switch}} = 0\)</span>，避免切换瞬间阀门突跳触发 MFT（主燃料跳闸）。</li>
 </ol>
 </div>
 <div class="admonition tip">
-<p class="admonition-title">大师进阶：汽包差压水位计的压力/密度自动补偿原理</p>
-<p>三冲量也好、全程控制也罢，一切都建立在“你测到的汽包水位 <span class="arithmatex">\(H\)</span> 是真水位”之上。但汽包里装的是高压高温沸水，只能靠<strong>差压水位计配合单室/双室平衡容器</strong>间接测量——如果<strong>不做压力/密度自动补偿</strong>，变负荷滑压运行或启停阶段测出来的水位全都是错的！</p>
+<p class="admonition-title">教材补充：汽包差压水位计的压力与密度补偿原理</p>
+<p>三冲量也好、全程控制也罢，都依赖“测到的汽包水位 <span class="arithmatex">\(H\)</span> 接近真实水位”。但汽包里装的是高压高温沸水，只能靠<strong>差压水位计配合单室/双室平衡容器</strong>间接测量——如果<strong>不做压力/密度自动补偿</strong>，变负荷滑压运行或启停阶段测出来的水位会有较大偏差。</p>
 <ol>
 <li><strong>平衡容器静压平衡方程推导</strong>：
    如图结构，取压口垂直间距（测量量程）为 <span class="arithmatex">\(L\)</span>：</li>
@@ -6466,12 +6466,12 @@ H = \frac{L\bigl(\rho_c - \rho_s(p)\bigr) - \Delta p / g}{\rho_w(p) - \rho_s(p)}
 \]</div>
 </li>
 <li>
-<p><strong>如果不补偿，误差究竟有多吓人？（基于 IAPWS 饱和物性实算）</strong>：</p>
+<p><strong>如果不补偿，误差会有多大？（基于 IAPWS 饱和物性实算）</strong>：</p>
 </li>
 <li><strong>17 MPa 额定工况</strong>（<span class="arithmatex">\(T_{\text{sat}} \approx 352.3\,^\circ\text{C}\)</span>）：<span class="arithmatex">\(\rho_w \approx 565.3\,\text{kg/m}^3,\ \rho_s \approx 119.5\,\text{kg/m}^3\)</span>（密度差仅 <span class="arithmatex">\(445.8\,\text{kg/m}^3\)</span>）；</li>
 <li><strong>10 MPa 滑压低负荷</strong>（<span class="arithmatex">\(T_{\text{sat}} \approx 311.0\,^\circ\text{C}\)</span>）：<span class="arithmatex">\(\rho_w \approx 688.7\,\text{kg/m}^3,\ \rho_s \approx 55.5\,\text{kg/m}^3\)</span>（密度差涨到 <span class="arithmatex">\(633.2\,\text{kg/m}^3\)</span>）；</li>
-<li>设平衡容器取压距 <span class="arithmatex">\(L = 0.6\,\text{m},\ \rho_c = 990\,\text{kg/m}^3\)</span>，真实水位始终稳稳停在汽包中心零位（<span class="arithmatex">\(H = 0.30\,\text{m}\)</span>）。如果锅炉滑压降到 10 MPa 而变送器死守 17 MPa 标定参数不作补偿，算出来的指示水位变成 <span class="arithmatex">\(0.340\,\text{m}\)</span>——<strong>平白无故虚报 +40 mm 高水位</strong>！若降到冷态启动初期 1 MPa（<span class="arithmatex">\(\rho_w \approx 887\,\text{kg/m}^3,\ \rho_s \approx 5.1\,\text{kg/m}^3\)</span>），不补偿更会直接<strong>虚报 +140 mm</strong>，把操作员和水位保护逻辑彻底带偏！
-因此，现代火电厂 DCS 必须引入实测汽包压力 <span class="arithmatex">\(p\)</span>，通过多段折线表或多项式实时算出 <span class="arithmatex">\(\rho_w(p)\)</span> 与 <span class="arithmatex">\(\rho_s(p)\)</span>，实现全压段精确补偿（并常采用三取二/中值冗余校验）。</li>
+<li>设平衡容器取压距 <span class="arithmatex">\(L = 0.6\,\text{m},\ \rho_c = 990\,\text{kg/m}^3\)</span>，真实水位保持在汽包中心零位（<span class="arithmatex">\(H = 0.30\,\text{m}\)</span>）。如果锅炉滑压降到 10 MPa 而变送器仍按 17 MPa 标定参数计算，指示水位会变成 <span class="arithmatex">\(0.340\,\text{m}\)</span>——<strong>偏高 +40 mm</strong>；若降到冷态启动初期 1 MPa（<span class="arithmatex">\(\rho_w \approx 887\,\text{kg/m}^3,\ \rho_s \approx 5.1\,\text{kg/m}^3\)</span>），指示水位会<strong>偏高 +140 mm</strong>，容易误导运行人员和水位保护逻辑。
+因此，现代火电厂 DCS 会引入实测汽包压力 <span class="arithmatex">\(p\)</span>，通过多段折线表或多项式实时算出 <span class="arithmatex">\(\rho_w(p)\)</span> 与 <span class="arithmatex">\(\rho_s(p)\)</span>，实现全压段精确补偿（并常采用三取二/中值冗余校验）。</li>
 </ol>
 </div>
 <h2 id="坑与陷阱">坑与陷阱<a class="headerlink" href="#坑与陷阱" title="Permanent link">#</a></h2>
@@ -6482,8 +6482,8 @@ H = \frac{L\bigl(\rho_c - \rho_s(p)\bigr) - \Delta p / g}{\rho_w(p) - \rho_s(p)}
 <li><strong>给水阶跃模型里的 <span class="arithmatex">\(\tau\)</span> 误当成纯迟延</strong>：<span class="arithmatex">\(G_{01}(s) = \frac{\varepsilon}{s(\tau s+1)}\)</span> 是积分加一阶惯性，不是 <span class="arithmatex">\(\mathrm{e}^{-\tau s}\)</span>；初始平缓是冷水凝汽引起的体积收缩抵消了进水增量。</li>
 <li><strong>单冲量控制直接上中高负荷大锅炉</strong>：因存在 <span class="arithmatex">\(s_z &gt; 0\)</span> 的右半平面零点，单冲量纯反馈在用汽突增时必然向错误方向动作，加剧满水或烧干事故；单冲量仅限低负荷（<span class="arithmatex">\(&lt;25\%\sim 30\%\)</span>）使用。</li>
 <li><strong>分流系数 <span class="arithmatex">\(\alpha_D \neq \alpha_w\)</span> 忘记配平</strong>：不配平时一旦负荷稳定在更高值，<span class="arithmatex">\(I_D - I_W \neq 0\)</span> 会迫使水位偏离给定值才能平衡积分器（产生静态水位偏差）。</li>
-<li><strong>把“燃烧率 <span class="arithmatex">\(Q\)</span> 扰动”当作小透明</strong>：猛加燃料炉膛产汽泡瞬间增多，同样会引发正向虚假水位胀高，但因蒸汽流量与燃料热量在正常运行时高度正相关，前馈已吸收大部分效果。</li>
-<li><strong>忽略低负荷孔板流量计平方根失真</strong>：低于 30% 负荷时差压信号不足满量程 9%，强行开三冲量会把测量噪声和零漂直接喂给调节阀，必须切回单冲量并做无扰切换。</li>
+<li><strong>把“燃烧率 <span class="arithmatex">\(Q\)</span> 扰动”忽略不计</strong>：猛加燃料炉膛产汽泡瞬间增多，同样会引发正向虚假水位胀高，但因蒸汽流量与燃料热量在正常运行时高度正相关，前馈已吸收大部分效果。</li>
+<li><strong>忽略低负荷孔板流量计平方根失真</strong>：低于 30% 负荷时差压信号不足满量程 9%，强行开三冲量会把测量噪声和零漂直接送进调节阀，必须切回单冲量并做无扰切换。</li>
 <li><strong>差压水位计不做压力/密度补偿</strong>：启停升压或滑压运行时 <span class="arithmatex">\(\rho_w(p)\)</span> 与 <span class="arithmatex">\(\rho_s(p)\)</span> 剧变，不按 <span class="arithmatex">\(p\)</span> 实时补偿会产生数十至上百毫米的系统性测量假偏差。</li>
 </ol>
 </div>
@@ -6550,7 +6550,7 @@ H = \frac{L\bigl(\rho_c - \rho_s(p)\bigr) - \Delta p / g}{\rho_w(p) - \rho_s(p)}
 <details class="question">
 <summary>自测：合上书你能答出这几个问题吗？</summary>
 <ol>
-<li>锅炉甩负荷时汽轮机阀门突然猛关（蒸汽流量 <span class="arithmatex">\(D\)</span> 阶跃减小），汽包水位会经历怎样的“反向过山车”过程？请用物质平衡和热量平衡两句话解释。<blockquote>
+<li>锅炉甩负荷时汽轮机阀门突然猛关（蒸汽流量 <span class="arithmatex">\(D\)</span> 阶跃减小），汽包水位会经历怎样的先降后升过程？请用物质平衡和热量平衡两句话解释。<blockquote>
 <p><strong>参考</strong>：<span class="arithmatex">\(D\)</span> 骤减瞬间汽包压力急升，水中大量气泡被高压压扁（<span class="arithmatex">\(V_{sd}\)</span> 骤缩），水位<strong>反常急剧暴跌</strong>（收缩假水位）；随后因给水继续灌入而蒸汽几乎不出，水位在物质积累下迅速暴涨，很容易触发高水位保护。</p>
 </blockquote>
 </li>

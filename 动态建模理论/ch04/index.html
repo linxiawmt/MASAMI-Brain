@@ -6351,7 +6351,7 @@
 
 <h1 id="第-4-章-火电机组汽温自动控制系统">第 4 章 火电机组汽温自动控制系统<a class="headerlink" href="#第-4-章-火电机组汽温自动控制系统" title="Permanent link">#</a></h1>
 <blockquote>
-<p><strong>本章解决</strong>：第四章课件一口气塞进五套火电机组系统（共 109 页），这里先啃第一块硬骨头——<strong>汽温自动控制系统</strong>（主蒸汽温度 + 再热蒸汽温度）。核心难点在于：过热器是个由 6～8 级大惯性串联起来的“迟钝巨无霸”，等出口温度变了再去喷减温水早就晚了。本章先补齐电厂汽水流程与变负荷强非线性规律，再把<strong>串级控制</strong>与<strong>导前汽温微分双回路</strong>两套经典方案的等价关系、正反作用判定、<strong>先副后主 4:1 衰减法工程整定</strong>以及<strong>负荷增益调度</strong>彻底讲透，辨析超临界直流炉与汽包炉的控温本质差异，梳理再热汽温的四类调温手段，最后落地到你的**第三次作业（<code>hw3_steam.m</code>）**仿真结果。</p>
+<p><strong>本章解决</strong>：第四章课件包含五套火电机组系统（共 109 页），这一章先看第一部分——<strong>汽温自动控制系统</strong>（主蒸汽温度 + 再热蒸汽温度）。主要难点在于过热器由 6～8 级大惯性串联而成，出口温度响应很慢，等出口变了再喷减温水往往已经滞后。本章先补齐电厂汽水流程与变负荷非线性特性，再把<strong>串级控制</strong>与<strong>导前汽温微分双回路</strong>两套方案的等价关系、正反作用判定、<strong>先副后主 4:1 衰减法工程整定</strong>以及<strong>负荷增益调度</strong>理清楚，对照超临界直流炉与汽包炉的控温差异，梳理再热汽温的四类调温手段，最后落地到**第三次作业（<code>hw3_steam.m</code>）**的仿真结果。</p>
 </blockquote>
 <h2 id="40-本章导图">4.0 本章导图<a class="headerlink" href="#40-本章导图" title="Permanent link">#</a></h2>
 <div class="brtree">
@@ -6404,9 +6404,9 @@
 <div class="admonition note">
 <p class="admonition-title">补全背景：水在锅炉里到底是怎么变成过热蒸汽的？为什么主汽温不能乱飘？</p>
 <p>电厂的工质走一条单行线：<strong>除氧器给水 <span class="arithmatex">\(\to\)</span> 省煤器（预热）<span class="arithmatex">\(\to\)</span> 汽包与水冷壁（吸热沸腾变饱和蒸汽）<span class="arithmatex">\(\to\)</span> 多级过热器（继续升温成高焓过热蒸汽）<span class="arithmatex">\(\to\)</span> 汽轮机高压缸做功</strong>。做完功、温度压力跌下来的蒸汽再送回锅炉里的**再热器（Reheater）**二次加热，再去中低压缸继续发电。
-<strong>主蒸汽温度（通常 540～600 °C）必须死死稳住</strong>：温度过高，过热器金属管壁和汽轮机叶片会发生高温蠕变甚至爆管；温度每低 10 °C，机组热经济性明显下滑，且汽轮机末级叶片水滴增多、遭到水蚀破坏。</p>
+<strong>主蒸汽温度（通常 540～600 °C）需要维持在允许范围内</strong>：温度过高，过热器金属管壁和汽轮机叶片会发生高温蠕变甚至爆管；温度每低 10 °C，机组热经济性明显下滑，且汽轮机末级叶片水滴增多、遭到水蚀破坏。</p>
 </div>
-<p>课件第 4 页给出的工业控制指标硬线：</p>
+<p>课件第 4 页给出的工业控制指标要求：</p>
 <table>
 <thead>
 <tr>
@@ -6490,36 +6490,36 @@ G_0(s) = \frac{\theta_2(s)}{w_j(s)} = G_2(s) G_1(s)
 </table>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-4-load.png" />
 <em>图 4.2 范永胜 (1997) 过热汽温对象在 37%、50%、100% 负荷下的单位减温水阶跃响应与归一化滞后对比</em></p>
-<p>从图 4.2 精确计算出来的响应曲线能一眼看出问题的严重性：从 100% 满负荷降到 37% 深调峰，总稳态增益绝对值 <span class="arithmatex">\(|K_0|\)</span> 从 <span class="arithmatex">\(1.04\)</span> 漂移到 <span class="arithmatex">\(3.43\)</span>（<strong>3.30 倍</strong>，其中导前区增益 <span class="arithmatex">\(|K_1|\)</span> 飙升 <strong>3.76 倍</strong>），<span class="arithmatex">\(63.2\%\)</span> 响应时间 <span class="arithmatex">\(t_{63.2\%}\)</span> 从 <span class="arithmatex">\(158\,\text{s}\)</span> 拉长到 <span class="arithmatex">\(371\,\text{s}\)</span>（<strong>2.35 倍滞后增长</strong>）。</p>
+<p>从图 4.2 计算出的响应曲线可以清楚看到：从 100% 满负荷降到 37% 低负荷，总稳态增益绝对值 <span class="arithmatex">\(|K_0|\)</span> 从 <span class="arithmatex">\(1.04\)</span> 增大到 <span class="arithmatex">\(3.43\)</span>（<strong>3.30 倍</strong>，其中导前区增益 <span class="arithmatex">\(|K_1|\)</span> 增大 <strong>3.76 倍</strong>），<span class="arithmatex">\(63.2\%\)</span> 响应时间 <span class="arithmatex">\(t_{63.2\%}\)</span> 从 <span class="arithmatex">\(158\,\text{s}\)</span> 延长到 <span class="arithmatex">\(371\,\text{s}\)</span>（<strong>2.35 倍滞后增长</strong>）。</p>
 <p>影响主汽温的<strong>三大主要扰动</strong>：
 1. <strong>蒸汽流量变化（负荷变化 <span class="arithmatex">\(D\)</span>）</strong>：改变蒸汽在过热器内的流速与吸热份额；
 2. <strong>烟气热量变化（<span class="arithmatex">\(Q\)</span>，受燃烧、风量、火焰中心影响）</strong>：直接改变加热功率；
 3. <strong>减温水流量变化（<span class="arithmatex">\(w_j\)</span>）</strong>：它既是控制变量（MV），也会因给水母管压力波动产生自发扰动（<span class="arithmatex">\(W_{j1}\)</span>）。</p>
-<p>由于 <span class="arithmatex">\(G_2(s)\)</span> 高达 6～8 阶惯性，如果只用单回路 PID 盯着 <span class="arithmatex">\(\theta_2\)</span> 调节，等 <span class="arithmatex">\(\theta_2\)</span> 发生变化时管子里早就积了一堆冷水或过热蒸汽，控制器只能极度保守（<span class="arithmatex">\(K_p\)</span> 很小），一遇到扰动就大幅长久偏离。解法只有一个：<strong>把跑得快的中间温度 <span class="arithmatex">\(\theta_1\)</span> 引回来提前干预！</strong></p>
+<p>由于 <span class="arithmatex">\(G_2(s)\)</span> 高达 6～8 阶惯性，如果只用单回路 PID 盯着 <span class="arithmatex">\(\theta_2\)</span> 调节，等 <span class="arithmatex">\(\theta_2\)</span> 发生变化时管子里已经积了不少冷水或过热蒸汽，控制器只能取很小的 <span class="arithmatex">\(K_p\)</span>，遇到扰动后偏差大、恢复慢。常用的办法，是把响应更快的中间温度 <span class="arithmatex">\(\theta_1\)</span> 引回来提前调节。</p>
 <div class="admonition tip">
-<p class="admonition-title">大师进阶：负荷增益调度（Gain Scheduling）如何对抗 37%→100% 强非线性？</p>
-<p>为什么用 100% 负荷整定好的常参数 PID 一到 37% 深调峰就剧烈振荡，而按 37% 负荷整定的保守参数到了满负荷又像蜗牛一样慢？因为闭环稳定性取决于<strong>回路总增益 <span class="arithmatex">\(K_{\text{loop}} = K_c \cdot K_{\text{plant}}\)</span></strong> 与<strong>控制器时间常数对对象滞后时间尺度的匹配度</strong>。一旦负荷降到 37%，对象增益暴涨 3.3～3.8 倍且滞后翻倍，固定参数 PID 的相角裕度瞬间崩盘！</p>
-<p>工程上在 DCS 中落地**负荷增益调度（Gain Scheduling）**的标准做法如下（以可测的主蒸汽流量 <span class="arithmatex">\(D\)</span> 或机组负荷指令作为调度变量）：</p>
+<p class="admonition-title">工程拓展：负荷增益调度（Gain Scheduling）如何应对 37%→100% 非线性</p>
+<p>为什么用 100% 负荷整定好的常参数 PID 一到 37% 低负荷就容易振荡，而按 37% 负荷整定的保守参数到了满负荷又响应过慢？因为闭环稳定性取决于<strong>回路总增益 <span class="arithmatex">\(K_{\text{loop}} = K_c \cdot K_{\text{plant}}\)</span></strong> 与<strong>控制器时间常数对对象滞后时间尺度的匹配程度</strong>。一旦负荷降到 37%，对象增益增大 3.3～3.8 倍且滞后翻倍，固定参数 PID 的相角裕度会迅速变差。</p>
+<p>工程上在 DCS 中实现**负荷增益调度（Gain Scheduling）**的常用做法如下（以可测的主蒸汽流量 <span class="arithmatex">\(D\)</span> 或机组负荷指令作为调度变量）：</p>
 <ol>
 <li>
-<p><strong>增益反向调度（保持开环稳态增益恒定）</strong>：</p>
+<p><strong>增益反向调度（保持开环稳态增益基本不变）</strong>：</p>
 <div class="arithmatex">\[
 K_{p,\text{inner}}(D) = K_{p,\text{inner},100\%} \cdot \frac{|K_1(100\%)|}{|K_1(D)|}, \qquad
 K_{p,\text{outer}}(D) \propto \frac{1}{|G_2(0; D)|}
 \]</div>
-<p>按表内数据，37% 负荷时副调比例增益须缩放至满负荷的 <span class="arithmatex">\(0.815 / 3.067 \approx 0.266\)</span> 倍（即比例度放宽约 3.76 倍）；若用双回路方案，直接把唯一 PI 调节器的增益 <span class="arithmatex">\(K_p(D)\)</span> 按 <span class="arithmatex">\(1/D\)</span>（或分段折线函数 <span class="arithmatex">\(f_K(D)\)</span>）线性插值下调。</p>
+<p>按表内数据，37% 负荷时副调比例增益须缩放至满负荷的 <span class="arithmatex">\(0.815 / 3.067 \approx 0.266\)</span> 倍（即比例度放宽约 3.76 倍）；若用双回路方案，可直接把唯一 PI 调节器的增益 <span class="arithmatex">\(K_p(D)\)</span> 按 <span class="arithmatex">\(1/D\)</span>（或分段折线函数 <span class="arithmatex">\(f_K(D)\)</span>）线性插值下调。</p>
 </li>
 <li>
 <p><strong>时间常数同比例拉伸（对齐时间尺度）</strong>：
-    37% 负荷下总滞后从 <span class="arithmatex">\(146.4\,\text{s}\)</span> 增至 <span class="arithmatex">\(344.7\,\text{s}\)</span>（约 <span class="arithmatex">\(2.35\)</span> 倍）。因此主积分时间 <span class="arithmatex">\(T_i(D)\)</span> 与导前微分时间 <span class="arithmatex">\(T_d(D)\)</span> 也必须随 <span class="arithmatex">\(D\)</span> 下降而同步拉长：</p>
+    37% 负荷下总滞后从 <span class="arithmatex">\(146.4\,\text{s}\)</span> 增至 <span class="arithmatex">\(344.7\,\text{s}\)</span>（约 <span class="arithmatex">\(2.35\)</span> 倍）。因此主积分时间 <span class="arithmatex">\(T_i(D)\)</span> 与导前微分时间 <span class="arithmatex">\(T_d(D)\)</span> 也需要随 <span class="arithmatex">\(D\)</span> 下降而同步拉长：</p>
 <div class="arithmatex">\[
 T_i(D) = T_{i,100\%} \cdot \frac{\tau_{\Sigma}(D)}{\tau_{\Sigma}(100\%)}, \qquad
 T_d(D) = T_{d,100\%} \cdot \frac{\tau_{\Sigma}(D)}{\tau_{\Sigma}(100\%)}
 \]</div>
-<p>否则积分器按 100% 负荷的快节奏拼命积分，对象却还在慢悠悠走 7 阶 42.1 s 惯性，必然诱发持续低频等幅振荡。</p>
+<p>否则积分器仍按 100% 负荷的节奏快速积分，对象却还在缓慢经过 7 阶 42.1 s 惯性，容易诱发低频等幅振荡。</p>
 </li>
 <li>
-<p><strong>无扰切换与增量实现</strong>：在 DCS 中不要直接对“位置式 PID 的积分项 <span class="arithmatex">\(K_p/T_i \sum e\)</span>”突变 <span class="arithmatex">\(K_p\)</span>，而应采用<strong>增量式算法</strong>或在变参数瞬间同步调整积分偏置，确保深度调峰升降负荷期间减温水阀门丝滑过渡、不产生阶跃冲击。</p>
+<p><strong>无扰切换与增量实现</strong>：在 DCS 中不要直接对位置式 PID 的积分项 <span class="arithmatex">\(K_p/T_i \sum e\)</span> 突变 <span class="arithmatex">\(K_p\)</span>，而应采用<strong>增量式算法</strong>或在变参数时同步调整积分偏置，让升降负荷期间减温水阀门平稳过渡，不产生阶跃冲击。</p>
 </li>
 </ol>
 </div>
@@ -6530,10 +6530,10 @@ T_d(D) = T_{d,100\%} \cdot \frac{\tau_{\Sigma}(D)}{\tau_{\Sigma}(100\%)}
 <p>**串级控制（Cascade Control）**用两个调节器套成内外两环：</p>
 <ul>
 <li><strong>副回路（内环）</strong>：由副调节器 <span class="arithmatex">\(G_{R1}(s)\)</span>、执行器与导前区 <span class="arithmatex">\(G_1(s)\)</span> 组成，被调量为导前汽温 <span class="arithmatex">\(\theta_1\)</span>，其给定值是主调节器的输出 <span class="arithmatex">\(\sigma_2\)</span>。</li>
-<li><strong>任务</strong>：快刀斩乱麻——<strong>在减温水自发扰动（<span class="arithmatex">\(W_{j1}\)</span>）和进入导前区的扰动还没传到惰性区之前，就把它就地消灭</strong>；同时把“阀门 + 导前区”等效为一个响应极快的线性小惯性环节。</li>
-<li><strong>选型</strong>：副调节器只需消除内扰、追求快，<strong>选用 P 或 PD 调节器</strong>（不加积分以免拖慢速度）。</li>
+<li><strong>任务</strong>：<strong>在减温水自发扰动（<span class="arithmatex">\(W_{j1}\)</span>）和进入导前区的扰动传到惰性区之前，先在内环就地抑制</strong>；同时把“阀门 + 导前区”等效为一个响应较快的线性小惯性环节。</li>
+<li><strong>选型</strong>：副调节器只需消除内扰、追求响应快，<strong>选用 P 或 PD 调节器</strong>（不加积分以免拖慢速度）。</li>
 <li><strong>主回路（外环）</strong>：由主调节器 <span class="arithmatex">\(G_{R2}(s)\)</span>、副闭环与惰性区 <span class="arithmatex">\(G_2(s)\)</span> 组成，被调量为最终出口主汽温 <span class="arithmatex">\(\theta_2\)</span>。</li>
-<li><strong>任务</strong>：死守设定值，消除来自烟气侧和负荷侧的外部大扰动，实现稳态无静差。</li>
+<li><strong>任务</strong>：把主汽温稳在设定值，消除来自烟气侧和负荷侧的外部扰动，实现稳态无静差。</li>
 <li><strong>选型</strong>：必须带积分作用，<strong>选用 PI 或 PID 调节器</strong>。</li>
 </ul>
 <div class="admonition note">
@@ -6551,12 +6551,12 @@ T_d(D) = T_{d,100\%} \cdot \frac{\tau_{\Sigma}(D)}{\tau_{\Sigma}(100\%)}
 1. <strong>主回路反馈</strong>：出口主汽温 <span class="arithmatex">\(\theta_2\)</span> 直接与给定值比较；
 2. <strong>导前微分反馈</strong>：导前汽温 <span class="arithmatex">\(\theta_1\)</span> 先经过实际微分器 <span class="arithmatex">\(G_D(s) = \frac{K_d T_d s}{T_d s + 1}\)</span> 变成变化率信号 <span class="arithmatex">\(\frac{\mathrm{d}\theta_1}{\mathrm{d}t}\)</span>，再并入调节器入口求和点。</p>
 <ul>
-<li><strong>稳态时</strong>：导前汽温不再变化，微分器分子含 <span class="arithmatex">\(s\)</span>，稳态输出<strong>严格为零</strong>！系统自动退化成纯主汽温单回路 PI 控制，保证 <span class="arithmatex">\(\theta_2\)</span> 稳态绝对无静差。</li>
-<li><strong>动态时</strong>：一旦减温水波动或导前区受扰，<span class="arithmatex">\(\theta_1\)</span> 刚一动，微分器立刻产生强烈的超前纠偏信号推动阀门提前反制，起到和串级副回路几乎一模一样的效果！</li>
+<li><strong>稳态时</strong>：导前汽温不再变化，微分器分子含 <span class="arithmatex">\(s\)</span>，稳态输出<strong>严格为零</strong>。系统自然退化成纯主汽温单回路 PI 控制，保证 <span class="arithmatex">\(\theta_2\)</span> 稳态无静差。</li>
+<li><strong>动态时</strong>：一旦减温水波动或导前区受扰，<span class="arithmatex">\(\theta_1\)</span> 刚一动，微分器立刻产生超前纠偏信号推动阀门提前反制，起到与串级副回路相近的效果。</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">教材符号对齐说明（边立秀《热工控制系统》 vs 本章方框图）</p>
-<p>原课件第 10、11 页扫描自早期教材，按“<span class="arithmatex">\(e = \text{测量} - \text{给定}\)</span>”把 <span class="arithmatex">\(V_g\)</span> 标成负号、反馈标成正号，并把减温水负号拆在阀门综合点 <span class="arithmatex">\(-W_{j2}\)</span> 处（同时原图 4-2 在主/副环正负号上存在一处符号不一致笔误）。为与正文公式及 <code>hw3_steam.m</code> 完全统一，图 4.3 与图 4.4 均已按现代标准负反馈偏差 <span class="arithmatex">\(e = \mathrm{SP} - \mathrm{PV}\)</span>（<span class="arithmatex">\(G_1(s) &lt; 0\)</span>）修正绘制，正反作用结论与实操完全一致。</p>
+<p>原课件第 10、11 页扫描自早期教材，按“<span class="arithmatex">\(e = \text{测量} - \text{给定}\)</span>”把 <span class="arithmatex">\(V_g\)</span> 标成负号、反馈标成正号，并把减温水负号拆在阀门综合点 <span class="arithmatex">\(-W_{j2}\)</span> 处（同时原图 4-2 在主/副环正负号上存在一处符号不一致笔误）。为与正文公式及 <code>hw3_steam.m</code> 统一，图 4.3 与图 4.4 均已按现代标准负反馈偏差 <span class="arithmatex">\(e = \mathrm{SP} - \mathrm{PV}\)</span>（<span class="arithmatex">\(G_1(s) &lt; 0\)</span>）修正绘制，正反作用结论与实操一致。</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">补全核心推导：为什么双回路系统与串级系统在结构上严格等价？</p>
@@ -6564,18 +6564,18 @@ T_d(D) = T_{d,100\%} \cdot \frac{\tau_{\Sigma}(D)}{\tau_{\Sigma}(100\%)}
 <div class="arithmatex">\[
 W_j(s) = G_R(s)\Bigl[ R(s) - \theta_{\text{main}}(s) - G_D(s)\,\theta_{\text{lead}}(s) \Bigr]
 \]</div>
-<p>把 <span class="arithmatex">\(G_D(s)\)</span> 提出来，写成标准串级控制“外调输出减内测量再乘内调”的模样：</p>
+<p>把 <span class="arithmatex">\(G_D(s)\)</span> 提出来，写成标准串级控制“外调输出减内测量再乘内调”的形式：</p>
 <div class="arithmatex">\[
 W_j(s) = \underbrace{\bigl[G_R(s) G_D(s)\bigr]}_{G_{R,\text{inner}}^{\text{eq}}(s)} \cdot \Biggl[ \underbrace{\frac{1}{G_D(s)}}_{G_{R,\text{outer}}^{\text{eq}}(s)} \bigl(R(s) - \theta_{\text{main}}(s)\bigr) - \theta_{\text{lead}}(s) \Biggr]
 \]</div>
-<p>将实际微分器 <span class="arithmatex">\(G_D(s) = \frac{K_d T_d s}{T_d s + 1}\)</span> 与反作用 PI 调节器 <span class="arithmatex">\(G_R(s) = K_p\left(1 + \frac{1}{T_i s}\right)\)</span> 代入，立刻读出等价的串级控制器参数：</p>
+<p>将实际微分器 <span class="arithmatex">\(G_D(s) = \frac{K_d T_d s}{T_d s + 1}\)</span> 与反作用 PI 调节器 <span class="arithmatex">\(G_R(s) = K_p\left(1 + \frac{1}{T_i s}\right)\)</span> 代入，就能直接读出等价的串级控制器参数：</p>
 <ul>
 <li>
 <p><strong>等价主调节器</strong>为标准 PI：</p>
 <div class="arithmatex">\[
 G_{R,\text{outer}}^{\text{eq}}(s) = \frac{T_d s + 1}{K_d T_d s} = \frac{1}{K_d}\left(1 + \frac{1}{T_d s}\right)
 \]</div>
-<p>即主比例增益 <span class="arithmatex">\(K_{p1,\text{eq}} = \frac{1}{K_d}\)</span>，主积分时间 <span class="arithmatex">\(T_{i1,\text{eq}} = T_d\)</span>！</p>
+<p>即主比例增益 <span class="arithmatex">\(K_{p1,\text{eq}} = \frac{1}{K_d}\)</span>，主积分时间 <span class="arithmatex">\(T_{i1,\text{eq}} = T_d\)</span>。</p>
 </li>
 <li>
 <p><strong>等价副调节器</strong>为带滤波的滞后-超前网络（近似 PD）：</p>
@@ -6586,10 +6586,10 @@ G_{R,\text{inner}}^{\text{eq}}(s) = K_p \frac{T_i s + 1}{T_i s} \cdot \frac{K_d 
 </ul>
 </div>
 <div class="admonition tip">
-<p class="admonition-title">大师进阶：串级与导前微分双回路的工程整定法则（先副后主 &amp; 4:1 衰减曲线法）</p>
-<p>知道架构等价后，现场到底怎么把这 4 个参数一步步调出来？火电厂热工调试遵循经典的**两步整定法（先副后主）**配合 <strong>4:1 衰减曲线法</strong>：</p>
+<p class="admonition-title">教材补充：串级与导前微分双回路的工程整定步骤（先副后主 &amp; 4:1 衰减曲线法）</p>
+<p>知道了两种方案的结构等价关系，现场整定这 4 个参数时，火电厂通常采用**两步整定法（先副后主）**配合 <strong>4:1 衰减曲线法</strong>：</p>
 <ol>
-<li><strong>整定前初始化</strong>：把主、副调节器的微分时间置零 <span class="arithmatex">\(T_d=0\)</span>、积分时间拉到最大 <span class="arithmatex">\(T_i \to \infty\)</span>（退化为纯比例 P）；先把主调节器比例度放宽到 <span class="arithmatex">\(\delta_1 = 100\%\)</span>（或先让主调处于柔和比例状态），减弱两环动态耦合。</li>
+<li><strong>整定前初始化</strong>：把主、副调节器的微分时间置零 <span class="arithmatex">\(T_d=0\)</span>、积分时间拉到最大 <span class="arithmatex">\(T_i \to \infty\)</span>（退化为纯比例 P）；先把主调节器比例度放宽到 <span class="arithmatex">\(\delta_1 = 100\%\)</span>（或让主调处于柔和比例状态），减弱两环动态耦合。</li>
 <li><strong>第一步（先整定副回路）</strong>：副环闭合，通过轻扰副回路给定值或减温水阀位，由大到小逐步收窄副调节器比例度 <span class="arithmatex">\(\delta_2\)</span>，观察导前汽温 <span class="arithmatex">\(\theta_1\)</span> 的过渡过程，直到出现相邻同向波峰比 <strong><span class="arithmatex">\(A_1 : A_2 = 4:1\)</span></strong> 的衰减曲线，记下此时的临界<strong>衰减比例度 <span class="arithmatex">\(\delta_{2s}\)</span></strong> 与<strong>衰减周期 <span class="arithmatex">\(T_{2s}\)</span></strong>。副调节器一般选纯 P（取 <span class="arithmatex">\(\delta_2 = \delta_{2s}\)</span>）或 PD。</li>
 <li><strong>第二步（投副环自动，再整定主回路）</strong>：把副回路投入自动（此时主环看来只是一个快速小惯性子对象），对主汽温给定值施加约 <span class="arithmatex">\(3\sim 5\,^\circ\text{C}\)</span> 的小阶跃，逐步缩小主调节器比例度 <span class="arithmatex">\(\delta_1\)</span>，使出口主汽温 <span class="arithmatex">\(\theta_2\)</span> 同样呈 <strong>4:1 衰减振荡</strong>，记录主环的 <span class="arithmatex">\(\delta_{1s}\)</span> 与 <span class="arithmatex">\(T_{1s}\)</span>。</li>
 <li><strong>查 4:1 衰减曲线经验公式表定参数</strong>（注意比例度 <span class="arithmatex">\(\delta = 100\% / K_p\)</span>）：</li>
@@ -6629,17 +6629,17 @@ G_{R,\text{inner}}^{\text{eq}}(s) = K_p \frac{T_i s + 1}{T_i s} \cdot \frac{K_d 
 </tbody>
 </table>
 <ol>
-<li><strong>反推导前微分双回路参数</strong>：若采用方案二，直接先按上面把串级参数 <span class="arithmatex">\((K_{p1}, T_{i1}, K_{p2})\)</span> 整出来，再按<strong>高频增益与外环等价关系</strong>反算双回路参数：</li>
+<li><strong>反推导前微分双回路参数</strong>：若采用方案二，可先按上面把串级参数 <span class="arithmatex">\((K_{p1}, T_{i1}, K_{p2})\)</span> 整出来，再按<strong>高频增益与外环等价关系</strong>反算双回路参数：</li>
 <li>由等价主调节器匹配外环：<span class="arithmatex">\(K_d = \dfrac{1}{K_{p1}},\quad T_d = T_{i1}\)</span>；</li>
 <li>由等价副调节器在高频段（<span class="arithmatex">\(s \to \infty\)</span>）增益等于 <span class="arithmatex">\(K_{p2}\)</span>：<span class="arithmatex">\(\lim_{s\to\infty} G_{R,\text{inner}}^{\text{eq}}(s) = K_p K_d = K_{p2} \implies K_p = K_{p1} K_{p2}\)</span>；</li>
-<li>最后选定 <span class="arithmatex">\(T_i\)</span>（通常取 <span class="arithmatex">\(T_d/4 \sim T_d/2\)</span>）微调内环稳态与中频相角，即可无缝完成双回路投运。</li>
+<li>最后选定 <span class="arithmatex">\(T_i\)</span>（通常取 <span class="arithmatex">\(T_d/4 \sim T_d/2\)</span>）微调内环稳态与中频相角，即可完成双回路投运。</li>
 </ol>
 </div>
 <h3 id="方案三分段定值控制系统课件第-13-页">方案三：分段定值控制系统（课件第 13 页）<a class="headerlink" href="#方案三分段定值控制系统课件第-13-页" title="Permanent link">#</a></h3>
-<p>现代大型高参数锅炉往往把过热器分成 I 段、II 段、III 段，中间设有<strong>一级喷水减温</strong>和<strong>二级喷水减温</strong>。一级减温承担大负荷粗调，保护屏式过热器不超温（按给定分段定值控 <span class="arithmatex">\(\theta_2\)</span>）；二级减温精细控最终出口主汽温 <span class="arithmatex">\(\theta_4\)</span>，两侧各配一套导前微分 + PI 调节器，实现“大波动在前段截住、末段微调稳如磐石”。</p>
+<p>现代大型高参数锅炉往往把过热器分成 I 段、II 段、III 段，中间设有<strong>一级喷水减温</strong>和<strong>二级喷水减温</strong>。一级减温承担大负荷粗调，保护屏式过热器不超温（按给定分段定值控 <span class="arithmatex">\(\theta_2\)</span>）；二级减温精细控最终出口主汽温 <span class="arithmatex">\(\theta_4\)</span>，两侧各配一套导前微分 + PI 调节器，让大波动在前段先得到抑制，末段再把出口主汽温调稳。</p>
 <div class="admonition tip">
-<p class="admonition-title">大师进阶：超临界直流炉“煤水比 + 过热度微调” vs 汽包炉的本质区别</p>
-<p>前面的控制逻辑都建立在**亚临界汽包炉（Drum Boiler）**之上——只要汽包水位守住了，蒸发区末端就天然被汽包“钉死”在饱和状态，过热器只需要用喷水减温去微调温度即可。但到了现代主力 600 MW / 1000 MW <strong>超临界（Supercritical, SC）及超超临界直流炉（Once-Through Boiler）</strong>，控制哲学发生根本颠覆：</p>
+<p class="admonition-title">工程拓展：超临界直流炉“煤水比 + 过热度微调”与汽包炉的区别</p>
+<p>前面的控制逻辑都建立在**亚临界汽包炉（Drum Boiler）**之上——只要汽包水位守住了，蒸发区末端就天然维持在饱和状态附近，过热器只需要用喷水减温去微调温度即可。但到了现代主力 600 MW / 1000 MW <strong>超临界（Supercritical, SC）及超超临界直流炉（Once-Through Boiler）</strong>，控制思路也随之改变：</p>
 <table>
 <thead>
 <tr>
@@ -6671,7 +6671,7 @@ G_{R,\text{inner}}^{\text{eq}}(s) = K_p \frac{T_i s + 1}{T_i s} \cdot \frac{K_d 
 </tr>
 </tbody>
 </table>
-<p><strong>工程核心逻辑</strong>：在直流炉中，给多少水就必须烧对应份量的煤，才能把出口主汽温定在目标值。因为出口主汽温滞后极长，直流炉通常用**“煤水比粗调中间点过热度（微过热焓值）”**作为总防线——燃料稍有波动，中间点温度立刻先变，迅速修正给水或燃料偏置把蒸发边界拉回原位；而一、二级喷水减温只负责“削尖峰、细修末级汽温”。</p>
+<p><strong>工程核心逻辑</strong>：在直流炉中，给多少水就必须烧对应份量的煤，才能把出口主汽温定在目标值。因为出口主汽温滞后很长，直流炉通常用**“煤水比粗调中间点过热度（微过热焓值）”**作为主控手段——燃料稍有波动，中间点温度先发生响应，迅速修正给水或燃料偏置把蒸发边界拉回原位；而一、二级喷水减温只负责削尖峰和细修末级汽温。</p>
 </div>
 <h2 id="43-再热蒸汽温度控制四类调温手段与-SAMA-方案">4.3 再热蒸汽温度控制：四类调温手段与 SAMA 方案<a class="headerlink" href="#43-再热蒸汽温度控制四类调温手段与-SAMA-方案" title="Permanent link">#</a></h2>
 <p>再热器压力低、蒸汽比热与换热规律和过热器不同，课件第 14 页点出核心难点：<strong>再热器具有纯对流的汽温静态特性</strong>（负荷降低时，烟气量和流速下降使对流换热急剧变弱，再热汽温随之明显下跌），且<strong>低负荷、甩负荷或汽机跳闸时必须防止再热器干烧超温</strong>。</p>
@@ -6719,8 +6719,8 @@ G_{R,\text{inner}}^{\text{eq}}(s) = K_p \frac{T_i s + 1}{T_i s} \cdot \frac{K_d 
 </div>
 
 <p>解读图 4.7 这张 SAMA 逻辑图里的两处关键工程设计：
-1. <strong>主蒸汽流量前馈（左侧 <code>FT -&gt; f(x) -&gt; Σ2</code>）</strong>：一旦机组发电负荷（主蒸汽流量）变动，不必等再热汽温已经跌了才慢悠悠关挡板，直接由前馈提前推动过热挡板与再热挡板联动（注意两者方向相反 <code>-K</code> 与 <code>+K</code>，一个关小时另一个开大，维持总烟道阻力与风烟平衡！）；
-2. <strong>事故喷水保护回路（右侧 <code>PI2 + H/L -&gt; 阀门</code>）</strong>：正常工况下再热喷水调节阀上游的<strong>电动截止门是死死关闭的</strong>，只有当再热汽温超限触发 <code>H/L</code> 高限联锁时才解锁电动截止门并投入喷水调节门紧急降温。</p>
+1. <strong>主蒸汽流量前馈（左侧 <code>FT -&gt; f(x) -&gt; Σ2</code>）</strong>：一旦机组发电负荷（主蒸汽流量）变动，不必等再热汽温已经跌了才慢步关挡板，直接由前馈提前推动过热挡板与再热挡板联动（注意两者方向相反 <code>-K</code> 与 <code>+K</code>，一个关小时另一个开大，维持总烟道阻力与风烟平衡）；
+2. <strong>事故喷水保护回路（右侧 <code>PI2 + H/L -&gt; 阀门</code>）</strong>：正常工况下再热喷水调节阀上游的<strong>电动截止门始终关闭</strong>，只有当再热汽温超限触发 <code>H/L</code> 高限联锁时才打开电动截止门并投入喷水调节门紧急降温。</p>
 <h2 id="44-作业实战闭环主蒸汽温度系统-Simulink-仿真hw3_steamm">4.4 作业实战闭环：主蒸汽温度系统 Simulink 仿真（<code>hw3_steam.m</code>）<a class="headerlink" href="#44-作业实战闭环主蒸汽温度系统-Simulink-仿真hw3_steamm" title="Permanent link">#</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">重要符号对齐提示：课件 vs 第三次作业</p>
@@ -6802,7 +6802,7 @@ G_{R2,\text{eq}}(s) = -2\cdot\frac{100s+1}{400s+1}\quad (\text{高频增益 } K_
 <ol>
 <li><strong>把课件与作业的 <span class="arithmatex">\(\theta_1\)</span>、<span class="arithmatex">\(\theta_2\)</span> 搞混</strong>：写公式前一定要先声明“谁是导前汽温、谁是主汽温”，不要闭眼抄下标。</li>
 <li><strong>串级系统副回路用了强积分或正作用</strong>：导前区增益是负的，副调节器<strong>必须反作用</strong>，主调节器才是<strong>正作用</strong>；且副调节器别随便加积分，会拖慢内环并引发积分饱和。</li>
-<li><strong>拿 100% 负荷整定的 PID 直接去跑 37% 深度调峰</strong>：低负荷下 <span class="arithmatex">\(G_1\)</span> 增益暴涨 3.76 倍、总惯性滞后增长 2.35 倍，满负荷参数到了低负荷必定猛烈振荡，工程上必须做<strong>负荷增益调度（Gain Scheduling）</strong>。</li>
+<li><strong>拿 100% 负荷整定的 PID 直接去跑 37% 低负荷</strong>：低负荷下 <span class="arithmatex">\(G_1\)</span> 增益增大到 3.76 倍、总惯性滞后增长 2.35 倍，满负荷参数到了低负荷容易产生剧烈振荡，工程上通常要启用<strong>负荷增益调度（Gain Scheduling）</strong>。</li>
 <li><strong>整定串级参数先调主环再调副环</strong>：违背“先副后主”原则会导致内外环强耦合，主环调好一改副环又全乱套；且 PI 相比纯 P 须把比例度放宽至 <span class="arithmatex">\(1.2\delta_s\)</span> 而非缩小。</li>
 <li><strong>把汽包炉喷水控温套用到超临界直流炉</strong>：直流炉稳态汽温取决于<strong>煤水比</strong>，若喷水过大或长期偏离，蒸发点前后剧烈移动导致受热面超温爆管。</li>
 <li><strong>指望纯汽温反馈消除蒸汽侧/烟气侧扰动的首峰</strong>：扰动直接打在主汽温输出端，控制水必须穿过 8 阶惰性区才能到达，首峰只能靠锅炉侧燃烧前馈或主蒸汽流量前馈去提前拦。</li>

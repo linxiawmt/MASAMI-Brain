@@ -4806,10 +4806,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#83-核心难题二找谁当控制变量MV现场硬核试验" class="md-nav__link">
+  <a href="#83-核心难题二找谁当控制变量MV现场筛选试验" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8.3 核心难题二：找谁当“控制变量（MV）”？——现场硬核试验
+        8.3 核心难题二：找谁当“控制变量（MV）”？——现场筛选试验
       
     </span>
   </a>
@@ -6073,10 +6073,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#83-核心难题二找谁当控制变量MV现场硬核试验" class="md-nav__link">
+  <a href="#83-核心难题二找谁当控制变量MV现场筛选试验" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8.3 核心难题二：找谁当“控制变量（MV）”？——现场硬核试验
+        8.3 核心难题二：找谁当“控制变量（MV）”？——现场筛选试验
       
     </span>
   </a>
@@ -6149,7 +6149,7 @@
 
 <h1 id="第-8-章-四角切圆锅炉烟温纠偏自动控制系统">第 8 章 四角切圆锅炉烟温纠偏自动控制系统<a class="headerlink" href="#第-8-章-四角切圆锅炉烟温纠偏自动控制系统" title="Permanent link">#</a></h1>
 <blockquote>
-<p><strong>本章解决</strong>：第四章压轴的工程科研实战案例——老师课题组用“动态建模 + PRBS 辨识 + MPC”在大型火电厂落地的一套真实系统。学完前七章，很多人好奇“课本外的真实科研难题怎么从零建模解决？”本章带你走完一次完整的科研工程闭环：<strong>发现物理病灶（四角切圆残余旋转导致左右烧偏爆管）<span class="arithmatex">\(\to\)</span> 设计定量被控指标（为什么必须算“含交叉和减温水的两侧总吸热量偏差”）<span class="arithmatex">\(\to\)</span> 现场筛选调节手腕（为什么单层 SOFA 没用、COOFA 没用，唯独上三层 SOFA 协同偏置呈完美线性）<span class="arithmatex">\(\to\)</span> 黑箱辨识与 AGC 下动态自纠偏投运</strong>。</p>
+<p><strong>本章解决</strong>：第四章压轴的工程科研实战案例——课题组用“动态建模 + PRBS 辨识 + MPC”在大型火电厂落地的一套真实系统。学完前七章，你可能会好奇“课本外的真实工程难题怎么从物理分析一路做到闭环投运”。本章带你走完一次完整的工程建模与控制闭环：<strong>找准物理病灶（四角切圆残余旋转导致左右烧偏爆管）<span class="arithmatex">\(\to\)</span> 设计定量被控指标（为什么必须算“含交叉和减温水的两侧总吸热量偏差”）<span class="arithmatex">\(\to\)</span> 现场筛选调节手段（为什么单层 SOFA 没用、COOFA 没用，唯独上三层 SOFA 协同偏置呈现稳定线性关系）<span class="arithmatex">\(\to\)</span> 黑箱辨识与 AGC 下动态自纠偏投运</strong>。</p>
 </blockquote>
 <h2 id="80-本章导图">8.0 本章导图<a class="headerlink" href="#80-本章导图" title="Permanent link">#</a></h2>
 <div class="brtree">
@@ -6164,7 +6164,7 @@
           <span class="brleaf">四角切圆与炉膛出口残余旋转</span>
           <span class="brleaf">水平烟道左右流速与烟温偏斜</span>
           <span class="brleaf">定负荷静态纠偏在 AGC 下的失效</span>
-          <span class="brleaf">大师进阶：折焰角气动规律与顺/逆时针偏斜</span>
+          <span class="brleaf">拓展：折焰角气动规律与顺/逆时针偏斜</span>
         </div>
       </div>
       <div class="brrow">
@@ -6183,7 +6183,7 @@
           <span class="brleaf">四角五层 SOFA 风与六层燃烧器布置</span>
           <span class="brleaf">单层 SOFA 无规律 vs 上三层协同线性</span>
           <span class="brleaf">COOFA 无效性与低负荷风量受限瓶颈</span>
-          <span class="brleaf">大师进阶：SOFA 饱和下的多变量协同与 LPV</span>
+          <span class="brleaf">拓展：SOFA 饱和下的多变量协同与 LPV</span>
         </div>
       </div>
       <div class="brrow">
@@ -6211,23 +6211,23 @@
 <em>图 8.1 四角切圆炉膛上升气流与炉膛出口残余旋转示意（对应第四章课件第 94 页重绘）</em></p>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-8-2.png" />
 <em>图 8.2 顺时针旋转四角切圆锅炉水平烟道 CFD 速度场（左）与温度场（右）偏斜（截自第四章课件第 95 页）</em></p>
-<p>看图 8.1 和图 8.2 就彻底明白了：<strong>顺时针（或逆时针）的残余旋转，就像往转弯管道里扔石子一样，把高温高速烟气甩向水平烟道左/右其中一侧</strong>！导致<strong>烟气流量左 <span class="arithmatex">\(\neq\)</span> 右、烟气温度左 <span class="arithmatex">\(\neq\)</span> 右</strong>。锅炉容量越大、参数越高，一侧过热器壁温暴涨爆管、另一侧温度不够，威胁极严重；而电厂传统办法是在固定负荷下人工拧一次静态风门，一旦进入电网 AGC 变负荷工况，静态试验瞬间失效，必须搞<strong>全负荷段实时动态自纠偏</strong>。</p>
+<p>看图 8.1 和图 8.2 就能看清其中的原因：<strong>顺时针（或逆时针）的残余旋转，就像往转弯管道里扔石子一样，把高温高速烟气甩向水平烟道左/右其中一侧</strong>，导致<strong>烟气流量左 <span class="arithmatex">\(\neq\)</span> 右、烟气温度左 <span class="arithmatex">\(\neq\)</span> 右</strong>。锅炉容量越大、参数越高，一侧过热器壁温升高、甚至爆管的风险就越高，另一侧则汽温偏低；而电厂传统做法是在固定负荷下人工调整一次静态风门，一旦进入电网 AGC 变负荷工况，静态试验就会失效，因此需要<strong>全负荷段实时动态自纠偏</strong>。</p>
 <div class="admonition tip">
-<p class="admonition-title">大师进阶：折焰角空气动力学与顺 / 逆时针残余旋转的左右偏斜方向规律</p>
-<p>很多同学背不熟“顺时针旋转到底哪一侧偏高”，其实只要建好坐标系并盯紧<strong>折焰角（Furnace Arch / Nose）<strong>前的矢量方向，不用死记就能 10 秒推出来（参考樊泉桂《锅炉原理》空气动力场分析）：
+<p class="admonition-title">拓展思考：折焰角空气动力学与顺 / 逆时针残余旋转的左右偏斜方向规律</p>
+<p>很多同学容易混淆“顺时针旋转到底哪一侧偏高”，其实只要建好坐标系并看清<strong>折焰角（Furnace Arch / Nose）<strong>前的气流矢量方向，不需要死记就能推出来（参考樊泉桂《锅炉原理》空气动力场分析）：
 1. <strong>明确标准工程视角</strong>：按国内电站锅炉惯例，<strong>站在炉前面对锅炉前墙</strong>（等价于顺着前墙 <span class="arithmatex">\(\to\)</span> 后墙进入水平烟道的方向观察），左手边为</strong>左侧墙</strong>，右手边为<strong>右侧墙</strong>（注：工程现场 A/B 侧编号因厂而异，须以图 8.3 管路流向为准）。
-2. <strong>俯视顺时针切圆 <span class="arithmatex">\(\Longrightarrow\)</span> 面向炉前“左高右低”</strong>（正对应图 8.2 右侧 CFD 结果！）：
+2. <strong>俯视顺时针切圆 <span class="arithmatex">\(\Longrightarrow\)</span> 面向炉前“左高右低”</strong>（正对应图 8.2 右侧 CFD 结果）：
    - 当炉膛火焰俯视呈<strong>顺时针</strong>旋转上升时，紧贴<strong>左侧墙</strong>的切向分速度方向刚好指向**“前墙 <span class="arithmatex">\(\to\)</span> 后墙”<strong>，与烟气拐入水平烟道的主流方向</strong>同向叠加**；而紧贴<strong>右侧墙</strong>的切向速度指向**“后墙 <span class="arithmatex">\(\to\)</span> 前墙”<strong>，与水平烟道入口流向</strong>反向顶托**；
-   - 同时，水平烟道入口下方的<strong>折焰角</strong>把后墙侧横向扫过的气流向上挤压偏转，诱发不对称二次涡。两股效应合力把高速高温烟气核心甩进水平烟道<strong>左侧</strong>（看图 8.2 右侧 Q2 出口截面，红彤彤的 <span class="arithmatex">\(1200\,^\circ\text{C}\)</span> 峰值区稳稳趴在左侧折焰角上方！），造成<strong>左侧烟速快、烟温高，右侧相对偏低</strong>。
+   - 同时，水平烟道入口下方的<strong>折焰角</strong>把后墙侧横向扫过的气流向上挤压偏转，诱发不对称二次涡。两股效应合力把高速高温烟气核心推向水平烟道<strong>左侧</strong>（看图 8.2 右侧 Q2 出口截面，<span class="arithmatex">\(1200\,^\circ\text{C}\)</span> 的高温峰值区正处于左侧折焰角上方），造成<strong>左侧烟速快、烟温高，右侧相对偏低</strong>。
 3. <strong>俯视逆时针切圆 <span class="arithmatex">\(\Longrightarrow\)</span> 面向炉前“右高左低”</strong>：
    - 把旋转方向翻转为逆时针后，右侧墙切向速度变成顺着进入水平烟道方向，左侧墙变成逆向阻滞，折焰角诱导的横向二次涡镜像反转，高温高速区同步切换到<strong>右侧</strong>。
-4. <strong>反切消旋（Counter-Tangential）的动力学原理</strong>：在燃烧器上方高处 SOFA 层施加反向旋转的角动量射流（调节 <code>#1&amp;#2;</code> 与 <code>#3&amp;#4;</code> 对角开度偏置），目的是在高温烟气撞击折焰角拐弯<strong>之前</strong>就把剩余旋转角动量 <span class="arithmatex">\(\int \rho v_\theta r\,\mathrm{d}A\)</span> 中和归零，从而从物理源头上抹平左右烟速差。</p>
+4. <strong>反切消旋（Counter-Tangential）的动力学原理</strong>：在燃烧器上方高处 SOFA 层施加反向旋转的角动量射流（调节 <code>#1&amp;#2;</code> 与 <code>#3&amp;#4;</code> 对角开度偏置），目的是在高温烟气经过折焰角拐弯<strong>之前</strong>就把剩余旋转角动量 <span class="arithmatex">\(\int \rho v_\theta r\,\mathrm{d}A\)</span> 抵消掉，从而从气动源头上减小左右烟速差。</p>
 </div>
 <h2 id="82-核心难题一选谁当被控变量CV">8.2 核心难题一：选谁当“被控变量（CV）”？<a class="headerlink" href="#82-核心难题一选谁当被控变量CV" title="Permanent link">#</a></h2>
 <p>想闭环控制，第一步必须定一个能准确量化“到底烧偏了多少”的被控变量。为什么不能直接拿“左右两侧出口烟温差”或“左右两侧减温水流量差”当 CV？</p>
 <ul>
 <li>单测某一个横截面烟温，热电偶测点少、极易被局部涡流干扰；</li>
-<li>两侧汽温偏差可能已被二级喷水减温强行抹平了（表面蒸汽同温，实际一侧拼命狂喷水、炉膛里受热早已严重偏斜！）；</li>
+<li>两侧汽温偏差可能已被二级喷水减温掩盖了（表面上两侧出口汽温相近，实际一侧大量喷水降温、炉膛内热负荷早已明显偏斜）；</li>
 <li>单看减温水差又丢掉了各级过热器自身吸热量的分布变化。</li>
 </ul>
 <p>因此课题组提出了**“锅炉过热器总吸热量两侧偏差”**这一全景物理指标！而在读下面公式前，必须先看懂图 8.3 的蒸汽管道交叉结构：</p>
@@ -6249,13 +6249,13 @@ Q_B &amp;= \Delta H_{\text{B前屏}} + \Delta H_{\text{B后屏}} + \Delta H_{\te
 <p class="admonition-title">补全背景：为什么算“吸热量”要加上“减温水焓增”？</p>
 <p>过热器减温水是在低温高压下喷进蒸汽管里的，要想在出口全部变成高温过热蒸汽，这部分液态水自身要先吸热汽化升温，<strong>这笔热量同样是由该侧烟气提供的</strong>。如果只算主蒸汽入口到出口的焓增而漏掉喷进来的减温水吸热，就相当于“把一侧疯狂喷水降温压下去的热负荷隐瞒掉了”。</p>
 </div>
-<h2 id="83-核心难题二找谁当控制变量MV现场硬核试验">8.3 核心难题二：找谁当“控制变量（MV）”？——现场硬核试验<a class="headerlink" href="#83-核心难题二找谁当控制变量MV现场硬核试验" title="Permanent link">#</a></h2>
+<h2 id="83-核心难题二找谁当控制变量MV现场筛选试验">8.3 核心难题二：找谁当“控制变量（MV）”？——现场筛选试验<a class="headerlink" href="#83-核心难题二找谁当控制变量MV现场筛选试验" title="Permanent link">#</a></h2>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-8-4.png" />
 <em>图 8.4 锅炉燃烧器（A～F 六层）及燃尽风（SOFA A～E 五层）四角布置示意（对应第四章课件第 100 页重绘）</em></p>
-<p>图 8.4 展示了炉膛四角各风门的阵仗：四个角（#1、#2、#3、#4），每个角主燃烧器与一/二次风分 A～F 六层，上方 SOFA 燃尽风分 A～E 五层。现场把大量可能的操作组合逐一做试验排查，得出了四条极硬核的工程实验结论：</p>
+<p>图 8.4 展示了炉膛四角各层风门的布置方式：四个角（#1、#2、#3、#4），每个角的主燃烧器与一/二次风分 A～F 六层，上方 SOFA 燃尽风分 A～E 五层。课题组在现场对多种可能的操作组合逐一做试验排查，得出了四条工程实验结论：</p>
 <ol>
-<li><strong>单层 SOFA 风开度偏置 —— 无效</strong>：分别只调 E 层、D 层或 C 层单个层面的四角风门偏置（课件第 101 页），过热器总吸热量偏差散点完全是一团乱麻，单层风量动量太小，扭不动大炉膛残余旋转。</li>
-<li><strong>上三层（C、D、E 层）SOFA 风 #1&#2; 角与 #3&#4; 角协同偏置 —— 王牌调节手段（图 8.5）</strong>：同时协调调节上三层（E、D、C）对角风门偏置（开大 #1&#2; 角、同时关小 #3&#4; 角以保持总风量不变，靠反向旋转切圆动量直接抵消残余旋转！）。实验发现：<strong>随着上三层 SOFA 风门开度偏差增大，过热器总吸热量两侧偏差在 600 MW、450 MW、300 MW 高中低各负荷下均呈现完美、方向一致且斜率基本相同的线性关系</strong>，且同负荷多次重复试验重合度极佳！</li>
+<li><strong>单层 SOFA 风开度偏置 —— 无效</strong>：分别只调 E 层、D 层或 C 层单个层面的四角风门偏置（课件第 101 页），过热器总吸热量偏差散点没有明显单调规律，单层风量动量太小，扭转不了大炉膛残余旋转。</li>
+<li><strong>上三层（C、D、E 层）SOFA 风 #1&#2; 角与 #3&#4; 角协同偏置 —— 有效调节手段（图 8.5）</strong>：同时协调调节上三层（E、D、C）对角风门偏置（开大 #1&#2; 角、同时关小 #3&#4; 角以保持总风量不变，靠反向旋转切圆动量直接抵消残余旋转）。实验发现：<strong>随着上三层 SOFA 风门开度偏差增大，过热器总吸热量两侧偏差在 600 MW、450 MW、300 MW 高中低各负荷下均呈现方向一致、斜率相近的良好线性关系</strong>，且同负荷多次重复试验重合度较好。</li>
 </ol>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-8-5.png" />
 <em>图 8.5 上三层 SOFA 风门协同偏置与过热器总吸热量两侧偏差在各负荷下的线性关系（截自第四章课件第 102 页）</em></p>
@@ -6314,18 +6314,18 @@ Q_B &amp;= \Delta H_{\text{B前屏}} + \Delta H_{\text{B后屏}} + \Delta H_{\te
 <li><strong>低负荷（375 MW / 300 MW）物理瓶颈</strong>：在 375 MW（<code>0% -&gt; -18.04%</code>，调到 <code>+40%</code> 只降到 <code>-13.88%</code>）和 300 MW（<code>0% -&gt; -18.37%</code>，调到 <code>+50%</code> 只降到 <code>-12.54%</code>），虽然依然有效但纠偏空间有限——原因是<strong>低负荷基准本身烧偏更严重（约 -18%），且此时总风量本来就小、SOFA 风门整体开度本就偏小，能腾挪的风量动量不够了</strong>，深调峰时必须再联合其它底层燃烧手段。</li>
 </ol>
 <div class="admonition tip">
-<p class="admonition-title">大师进阶：低负荷 SOFA 风门饱和约束下的多变量协同与 LPV 调度前沿思路</p>
-<p>新能源高比例并网后，火电机组常态化在 30%～40% 负荷深度调峰，单靠上三层 SOFA 偏置遇到两条硬天花板：一方面总风量锐减、喷口射流动量（<span class="arithmatex">\(\rho v^2 \propto \dot{m}^2\)</span>）平方级衰减且常伴随磨煤机部分停运造成的<strong>热力不对称</strong>（基准偏斜高达 <span class="arithmatex">\(-18\%\)</span>）；另一方面 SOFA 风门基准开度本来就贴近<strong>最小冷却风下限（约 10%～20%）</strong>，稍微做 <code>#3&amp;#4;</code> 关小偏置就触发<strong>执行器单侧饱和</strong>，无法再挤出更多反向角动量。工程前沿围绕这组约束给出两条核心破局路线：</p>
+<p class="admonition-title">工程补充：低负荷 SOFA 风门饱和约束下的多变量协同与 LPV 调度思路</p>
+<p>新能源高比例并网后，火电机组常常需要在 30%～40% 负荷下深度调峰，此时单靠上三层 SOFA 偏置会遇到两项实际约束：一方面总风量锐减、喷口射流动量（<span class="arithmatex">\(\rho v^2 \propto \dot{m}^2\)</span>）按平方级衰减，且常伴随磨煤机部分停运造成的<strong>热力不对称</strong>（基准偏斜高达 <span class="arithmatex">\(-18\%\)</span>）；另一方面 SOFA 风门基准开度本来就贴近<strong>最小冷却风下限（约 10%～20%）</strong>，稍微做 <code>#3&amp;#4;</code> 关小偏置就触发<strong>执行器单侧饱和</strong>，无法再挤出更多反向角动量。针对这组约束，工程前沿主要有两条多变量改进思路：</p>
 <ol>
 <li>
 <p><strong>多操纵变量冗余协同与优先级控制分配（Control Allocation）</strong>：把单输入偏置扩展为多执行器协同向量</p>
 <div class="arithmatex">\[
 \mathbf{u} = \begin{bmatrix} \Delta u_{\text{SOFA,C-E}} &amp; \Delta u_{\text{sec-air}} &amp; \Delta \beta_{\text{burner}} \end{bmatrix}^{\mathsf{T}}
 \]</div>
-<p>即**“上三层 SOFA 反切为主 + 主燃区二次风对角偏置 / 燃烧器水平摆角偏置为辅”<strong>。在 MPC 内部采用带</strong>优先级权重的控制分配二次规划（QP）**：中高负荷下主燃区辅助通道惩罚权重设为极大（保持主火球绝对稳定，只动上层 SOFA）；一旦低负荷监测到 SOFA 风门贴近饱和边界，松弛变量自动唤醒二次风对角偏置或燃烧器水平摆角接力纠偏，同时硬约束全炉膛总风量之和 <span class="arithmatex">\(\sum \Delta u_i = 0\)</span>，避免拉乱氧量与负压。</p>
+<p>即**“上三层 SOFA 反切为主 + 主燃区二次风对角偏置 / 燃烧器水平摆角偏置为辅”<strong>。在 MPC 内部采用带</strong>优先级权重的控制分配二次规划（QP）**：中高负荷下主燃区辅助通道惩罚权重设为极大（保持主火球稳定，只动上层 SOFA）；一旦低负荷监测到 SOFA 风门贴近饱和边界，松弛变量自动唤醒二次风对角偏置或燃烧器水平摆角接力纠偏，同时硬约束全炉膛总风量之和 <span class="arithmatex">\(\sum \Delta u_i = 0\)</span>，避免拉乱氧量与负压。</p>
 </li>
 <li>
-<p><strong>线性变参数（LPV）模型调度 / 多模型自适应 MPC</strong>：高负荷与低负荷下吸热量偏差对 SOFA 的动态增益 <span class="arithmatex">\(K(N_e)\)</span> 与响应惯性 <span class="arithmatex">\(T(N_e)\)</span> 并不完全相同，且随投运磨煤机组合（如 AB 磨 vs CDE 磨）跳变。前沿控制把单一固定 ARX 模型替换为随负荷 <span class="arithmatex">\(N_e\)</span> 实时插值的 <strong>LPV（Linear Parameter-Varying）状态空间模型</strong> <span class="arithmatex">\((A(N_e), B(N_e))\)</span>，结合风门开度幅值上下限（<span class="arithmatex">\(u_{\min} \le u \le u_{\max}\)</span>）与变化率约束直接写进在线滚动优化，彻底消除执行器饱和导致的积分饱卷（Windup）与过纠震荡。</p>
+<p><strong>线性变参数（LPV）模型调度 / 多模型自适应 MPC</strong>：高负荷与低负荷下吸热量偏差对 SOFA 的动态增益 <span class="arithmatex">\(K(N_e)\)</span> 与响应惯性 <span class="arithmatex">\(T(N_e)\)</span> 并不完全相同，且随投运磨煤机组合（如 AB 磨 vs CDE 磨）变化。可将单一固定 ARX 模型替换为随负荷 <span class="arithmatex">\(N_e\)</span> 实时插值的 <strong>LPV（Linear Parameter-Varying）状态空间模型</strong> <span class="arithmatex">\((A(N_e), B(N_e))\)</span>，结合风门开度幅值上下限（<span class="arithmatex">\(u_{\min} \le u \le u_{\max}\)</span>）与变化率约束写进在线滚动优化，防止执行器饱和引起的积分饱卷（Windup）与过纠震荡。</p>
 </li>
 </ol>
 </div>
@@ -6341,7 +6341,7 @@ Q_B &amp;= \Delta H_{\text{B前屏}} + \Delta H_{\text{B后屏}} + \Delta H_{\te
 <em>图 8.7 先进纠偏系统现场投运期间机组 AGC 变负荷曲线（截自第四章课件第 108 页）</em></p>
 <p><img alt="" src="../../images/%E5%8A%A8%E6%80%81%E5%BB%BA%E6%A8%A1%E7%90%86%E8%AE%BA/fig-8-8.png" />
 <em>图 8.8 项目实施前（灰线）与实施后（红线）过热器总吸热量两侧偏差 168 h 对比（截自第四章课件第 109 页）</em></p>
-<p>看最终硬核成绩单（课件第 109 页实测统计，纠偏效果 <span class="arithmatex">\(= |\text{实施后} - \text{实施前}| / |\text{实施前}| \times 100\%\)</span>）：</p>
+<p>看现场实测统计数据（课件第 109 页，纠偏效果 <span class="arithmatex">\(= |\text{实施后} - \text{实施前}| / |\text{实施前}| \times 100\%\)</span>）：</p>
 <table>
 <thead>
 <tr>
@@ -6386,20 +6386,20 @@ Q_B &amp;= \Delta H_{\text{B前屏}} + \Delta H_{\text{B后屏}} + \Delta H_{\te
 <td style="text-align: left;">极危偏差时间占比 <code>|偏差| &gt; 20%</code></td>
 <td style="text-align: center;"><code>12.24%</code></td>
 <td style="text-align: center;"><strong><code>0.00%</code></strong></td>
-<td style="text-align: center;"><strong><code>100.00%</code>（彻底消除）</strong></td>
+<td style="text-align: center;"><strong><code>100.00%</code>（全部消除）</strong></td>
 </tr>
 </tbody>
 </table>
-<p>在负荷从 240 MW 到 600 MW 剧烈上下翻飞的 AGC 状态下，系统全自动把持续偏在零下方的热偏差拉回 0 附近动态波动，<strong>20% 以上极危超偏时间彻底清零</strong>。这正是整门课《动态建模理论》想传递的终极工程方法论：<strong>物理机理锁定关键变量 <span class="arithmatex">\(\to\)</span> 现场实验筛选有效手腕 <span class="arithmatex">\(\to\)</span> PRBS 动态辨识建模 <span class="arithmatex">\(\to\)</span> MPC 闭环上线解决问题</strong>！</p>
+<p>在负荷从 240 MW 到 600 MW 大幅波动的 AGC 状态下，系统自动把持续偏在零下方的热偏差拉回 0 附近动态波动，<strong>20% 以上极危超偏时间降至零</strong>。这也正好串起了《动态建模理论》的一整套工程思路：<strong>物理机理锁定关键变量 <span class="arithmatex">\(\to\)</span> 现场实验筛选有效手段 <span class="arithmatex">\(\to\)</span> PRBS 动态辨识建模 <span class="arithmatex">\(\to\)</span> MPC 闭环上线解决问题</strong>。</p>
 <h2 id="坑与陷阱">坑与陷阱<a class="headerlink" href="#坑与陷阱" title="Permanent link">#</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">避坑指南：第 8 章与工程科研建模的 5 个关键点</p>
 <ol>
-<li><strong>算 A 侧总吸热量时把“A 侧高过”硬算进 A 侧</strong>：因为后屏到高过之间蒸汽交叉换边，烟道 A 侧加热的是<strong>B 侧高过</strong>（或看图纸流向确定哪一段管屏真正挂在 A 侧烟道里）。</li>
-<li><strong>漏算一/二级减温水吸热焓增</strong>：一旦一侧因为烧偏猛喷了 25 t/h 减温水，这部分水蒸发吃掉的巨大烟气热量不算进去，吸热量指标就彻底失真。</li>
-<li><strong>拿“单层风门”或“下层 COOFA”去跟炉膛残余旋转硬碰硬</strong>：高大炉膛出口残余旋转必须靠<strong>上三层（C/D/E）SOFA 风协同反向偏置</strong>才能形成足够角动量去扭转，单层和贴壁 COOFA 的试验已证明无效。</li>
-<li><strong>忽略低负荷下 SOFA 风门本身的执行饱和限制</strong>：低负荷本来燃尽风份额就少、开度小，偏置可调余量捉襟见肘，不能把全负荷的线外推到超低负荷死扛。</li>
-<li><strong>把“辨识软件跑出一个模型”当成大功告成</strong>：工业软件会给模型打 A/B/C/D 等级，C/D 级模型说明激励信噪比不足或存在强非线性失配，盲目闭环必出事故。</li>
+<li><strong>算 A 侧总吸热量时把“A 侧高过”算进 A 侧</strong>：因为后屏到高过之间蒸汽交叉换边，烟道 A 侧加热的是<strong>B 侧高过</strong>（或看图纸流向确定哪一段管屏真正挂在 A 侧烟道里）。</li>
+<li><strong>漏算一/二级减温水吸热焓增</strong>：一旦一侧因为烧偏大量喷入 25 t/h 减温水，这部分水蒸发吸收的烟气热量不算进去，吸热量指标就会失真。</li>
+<li><strong>拿“单层风门”或“下层 COOFA”去抵消炉膛残余旋转</strong>：高大炉膛出口残余旋转必须靠<strong>上三层（C/D/E）SOFA 风协同反向偏置</strong>才能形成足够角动量去扭转，单层和贴壁 COOFA 的试验已证明无效。</li>
+<li><strong>忽略低负荷下 SOFA 风门本身的执行饱和限制</strong>：低负荷本来燃尽风份额就少、开度小，偏置可调余量不足，不能简单把高负荷规律外推到超低负荷。</li>
+<li><strong>把“辨识软件跑出一个模型”当成大功告成</strong>：工业软件会给模型打 A/B/C/D 等级，C/D 级模型说明激励信噪比不足或存在强非线性失配，盲目闭环容易出事故。</li>
 </ol>
 </div>
 <h2 id="速览">速览<a class="headerlink" href="#速览" title="Permanent link">#</a></h2>
@@ -6442,14 +6442,14 @@ Q_B &amp;= \Delta H_{\text{B前屏}} + \Delta H_{\text{B后屏}} + \Delta H_{\te
 <tr>
 <td style="text-align: left;">AGC (Automatic Generation Control)</td>
 <td style="text-align: left;">自动发电控制</td>
-<td style="text-align: left;">电网动态变负荷调度模式，使静态手动纠偏彻底失效</td>
+<td style="text-align: left;">电网动态变负荷调度模式，使静态手动纠偏失效</td>
 </tr>
 </tbody>
 </table>
 <details class="question">
 <summary>自测：合上书你能答出这几个问题吗？</summary>
 <ol>
-<li>为什么图 8.4 里明明只需要调 SOFA 风偏置就能纠偏，还要大费周章把 #1&#2; 角开大的同时把 #3&#4; 角关小（做协同偏置），而不是只开大 #1&#2; 角？<blockquote>
+<li>为什么图 8.4 里只需要调 SOFA 风偏置就能纠偏，还要同时把 #1&#2; 角开大、把 #3&#4; 角关小（做协同偏置），而不是只开大 #1&#2; 角？<blockquote>
 <p><strong>参考</strong>：协同偏置保持总 SOFA 进风量基本恒定，只改变左右四角风速差来抵消残余旋转动量，不会打乱锅炉总过剩空气系数、燃烧氧量和炉膛负压平衡。</p>
 </blockquote>
 </li>
